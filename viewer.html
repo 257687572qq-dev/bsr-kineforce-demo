@@ -228,12 +228,7 @@
   .chk-label input { accent-color: var(--accent); cursor: pointer; }
   .swatch { width: 8px; height: 8px; border-radius: 0; display: inline-block; }
   .playback-bar {
-    background: var(--panel);
-    border-top: 1px solid var(--border);
-    padding: 8px 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display: none !important;
   }
   #btnPlay {
     background: var(--accent);
@@ -1814,13 +1809,7 @@ window.LRTS_SESSIONS["20261202-104804-e19bb0fa8b_clean_18s"] = {"session_id": "2
   document.getElementById('viewSide').addEventListener('click', () => setPresetView('viewSide', Math.PI * 0.5, 0.10, 4.6));
   document.getElementById('viewFront').addEventListener('click', () => setPresetView('viewFront', 0.0, 0.12, 4.6));
 
-  window.addEventListener('keydown', e => {
-    if (!curSess) return;
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
-    if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
-    else if (e.code === 'ArrowRight') { frame = Math.min(curSess.n - 1, frame + 1); renderAll(); }
-    else if (e.code === 'ArrowLeft') { frame = Math.max(0, frame - 1); renderAll(); }
-  });
+  // Public continuous showcase: keyboard shortcuts disabled so Space scrolls page smoothly without pausing playback
 
   // =========================================================================
   // In-Browser Streaming CSV Importer & 1:1 Biomechanical Solver Engine

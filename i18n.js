@@ -81,8 +81,8 @@ window.BSR_I18N = {
       kicker: 'ACTION TAXONOMY & RELEASE SCALE',
       title: 'SIX WHOLE-BODY CONTROL DIMENSIONS.',
       desc: 'Curated specifically for humanoid whole-body control (WBC), RL tracking, external push recovery, and loaded loco-manipulation across balanced subject anthropometrics.',
-      v1Btn: 'V1 STARTER (1–3H)',
-      v2Btn: 'V2 BENCHMARK (5–15H)',
+      v1Btn: 'STARTER EDITION (1–3H)',
+      v2Btn: 'BENCHMARK EDITION (5–15H)',
       v1Subjects: '3–5 SUBJECTS · 1.60–1.85 M · 50–85 KG · FULL ANTHROPOMETRY',
       v2Subjects: '10–15 SUBJECTS · 1.60–1.85 M · 50–85 KG · BALANCED DOMINANCE',
       previewBtn: 'VIEW IN WORKBENCH →',
@@ -106,7 +106,7 @@ window.BSR_I18N = {
         {
           num: '01', short: 'Planning',
           title: 'Stage 01 · Capture Planning & Anthropometrics',
-          desc: 'Defines phased dataset volume (V1 Starter / V2 Benchmark), C1–C6 motion taxonomy, subject demographic balance, and full-body anthropometric profiling.',
+          desc: 'Defines phased dataset volume (Starter / Benchmark editions), C1–C6 motion taxonomy, subject demographic balance, and full-body anthropometric profiling.',
           input: 'Whole-body control specs & hardware parameters',
           output: 'Motion capture matrix, subject quota & anthropometric logs',
           steps: [
@@ -170,7 +170,7 @@ window.BSR_I18N = {
           title: 'Stage 06 · LeRobot v3.0 Packaging & Hub Release',
           desc: 'Packs passing episodes into 100–500 MB consolidated Parquet shards, configures stratified open licenses, and verifies live streaming & visualization on Hugging Face.',
           input: 'QC-certified A/B dataset & open-source toolchain',
-          output: 'Public Hugging Face Hub repository, Dataset Viewer & v1.0 release tag',
+          output: 'Public Hugging Face Hub repository, Dataset Viewer & official release',
           steps: [
             { tag: 'PACK 01', title: 'Stratified License Isolation', desc: 'CC BY 4.0 for raw 50-Pt + 6D F/T, Apache-2.0 for scripts (0 SMPL .pkl), clear Meshcapade notice for data_smpl/.' },
             { tag: 'PACK 02', title: 'Consolidated Parquet Sharding', desc: 'Aggregates episodes into 100–500 MB Parquet chunks for peak download throughput and streaming efficiency.' },
@@ -218,7 +218,7 @@ window.BSR_I18N = {
           id: 'L4', name: 'Physical Quality & Feasibility', short: 'EPISODE-LEVEL · QC GATE',
           title: 'L4 · Quantitative Physics Quality & Feasibility',
           desc: 'Every sequence carries machine-verifiable accuracy metrics and an A/B/C tier label, allowing researchers to filter strictly for Grade-A training splits in one line of code.',
-          fields: ['frame_lock_1to10_pass', 'mocap_reproj_rmse_mm', 'smpl_mpjpe_mm', 'foot_slip_vel_mps', 'dynamics_closure_residual_pct', 'qc_grade (A / B / C)', 'robot_retarget_feasibility (V2)'],
+          fields: ['frame_lock_1to10_pass', 'mocap_reproj_rmse_mm', 'smpl_mpjpe_mm', 'foot_slip_vel_mps', 'dynamics_closure_residual_pct', 'qc_grade (A / B / C)', 'robot_retarget_feasibility'],
           granularity: 'Episode-Level Metadata',
           method: 'Automated QC Gate & Sim Verification',
           path: 'meta/episodes.parquet'
@@ -311,7 +311,7 @@ window.BSR_I18N = {
       emailLbl: 'Work Email',
       emailPh: 'name@company.com',
       scopeLbl: 'Primary Interest',
-      opt1: 'Full V1/V2 BSR-KineForce Dataset Early Access',
+      opt1: 'Full BSR-KineForce Dataset Access',
       opt2: 'Custom Terrain / Perturbation / Payload Capture',
       opt3: 'Target Humanoid URDF Retargeting & Feasibility Audit',
       opt4: 'Enterprise Commercial Licensing & DaaS Partnership',
@@ -421,8 +421,8 @@ window.BSR_I18N = {
       kicker: '动作体系与分期建设规模',
       title: '覆盖六大人形全身运控核心维度。',
       desc: '专为人形机器人全身运控（WBC）、强化学习追踪、外力抗扰与负重移动操作设计，同步覆盖均衡体型配比与完整脱敏测量学档案。',
-      v1Btn: 'V1 起步版（1–3 小时）',
-      v2Btn: 'V2 标杆版（5–15 小时）',
+      v1Btn: '核心起步集（1–3 小时）',
+      v2Btn: '全量标杆集（5–15 小时）',
       v1Subjects: '3–5 名被试 · 身高 1.60–1.85 M · 体重 50–85 KG · 全套测量学建档',
       v2Subjects: '10–15 名被试 · 身高 1.60–1.85 M · 体重 50–85 KG · 均衡习惯发力侧',
       previewBtn: '在视口中预览 →',
@@ -446,7 +446,7 @@ window.BSR_I18N = {
         {
           num: '01', short: '采集规划',
           title: '阶段一 · 采集规划与人体测量体系',
-          desc: '确立 V1/V2 分期体量目标、C1–C6 六大动作维度、均衡被试配比与完整人体测量建档规范。',
+          desc: '确立起步/标杆分期体量目标、C1–C6 六大动作维度、均衡被试配比与完整人体测量建档规范。',
           input: '人形运控项目需求与光学/力台硬件参数',
           output: '动作采集清单、被试配比表与人体测量记录表',
           steps: [
@@ -510,7 +510,7 @@ window.BSR_I18N = {
           title: '阶段六 · LeRobot v3.0 打包与 Hugging Face 上线',
           desc: '按 LeRobot v3.0 规范聚合 100–500 MB Parquet 分片，完成分层合规协议配置与洁净环境线上验收。',
           input: '通过质量门禁的合格数据集与开源工具链',
-          output: 'Hugging Face 开源仓库、可视化预览、加载示例与 v1.0 正式标签',
+          output: 'Hugging Face 开源仓库、可视化预览、加载示例与正式版发布',
           steps: [
             { tag: '合规配置', title: '三层清晰开源协议隔离', desc: '原始 50 点+六维力 CC BY 4.0，脚本 Apache-2.0（零 SMPL .pkl），data_smpl/ 独立声明协议边界。' },
             { tag: '分片聚合', title: '100–500 MB Parquet 聚合打包', desc: '多条 Episode 聚合写入共享分片，杜绝海量零碎文件拖慢下载、索引与流式吞吐。' },
@@ -558,7 +558,7 @@ window.BSR_I18N = {
           id: 'L4', name: '物理质量与可行性', short: 'EPISODE 级 · 门禁脚本生成',
           title: 'L4 · 物理质量指标与机型重定向可行性层',
           desc: '为每条序列附带可机读的重建误差、SMPL 拟合误差、滑步速度、动力学闭合残差及 A/B/C 分级，一行代码即可筛选 A 级黄金训练集。',
-          fields: ['1:10 帧对齐完整性标志', '动捕重建 RMSE (mm)', 'SMPL 拟合 MPJPE (mm)', '支撑期滑步速度 (m/s)', '动力学闭合残差 (%)', '综合质量分级 (A/B/C)', '机型重定向可行性 (V2)'],
+          fields: ['1:10 帧对齐完整性标志', '动捕重建 RMSE (mm)', 'SMPL 拟合 MPJPE (mm)', '支撑期滑步速度 (m/s)', '动力学闭合残差 (%)', '综合质量分级 (A/B/C)', '机型重定向可行性'],
           granularity: 'Episode 级元数据',
           method: '自动质量门禁脚本与仿真验测生成',
           path: 'meta/episodes.parquet'
@@ -651,7 +651,7 @@ window.BSR_I18N = {
       emailLbl: '工作邮箱',
       emailPh: 'name@company.com',
       scopeLbl: '主要合作需求',
-      opt1: '申请 V1/V2 全量 BSR-KineForce 数据集抢先体验',
+      opt1: '申请全量 BSR-KineForce 正式版数据集接入',
       opt2: '定制复杂地形 / 外力抗扰 / 负重专项采集',
       opt3: '目标人形机器人 URDF 重定向与可行性验测',
       opt4: '企业级商业授权与 DaaS 数据服务合作',

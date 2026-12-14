@@ -1713,8 +1713,10 @@ window.LRTS_SESSIONS["20261202-104804-e19bb0fa8b_clean_18s"] = {"session_id": "2
     const rect = canvas3d.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
     const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-    swayTarget.yaw = -nx * 0.64;   // silky ±18° horizontal 3D perspective sway
-    swayTarget.pitch = ny * 0.24;  // silky ±7° elevation tilt
+    // Matches global direct-follow 3D showcase standard & Hero 3D feel:
+    // Ey = targetY - dist*cos(pitch)*sin(yaw), so +nx orbits camera left/right so the 3D scene smoothly follows cursor L/R & U/D
+    swayTarget.yaw = nx * 0.48;    // silky ±13.5° horizontal 3D follow sway
+    swayTarget.pitch = ny * 0.20;  // silky ±5.5° vertical elevation tilt
   }, { passive: true });
   canvas3d.addEventListener('mouseleave', () => {
     swayTarget.yaw = 0;

@@ -66,7 +66,6 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
   author    = {{BSR Intelligence Technology Co., Ltd.}},
   year      = {2026},
   publisher = {Hugging Face Hub},
-  version   = {1.0},
   note      = {LeRobot v3.0 compliant; Raw 50-Pt + 6D F/T under CC BY 4.0, Scripts under Apache-2.0},
   url       = {https://huggingface.co/datasets/bsr-intelligence/humanoid-mocap-ft-dataset}
 }`

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSR-KineForce — Whole-Body Humanoid Motion &amp; 6-Axis Force Dataset | BSR Intelligence</title>
+  <meta name="description" content="BSR-KineForce by BSR Intelligence Technology Co., Ltd.: 50-point optical motion capture strictly 1:10 hardware frame-locked with a 40-plate cross 6-axis force array, built natively for Hugging Face Hub &amp; LeRobot v3.0." />
+  <link rel="icon" type="image/png" href="./assets/bsr-logo.png" />
+  <link rel="stylesheet" href="https://s1.hdslb.com/bfs/static/jinkela/long/font/regular.css" />
+  <link rel="stylesheet" href="https://s1.hdslb.com/bfs/static/jinkela/long/font/medium.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- =====================================================================
+       SCROLL-AWARE HAIRLINE NAVIGATION BAR
+       ===================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand-lockup" aria-label="BSR-KineForce Home">
+        <span class="brand-plate">
+          <img src="./assets/bsr-logo-white.png" alt="BSR Intelligence Technology Co., Ltd." />
+        </span>
+        <span class="brand-sep"></span>
+        <span class="brand-code">KINEFORCE <span>// V1.0</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#viewer" class="nav-link" data-i18n="nav.viewer">01 Viewer</a>
+        <a href="#overview" class="nav-link" data-i18n="nav.overview">02 Architecture</a>
+        <a href="#taxonomy" class="nav-link" data-i18n="nav.taxonomy">03 Taxonomy</a>
+        <a href="#pipeline" class="nav-link" data-i18n="nav.pipeline">04 Pipeline</a>
+        <a href="#qc" class="nav-link" data-i18n="nav.qc">05 QC &amp; Compare</a>
+        <a href="#access" class="nav-link" data-i18n="nav.access">06 Access</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-toggle" id="langToggle" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-opt active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-opt" data-set-lang="zh">中文</button>
+        </div>
+
+        <a href="#access" class="cta-sweep nav-cta-mini">
+          <span data-i18n="nav.ctaHf">HUGGING FACE</span>
+          <span class="sq-dot"></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         BAND 01 (#000000): MONUMENTAL HERO + REAL-TIME 64,000-PT 3D LASER SPACE
+         ===================================================================== -->
+    <section class="band band-void hero" id="heroSection">
+      <!-- Real-Time GPU WebGL 3D Laser Runner + Ground Light Pool & Glossy Floor Reflection -->
+      <canvas class="hero-3d-canvas" id="hero3dCanvas" aria-label="Real-Time 3D Laser Point-Cloud Humanoid Space"></canvas>
+
+      <div class="wrap hero-stage">
+        <div class="hero-copy-block reveal visible">
+          <div class="kicker" data-i18n="hero.pill">OPEN FOR RESEARCH &amp; COMMERCIAL DEPLOYMENT · CC BY 4.0</div>
+
+          <h1 class="display-h1" style="margin-bottom:24px;">
+            <span data-i18n="hero.titleLine1">Humanoid Motion,</span><br />
+            <span class="cv-box" data-i18n="hero.titleBox">Synced to Force</span><span class="hero-title-dot"></span>
+          </h1>
+
+          <p class="lead-copy" style="max-width:540px;" data-i18n="hero.subtitle">
+            An industrial-grade multimodal dataset pairing 50-point sub-millimeter optical motion capture (100 Hz) with a 40-plate cross 6-axis force array (1000 Hz) at strict 1:10 hardware frame-lock — natively engineered for Hugging Face Hub &amp; LeRobot v3.0.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#access" class="cta-block">
+              <span>
+                <span data-i18n="hero.btnDownload">DOWNLOAD ON HUGGING FACE</span>
+                <span class="cta-block-sub" data-i18n="hero.btnDownloadSub">50-Pt + 6-Axis F/T (CC BY 4.0) · Apache-2.0 · SMPL</span>
+              </span>
+              <span class="corner-sq"></span>
+            </a>
+
+            <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+              <a href="#viewer" class="cta-sweep">
+                <span data-i18n="hero.btnViewer">INSPECT 3D WORKBENCH</span>
+                <span class="sq-dot"></span>
+              </a>
+              <button type="button" class="cta-sweep cta-sweep-white" data-open-modal>
+                <span data-i18n="hero.btnCustom">CUSTOM CAPTURE</span>
+                <span class="sq-dot"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-meta-notes">
+            <span class="hero-meta-item"><i></i><span data-i18n="hero.trust1">CC BY 4.0 COMMERCIAL CORE</span></span>
+            <span class="hero-meta-item"><i></i><span data-i18n="hero.trust2">ZERO BUNDLED SMPL .PKL</span></span>
+            <span class="hero-meta-item"><i></i><span data-i18n="hero.trust3">LEROBOT V3.0 PARQUET</span></span>
+          </div>
+        </div>
+
+        <div class="laser-caption">
+          <b>3D SPACE</b>
+          <i></i>
+          <span data-i18n="hero.figCaption">38K LASER POINTS · MOCAP &amp; 6D FORCE</span>
+        </div>
+      </div>
+
+      <!-- Full-Width Architectural Telemetry Strip -->
+      <div class="telemetry-strip">
+        <div class="wrap">
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="tel-idx">/ 01 · FORCE ARRAY</span>
+              <div class="tel-val accent" data-i18n="hero.m1Val">40 PLATES · 1000 Hz</div>
+              <div class="tel-lbl" data-i18n="hero.m1Lbl">Cross 6-Axis Array (0.4m × 0.4m/plate)</div>
+            </div>
+            <div class="telemetry-cell">
+              <span class="tel-idx">/ 02 · HARDWARE SYNC</span>
+              <div class="tel-val" data-i18n="hero.m2Val">1 : 10 LOCKED</div>
+              <div class="tel-lbl" data-i18n="hero.m2Lbl">100 Hz 50-Pt Optical : 1000 Hz Force · 0 Drift</div>
+            </div>
+            <div class="telemetry-cell">
+              <span class="tel-idx">/ 03 · GRADE-A PHYSICS</span>
+              <div class="tel-val" data-i18n="hero.m3Val">&lt; 0.02 m/s · &lt; 8%</div>
+              <div class="tel-lbl" data-i18n="hero.m3Lbl">Dual-Checked Foot Slip &amp; Dynamics Closure</div>
+            </div>
+            <div class="telemetry-cell">
+              <span class="tel-idx">/ 04 · COMMERCIAL IP</span>
+              <div class="tel-val accent" data-i18n="hero.m4Val">CC BY 4.0</div>
+              <div class="tel-lbl" data-i18n="hero.m4Lbl">Unrestricted Commercial Core + Apache-2.0 Tools</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAND 02 (#000000): BUILT-IN LIVE 3D MULTIMODAL WORKBENCH
+         ===================================================================== -->
+    <section id="viewer" class="band band-void">
+      <span class="fiducial-tl" aria-hidden="true"></span>
+      <span class="fiducial-tr" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="grid-12 viewer-intro reveal">
+          <div class="viewer-intro-left">
+            <div class="kicker" data-i18n="viewer.kicker">LIVE MULTIMODAL SHOWCASE · AUTO-LOOP PLAYBACK</div>
+            <h2 class="display-h2">
+              <span data-i18n="viewer.titleA">INSPECT</span>
+              <span class="cv-box" data-i18n="viewer.titleBox">40-PLATE 6D PHYSICS</span>
+              <span data-i18n="viewer.titleB">IN REAL TIME.</span>
+            </h2>
+          </div>
+          <div class="viewer-intro-right">
+            <p class="body-copy" style="text-align:right;max-width:460px;" data-i18n="viewer.desc">
+              Live synchronized playback of a curated Grade-A locomotion sequence — pairing 50-point optical kinematics with 40-plate 6-axis ground reaction forces and foot moments. Move cursor over the 3D canvas for subtle perspective sway.
+            </p>
+          </div>
+        </div>
+
+        <div class="workbench-frame-outer" id="workbenchShell">
+          <div class="workbench-toolbar">
+            <div class="wb-drop-group">
+              <span class="wb-status-sq"></span>
+              <span class="mono-meta" style="color:var(--text-primary);" data-i18n="viewer.sampleLabel">SAMPLE 01 // OMNIDIRECTIONAL LOCOMOTION · 50 HZ / 40-PLATE 6D SYNC</span>
+            </div>
+            <div class="wb-actions">
+              <button type="button" class="wb-btn" id="btnToggleFullscreen">
+                <span id="fullscreenBtnLabel" data-i18n="viewer.btnFullscreen">FULLSCREEN</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="workbench-viewport">
+            <iframe
+              id="lrtsFrame"
+              src="./viewer.html"
+              title="BSR-KineForce Interactive 3D Skeleton &amp; 40-Plate 6-Axis Force Showcase"
+              allow="fullscreen"
+            ></iframe>
+          </div>
+
+          <div class="wb-spec-bar">
+            <div class="wb-spec-cell">
+              <span class="wb-spec-k" data-i18n="viewer.wb1k">FORCE-PLATE ARRAY</span>
+              <span class="wb-spec-v" data-i18n="viewer.wb1v">40× Cross Array (0.4m × 0.4m @ 1000 Hz)</span>
+            </div>
+            <div class="wb-spec-cell">
+              <span class="wb-spec-k" data-i18n="viewer.wb2k">HARDWARE SYNC</span>
+              <span class="wb-spec-v" data-i18n="viewer.wb2v">50-Pt Optical (100 Hz) : Force (1000 Hz) · 1:10</span>
+            </div>
+            <div class="wb-spec-cell">
+              <span class="wb-spec-k" data-i18n="viewer.wb3k">QUALITY GATE</span>
+              <span class="wb-spec-v" style="color:var(--accent);" data-i18n="viewer.wb3v">Grade A · Slip &lt; 0.02 m/s · Closure &lt; 8%</span>
+            </div>
+            <div class="wb-spec-cell">
+              <span class="wb-spec-k" data-i18n="viewer.wb4k">STANDARD FORMAT</span>
+              <span class="wb-spec-v" data-i18n="viewer.wb4v">LeRobot v3.0 Parquet · CC BY 4.0 Core</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAND 03 (#000000): DATASET OVERVIEW & TRINITY ARCHITECTURE
+         ===================================================================== -->
+    <section id="overview" class="band band-void">
+      <div class="wrap">
+        <div class="grid-12 section-head-split reveal">
+          <div class="sh-left">
+            <div class="kicker" data-i18n="trinity.kicker">DATASET OVERVIEW · TRINITY DELIVERY</div>
+            <h2 class="display-h2">
+              <span data-i18n="trinity.titleA">DECOUPLED FOR</span>
+              <span class="cv-box-solid" data-i18n="trinity.titleBox">COMMERCIAL PHYSICS</span>
+            </h2>
+          </div>
+          <div class="sh-right">
+            <p class="lead-copy" data-i18n="trinity.desc">
+              Unlike kinematics-only archives gated behind non-commercial clauses, BSR-KineForce isolates native 50-point + 6-axis physical precision, open cleaning scripts, and ready-to-use SMPL formats into three transparent layers.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bones Studio Signature / 01 / 02 / 03 Hairline Columns -->
+        <div class="trinity-columns reveal">
+          <article class="trinity-col">
+            <div>
+              <div class="trinity-head">
+                <span class="kicker" style="margin-bottom:0;">01</span>
+                <span class="trinity-tag lime">CC BY 4.0</span>
+              </div>
+              <h3 class="trinity-title" data-i18n="trinity.c1Title">Raw 50-Pt Skeleton + Sync 6-Axis Force/Torque</h3>
+              <p class="body-copy" data-i18n="trinity.c1Desc">Preserves sub-millimeter optical accuracy (&lt;2 mm RMSE) locked 1:10 with 40-plate 6-axis GRF/torque, global right-hand Z-up coordinates, zero-phase filtering, and ground-truth L1 contact masks.</p>
+            </div>
+            <div class="trinity-path">data_raw_50pt/ + raw_aligned_1to10/</div>
+          </article>
+
+          <article class="trinity-col">
+            <div>
+              <div class="trinity-head">
+                <span class="kicker" style="margin-bottom:0;">02</span>
+                <span class="trinity-tag">APACHE-2.0</span>
+              </div>
+              <h3 class="trinity-title" data-i18n="trinity.c2Title">Open 7-Step Cleaning &amp; Retargeting Toolchain</h3>
+              <p class="body-copy" data-i18n="trinity.c2Desc">Deterministic Python scripts for 7-step preprocessing, 50-point to SMPL fitting, LeRobot v3.0 Parquet streaming loaders, and local 3D visualizers. Strictly zero bundled SMPL .pkl weights.</p>
+            </div>
+            <div class="trinity-path">scripts/ · 0 bundled SMPL .pkl</div>
+          </article>
+
+          <article class="trinity-col">
+            <div>
+              <div class="trinity-head">
+                <span class="kicker" style="margin-bottom:0;">03</span>
+                <span class="trinity-tag">SMPL BOUNDARY</span>
+              </div>
+              <h3 class="trinity-title" data-i18n="trinity.c3Title">Ready-to-Use SMPL (AMASS-Compatible)</h3>
+              <p class="body-copy" data-i18n="trinity.c3Desc">Drop-in trans, poses, betas, gender, and mocap_framerate (fixed subject-level betas), frame-locked with 6-axis force and foot contact masks for immediate RL motion-tracking ingestion.</p>
+            </div>
+            <div class="trinity-path">data_smpl/ · Parquet + .npz</div>
+          </article>
+        </div>
+
+        <!-- Hardware 1:10 Lock & Dual-View Continuous Storage Architectural Strip -->
+        <div class="arch-matrix reveal">
+          <div class="arch-panel">
+            <div class="kicker" style="margin-bottom:14px;" data-i18n="trinity.syncKicker">HARDWARE SYNCHRONIZATION · 1:10 LOCK</div>
+            <h3 class="trinity-title" style="margin-bottom:8px;" data-i18n="trinity.syncTitle">40-Plate Cross Array + 100 Hz Optical Clock Lock</h3>
+            <p class="body-copy" data-i18n="trinity.syncDesc">Every single optical skeleton frame maps deterministically to exactly 10 high-frequency force-plate sub-frames (N_force = 10 × N_mocap), eliminating contact lag during high-impact sprints, jumps, and push recovery.</p>
+
+            <div class="cross-instrument">
+              <div class="cross-grid" id="crossArrayMini" title="Live 40-Plate Cross Force-Plate Array"></div>
+              <div class="sync-rail" style="margin-top:0;">
+                <div class="rail-row">
+                  <div class="rail-meta">
+                    <strong data-i18n="trinity.r1">OPTICAL MOCAP</strong>
+                    <span>100 Hz · 1×</span>
+                  </div>
+                  <div class="rail-ticks" id="mocapTicks"></div>
+                </div>
+                <div class="rail-row">
+                  <div class="rail-meta">
+                    <strong data-i18n="trinity.r2">40-PLATE 6D FORCE</strong>
+                    <span style="color:var(--accent);">1000 Hz · 10×</span>
+                  </div>
+                  <div class="rail-ticks" id="forceTicks"></div>
+                </div>
+                <div class="mono-meta" style="color:var(--accent);padding-top:4px;">N_FORCE = 10 × N_MOCAP · DRIFT &lt; 1 N</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-panel">
+            <div class="kicker" style="margin-bottom:14px;" data-i18n="trinity.dvKicker">DUAL-VIEW STORAGE + ×2 MIRRORING</div>
+            <h3 class="trinity-title" style="margin-bottom:8px;" data-i18n="trinity.c4Title">Uncut 1–3 Min Long Episodes + Subtask Frame Index</h3>
+            <p class="body-copy" data-i18n="trinity.c4Desc">Underlying 100–500 MB LeRobot v3.0 Parquet shards preserve full continuous 1–3 min sequences (with 2 s static standing buffers), while metadata indexes frame-accurate subtask intervals [start_frame, end_frame, action_label] plus sagittal ×2 mirror augmentation swapping L/R joints and 6-axis force channels.</p>
+
+            <div class="dv-strip">
+              <div class="dv-seg" style="width:12%;background:#1f2124;color:#8e8f90;">2S</div>
+              <div class="dv-seg" style="width:28%;background:#2d3035;color:#ffffff;">WALK</div>
+              <div class="dv-seg" style="width:22%;background:#c2e922;color:#000000;font-weight:500;">180° TURN</div>
+              <div class="dv-seg" style="width:26%;background:#ffffff;color:#000000;font-weight:500;">RECOVERY</div>
+              <div class="dv-seg" style="width:12%;background:#1f2124;color:#8e8f90;">2S</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:12px;" class="mono-meta">
+              <span>SHARD: 100–500 MB PARQUET</span>
+              <span style="color:var(--accent);">STREAMING=TRUE · MIRROR ×2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAND 04 (MATTE CHARCOAL): C1–C6 ACTION TAXONOMY & V1/V2 ROADMAP
+         ===================================================================== -->
+    <section id="taxonomy" class="band band-charcoal band-dots">
+      <span class="fiducial-tl" aria-hidden="true"></span>
+      <span class="fiducial-tr" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="grid-12 section-head-split reveal">
+          <div class="sh-left">
+            <div class="kicker" data-i18n="taxonomy.kicker">ACTION TAXONOMY &amp; RELEASE SCALE</div>
+            <h2 class="display-h2" data-i18n="taxonomy.title">SIX WHOLE-BODY CONTROL DIMENSIONS.</h2>
+          </div>
+          <div class="sh-right">
+            <p class="lead-copy" data-i18n="taxonomy.desc">Curated specifically for humanoid whole-body control (WBC), RL tracking, external push recovery, and loaded loco-manipulation across balanced subject anthropometrics.</p>
+          </div>
+        </div>
+
+        <div class="tax-controls reveal">
+          <div class="seg-switch" role="tablist">
+            <button type="button" class="seg-btn active" data-ver="v1" data-i18n="taxonomy.v1Btn">V1 STARTER (1–3H)</button>
+            <button type="button" class="seg-btn" data-ver="v2" data-i18n="taxonomy.v2Btn">V2 BENCHMARK (5–15H)</button>
+          </div>
+          <div class="mono-meta" id="subjectChip" style="color:var(--text-primary);"></div>
+        </div>
+
+        <div class="tax-grid reveal" id="taxonomyGrid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAND 05 (#000000): 6-STAGE PIPELINE & 5-LAYER ANNOTATION SCHEMA
+         ===================================================================== -->
+    <section id="pipeline" class="band band-void">
+      <div class="wrap">
+        <div class="grid-12 section-head-split reveal">
+          <div class="sh-left">
+            <div class="kicker" data-i18n="pipeline.kicker">END-TO-END PRODUCTION CLOSED LOOP</div>
+            <h2 class="display-h2" data-i18n="pipeline.title">SIX-STAGE INDUSTRIAL DATA PIPELINE.</h2>
+          </div>
+          <div class="sh-right">
+            <p class="lead-copy" data-i18n="pipeline.desc">Traceable from sub-millimeter optical/force-plate calibration to automated 7-step cleaning, SMPL fitting, quantitative QC gatekeeping, and clean-room Hugging Face Hub verification.</p>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="pipe-rail" id="pipelineRail"></div>
+          <div class="pipe-panel" id="pipelineDetail"></div>
+        </div>
+
+        <!-- 5-Layer Annotation Stack -->
+        <div id="annotations" class="layers-block reveal">
+          <div class="grid-12 section-head-split" style="margin-bottom:44px;">
+            <div class="sh-left">
+              <div class="kicker" data-i18n="annotations.kicker">FIVE-LAYER HIERARCHICAL SCHEMA (L1–L5)</div>
+              <h2 class="display-h2" data-i18n="annotations.title">FROM GROUND PHYSICS TO CONTROL COMMANDS.</h2>
+            </div>
+            <div class="sh-right">
+              <p class="lead-copy" data-i18n="annotations.desc">Every Parquet frame links raw 6-axis contact mechanics, smoothed root velocity targets, terrain/load metadata, A/B/C quality scores, and anthropometric calibration tables.</p>
+            </div>
+          </div>
+
+          <div class="layers-layout">
+            <div class="layer-nav" id="layerStack"></div>
+            <div class="layer-panel" id="layerDetail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAND 06 (MATTE CHARCOAL): QC GATE (A/B/C) & GLOBAL BENCHMARK MATRIX
+         ===================================================================== -->
+    <section id="qc" class="band band-charcoal band-dots">
+      <span class="fiducial-tl" aria-hidden="true"></span>
+      <span class="fiducial-tr" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="grid-12 section-head-split reveal">
+          <div class="sh-left">
+            <div class="kicker" data-i18n="qc.kicker">QUANTITATIVE QUALITY GATE</div>
+            <h2 class="display-h2">
+              <span data-i18n="qc.titleA">ZERO-COMPROMISE</span>
+              <span class="cv-box" data-i18n="qc.titleBox">A / B / C GATE</span>
+            </h2>
+          </div>
+          <div class="sh-right">
+            <p class="lead-copy" data-i18n="qc.desc">Every episode is mechanically audited across 7 physical and structural dimensions prior to packaging. Non-compliant samples are hard-blocked from default training sets.</p>
+          </div>
+        </div>
+
+        <div class="swiss-table-wrap reveal">
+          <table class="swiss-table" id="qcTable"></table>
+        </div>
+
+        <!-- Benchmark Comparison -->
+        <div id="compare" style="margin-top:clamp(76px, 8vw, 118px);">
+          <div class="grid-12 section-head-split reveal">
+            <div class="sh-left">
+              <div class="kicker" data-i18n="compare.kicker">GLOBAL BENCHMARK COMPARISON</div>
+              <h2 class="display-h2" data-i18n="compare.title">KINEMATICS ALONE IS NOT ENOUGH.</h2>
+            </div>
+            <div class="sh-right">
+              <p class="lead-copy" data-i18n="compare.desc">Everything leading motion capture datasets offer — unified with 40-plate hardware-locked 6-axis ground reaction forces, dynamics closure verification, and commercial CC BY 4.0 raw licensing.</p>
+            </div>
+          </div>
+
+          <div class="swiss-table-wrap reveal">
+            <table class="swiss-table" id="compareTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAND 07 (#000000): DEVELOPER ACCESS, REPOSITORY & LICENSING
+         ===================================================================== -->
+    <section id="access" class="band band-void">
+      <div class="wrap">
+        <div class="grid-12 section-head-split reveal">
+          <div class="sh-left">
+            <div class="kicker" data-i18n="access.kicker">DEVELOPER ACCESS · LEROBOT V3.0</div>
+            <h2 class="display-h2" data-i18n="access.title">STREAM DIRECTLY INTO YOUR RL STACK.</h2>
+          </div>
+          <div class="sh-right">
+            <p class="lead-copy" data-i18n="access.desc">Three lines of Python for zero-download Hugging Face Parquet streaming, instant Grade-A &amp; subtask filtering, and clean stratified IP boundaries.</p>
+          </div>
+        </div>
+
+        <div class="dev-split reveal">
+          <div class="dev-pane">
+            <div class="pane-bar">
+              <span class="mono-meta" data-i18n="access.repoHeader">REPOSITORY LAYOUT · LEROBOT V3.0</span>
+              <span class="mono-meta" style="color:var(--accent);">ARROW VERIFIED</span>
+            </div>
+            <div class="repo-tree">
+              <div><span class="rt-dir">bsr-intelligence/humanoid-mocap-ft-dataset/</span></div>
+              <div>├── <span class="rt-file">README.md</span> <span class="rt-note"># Card, YAML tags, stratified licenses</span></div>
+              <div>├── <span class="rt-dir">meta/</span> <span class="rt-note"># info.json, stats.json, episodes/tasks/subtasks</span></div>
+              <div>├── <span class="rt-dir">data_raw_50pt/</span><span class="rt-badge">CC BY 4.0</span></div>
+              <div>│   └── <span class="rt-file">chunk-000/file-*.parquet</span> <span class="rt-note"># 100–500 MB · 50-Pt + 6D F/T</span></div>
+              <div>├── <span class="rt-dir">data_smpl/</span><span class="rt-badge" style="border-color:#6a6b6d;color:#cfcfcf;">SMPL NOTICE</span></div>
+              <div>│   └── <span class="rt-file">chunk-000/*.parquet + *.npz</span> <span class="rt-note"># AMASS-compat + 6D</span></div>
+              <div>├── <span class="rt-dir">raw_aligned_1to10/</span> <span class="rt-note"># 100 Hz MoCap : 1000 Hz 40-Plate</span></div>
+              <div>├── <span class="rt-dir">assets/</span> <span class="rt-note"># Synced 50-Pt, SMPL &amp; 6D vector previews</span></div>
+              <div>└── <span class="rt-dir">scripts/</span><span class="rt-badge">APACHE-2.0</span></div>
+              <div>    └── <span class="rt-file">clean_7step.py · fit_smpl.py · load_lerobot.py</span></div>
+            </div>
+          </div>
+
+          <div class="dev-pane">
+            <div class="pane-bar">
+              <div class="tab-strip" id="codeTabs">
+                <button type="button" class="code-tab active" data-code="hf" data-i18n="access.tabs.hf">HF STREAMING</button>
+                <button type="button" class="code-tab" data-code="slice" data-i18n="access.tabs.slice">SUBTASK SLICE</button>
+                <button type="button" class="code-tab" data-code="smpl" data-i18n="access.tabs.smpl">SMPL + 6D</button>
+                <button type="button" class="code-tab" data-code="bib" data-i18n="access.tabs.bib">BIBTEX</button>
+              </div>
+              <button type="button" class="copy-mini" id="copyCodeBtn">
+                <span id="copyCodeLabel" data-i18n="access.copyBtn">COPY</span>
+              </button>
+            </div>
+            <pre class="code-pre" id="codeDisplay"></pre>
+          </div>
+        </div>
+
+        <div class="license-strip reveal">
+          <div class="license-cell">
+            <div class="kicker" style="margin-bottom:12px;">CC BY 4.0</div>
+            <h3 class="trinity-title" style="font-size:1.12rem;" data-i18n="access.lic1Title">Raw 50-Pt Skeleton + 6-Axis F/T</h3>
+            <p class="body-copy" data-i18n="access.lic1Desc">Full commercial and academic freedom with attribution. Direct access to highest-fidelity raw aligned kinematics, 6-axis GRF/torque, and L1 contact annotations.</p>
+          </div>
+          <div class="license-cell">
+            <div class="kicker" style="margin-bottom:12px;">APACHE-2.0</div>
+            <h3 class="trinity-title" style="font-size:1.12rem;" data-i18n="access.lic2Title">Cleaning, Retargeting &amp; Loader Scripts</h3>
+            <p class="body-copy" data-i18n="access.lic2Desc">Permissive enterprise software license covering 7-step preprocessing, 50pt-to-SMPL conversion, and visualization tools. Zero SMPL .pkl weights stored in repository.</p>
+          </div>
+          <div class="license-cell">
+            <div class="kicker" style="margin-bottom:12px;">SMPL / MESHCAPADE</div>
+            <h3 class="trinity-title" style="font-size:1.12rem;" data-i18n="access.lic3Title">Converted SMPL / AMASS Assets</h3>
+            <p class="body-copy" data-i18n="access.lic3Desc">Clearly isolated under data_smpl/ with explicit README boundary notices adhering to SMPL / Meshcapade licensing terms for risk-free compliance auditing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       BAND 08 (MATTE CHARCOAL): ENTERPRISE CTA & MONUMENTAL FOOTER
+       ===================================================================== -->
+  <footer class="footer-band">
+    <span class="fiducial-tl" aria-hidden="true"></span>
+    <span class="fiducial-tr" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="grid-12 footer-cta-row reveal">
+        <div class="fcta-left">
+          <div class="kicker" data-i18n="cta.kicker">LOOKING FOR CUSTOM EMBODIED DATA?</div>
+          <h2 class="display-h2">
+            <span data-i18n="cta.titleA">CUSTOM TERRAINS, PAYLOADS &amp;</span>
+            <span class="cv-box" data-i18n="cta.titleBox">TARGET URDF</span>
+            <span data-i18n="cta.titleB">DATA COLLECTION.</span>
+          </h2>
+          <p class="lead-copy" style="margin-top:20px;max-width:620px;" data-i18n="cta.desc">
+            BSR Intelligence Technology delivers enterprise-grade 50-point optical + 40-plate 6-axis force capture tailored to your humanoid robot, dynamic stability benchmarks, and commercial IP requirements.
+          </p>
+        </div>
+
+        <div class="fcta-right">
+          <button type="button" class="cta-block" data-open-modal>
+            <span>
+              <span data-i18n="cta.btnPrimary">REQUEST CUSTOM CAPTURE</span>
+              <span class="cta-block-sub" data-i18n="cta.btnPrimarySub">Enterprise DaaS · Commercial Licensing</span>
+            </span>
+            <span class="corner-sq"></span>
+          </button>
+
+          <button type="button" class="cta-sweep" id="btnExportSpec">
+            <span data-i18n="cta.btnSecondary">EXPORT TECHNICAL SPEC (.MD)</span>
+            <span class="sq-dot"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-main">
+        <div>
+          <span class="brand-plate" style="margin-bottom:16px;">
+            <img src="./assets/bsr-logo-white.png" alt="BSR 佰赛睿" />
+          </span>
+          <div style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:4px;" data-i18n="footer.companyEn">BSR Intelligence Technology Co., Ltd.</div>
+          <div style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:14px;" data-i18n="footer.companyZh">南京佰赛睿智能科技有限公司</div>
+          <p class="body-copy" style="max-width:340px;font-size:0.84rem;" data-i18n="footer.tagline">Engineering physics-grounded multimodal motion &amp; contact dynamics infrastructure for next-generation humanoid robots.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.col1">/ DATASET</h4>
+          <a href="#viewer" data-i18n="footer.lViewer">Live 3D Workbench</a>
+          <a href="#overview" data-i18n="footer.lOverview">Trinity Architecture</a>
+          <a href="#taxonomy" data-i18n="footer.lTaxonomy">C1–C6 Taxonomy</a>
+          <a href="#pipeline" data-i18n="footer.lPipeline">6-Stage Pipeline</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.col2">/ STANDARDS</h4>
+          <a href="#annotations" data-i18n="footer.lSchema">5-Layer Metadata</a>
+          <a href="#qc" data-i18n="footer.lQc">A/B/C Quality Gate</a>
+          <a href="#compare" data-i18n="footer.lCompare">Benchmark Matrix</a>
+          <a href="#access" data-i18n="footer.lLicense">CC BY 4.0 / Apache-2.0</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.col3">/ CONNECT</h4>
+          <a href="#access" data-i18n="footer.lHf">Hugging Face Hub</a>
+          <a href="#viewer" data-i18n="footer.lGithub">3D Showcase Viewport</a>
+          <a href="javascript:void(0)" data-open-modal data-i18n="footer.lInquiry">Enterprise Capture</a>
+          <span data-i18n="footer.lLocation">Nanjing, Jiangsu, China</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright">© 2026 BSR Intelligence Technology Co., Ltd. (南京佰赛睿智能科技有限公司). All rights reserved.</span>
+        <span>BSR-KINEFORCE V1.0 // 40-PLATE SYNC // LEROBOT V3.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom-Right Dock (Bones Studio Signature) -->
+  <div class="floating-dock" id="floatingDock">
+    <a href="#access" class="cta-sweep dock-cta">
+      <span data-i18n="dock.download">DOWNLOAD ON HUGGING FACE</span>
+      <span class="sq-dot"></span>
+    </a>
+    <button type="button" class="dock-top" id="btnScrollTop" title="Back to top" aria-label="Back to top">↑</button>
+  </div>
+
+  <!-- Enterprise Custom Capture Modal -->
+  <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+        <div>
+          <div class="kicker" style="margin-bottom:10px;">ENTERPRISE DATA ENGINEERING</div>
+          <h3 id="modalTitle" style="font-family:var(--font-display);font-size:1.45rem;font-weight:400;" data-i18n="modal.title">Request Custom Dataset / Commercial Partnership</h3>
+        </div>
+        <button type="button" class="copy-mini" id="closeModalBtn" aria-label="Close">ESC ✕</button>
+      </div>
+
+      <form class="form-stack" id="inquiryForm">
+        <div>
+          <label for="fName" data-i18n="modal.nameLbl">Name / Role</label>
+          <input type="text" id="fName" class="form-ctrl" required />
+        </div>
+        <div>
+          <label for="fOrg" data-i18n="modal.orgLbl">Organization / Company</label>
+          <input type="text" id="fOrg" class="form-ctrl" required />
+        </div>
+        <div>
+          <label for="fEmail" data-i18n="modal.emailLbl">Work Email</label>
+          <input type="email" id="fEmail" class="form-ctrl" required />
+        </div>
+        <div>
+          <label for="fScope" data-i18n="modal.scopeLbl">Primary Interest</label>
+          <select id="fScope" class="form-ctrl">
+            <option value="v1v2" data-i18n="modal.opt1">Full V1/V2 BSR-KineForce Dataset Early Access</option>
+            <option value="custom" data-i18n="modal.opt2">Custom Terrain / Perturbation / Payload Capture</option>
+            <option value="retarget" data-i18n="modal.opt3">Target Humanoid URDF Retargeting &amp; Feasibility Audit</option>
+            <option value="enterprise" data-i18n="modal.opt4">Enterprise Commercial Licensing &amp; DaaS Partnership</option>
+          </select>
+        </div>
+        <div>
+          <label for="fNotes" data-i18n="modal.notesLbl">Technical Requirements (Optional)</label>
+          <textarea id="fNotes" rows="3" class="form-ctrl"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:14px;margin-top:8px;">
+          <button type="button" class="copy-mini" id="cancelModalBtn" data-i18n="modal.cancel">CANCEL</button>
+          <button type="submit" class="wb-btn wb-btn-accent" style="padding:10px 22px;" data-i18n="modal.submit">SUBMIT INQUIRY</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./assets/laser-cloud-3d.js"></script>
+  <script src="./hero3d.js"></script>
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

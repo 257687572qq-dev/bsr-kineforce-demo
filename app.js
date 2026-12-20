@@ -1,7 +1,7 @@
 /* ==========================================================================
-   BSR-KINEFORCE Controller
+   BSR-KINEFORCE Official Public Controller
    Scroll-aware hairline navbar, floating dock, EN (default) / ZH toggle,
-   verified README.md quick-load examples, C1–C6 taxonomy & 6-run QC table
+   standard Python quick-start examples (Parquet, SMPL, AMASS, C3D, MP4)
    ========================================================================== */
 
 (function () {
@@ -9,7 +9,7 @@
 
   const state = {
     lang: 'en',
-    taxonomyVer: 'taxonomy',
+    taxonomyVer: 'all',
     activeStage: 0,
     activeLayer: 0,
     activeCode: 'parquet',
@@ -17,51 +17,49 @@
   };
 
   const CODE_SNIPPETS = {
-    parquet: `# A. Load 100 Hz 50-Pt Mocap + 1000 Hz Total Force (LeRobot v3.0-style Parquet)
+    parquet: `# Load 100 Hz Optical Mocap + 1000 Hz 6-Axis Force (Apache Parquet)
 import numpy as np
 import pyarrow.parquet as pq
 
-tbl = pq.read_table("C1_locomotion/S01_walk_normal/data_raw_50pt/chunk-000/file-000.parquet")
+tbl = pq.read_table("C1_locomotion/<action>/data_raw_50pt/chunk-000/file-000.parquet")
 df = tbl.to_pandas()
 print(df[["episode_index", "frame_index", "timestamp", "l1.contact_mode", "l1.shared_plate_flag"]].head())
 
-# 1000 Hz net GRF, flattened: (29882, 10, 3) -> (298820, 3) N; NaN = LRDT missing sample
+# 1000 Hz net ground reaction force (N) in right-handed FLU coordinates; NaN = missing sample
 grf_1000hz = tbl["observation.ft_total_grf_1000hz"].combine_chunks().values.to_numpy(zero_copy_only=False).reshape(-1, 3)
-grf_1000hz_valid = np.asarray(tbl["observation.ft_total_grf_1000hz_valid"].to_pylist(), dtype=bool).reshape(-1)`,
+grf_valid  = np.asarray(tbl["observation.ft_total_grf_1000hz_valid"].to_pylist(), dtype=bool).reshape(-1)`,
 
-    smpl: `# B. Load SMPL Universal Format (50 Hz, exact 2:1 aligned)
+    smpl: `# Load Synchronized 50 Hz SMPL Parquet (Exact 2:1 Aligned)
 import pyarrow.parquet as pq
 
-tbl_smpl = pq.read_table("C1_locomotion/S01_walk_normal/data_smpl/chunk-000/file-000.parquet")
+tbl_smpl = pq.read_table("C1_locomotion/<action>/data_smpl/chunk-000/file-000.parquet")
 print(tbl_smpl.schema)
 
-# Example: 50 Hz rows eligible for complete-step left-foot force analysis.
-# Keep unknown/shared flags visible; do not read unknown contact as definite swing.
+# Select frames with valid complete-step left-foot force while respecting nullable unknown flags
 smpl = tbl_smpl.to_pandas()
 eligible_left = (~smpl["l1.unknown_left"]) & smpl["l1.step_force_valid_left"]`,
 
-    amass: `# C. Load AMASS-Compatible .npz (frozen S01 betas across all 6 actions)
+    amass: `# Load AMASS-Compatible .npz (Global FLU Coordinates, SI Units)
 import numpy as np
 
-amass = np.load("C1_locomotion/S01_walk_normal/data_smpl/amass_npz/S01_C1_walk_normal_RUN002_0kg_20261216.npz")
-trans = amass["trans"]       # (14941, 3) m, global FLU
-poses = amass["poses"]       # (14941, 72) axis-angle
-betas = amass["betas"]       # (10,) frozen subject shape
-ft_left = amass["ft_left"]   # (14941, 6) exclusive-plate foot GRF/GRM (may be partial or 0 on shared frames)`,
+amass = np.load("C1_locomotion/<action>/data_smpl/amass_npz/<trial>.npz")
+trans   = amass["trans"]     # (T, 3) global root translation (m, FLU)
+poses   = amass["poses"]     # (T, 72) axis-angle joint poses
+betas   = amass["betas"]     # (10,) consistent subject shape parameters
+ft_left = amass["ft_left"]   # (T, 6) synchronized exclusive-plate foot GRF/GRM`,
 
-    c3d: `# D. Load Full 1000 Hz C3D (100 Hz Markers + 1000 Hz x 40 Type-2 Platforms)
+    c3d: `# Load Standard Biomechanics Type-2 C3D (100 Hz Markers + 1000 Hz x 40 Platforms)
 import ezc3d
 
-c3d = ezc3d.c3d("C1_locomotion/S01_walk_normal/data_c3d/S01_C1_walk_normal_RUN002_0kg_20261216.c3d", extract_forceplat_data=True)
-points_mm = c3d["data"]["points"]      # (4, 50, 29882) mm @ 100 Hz
-platforms = c3d["data"]["platform"]    # 40 Type-2 platforms @ 1000 Hz
-print(platforms[0]["force"].shape, platforms[0]["center_of_pressure"].shape)
-# All 6 C3Ds contain full native 40-plate x 1000 Hz calibrated waveforms from raw/force-raw.bin`,
+c3d = ezc3d.c3d("C1_locomotion/<action>/data_c3d/<trial>.c3d", extract_forceplat_data=True)
+points_mm = c3d["data"]["points"]      # (4, 50, T) 3D marker coordinates (mm @ 100 Hz)
+platforms = c3d["data"]["platform"]    # 40 Type-2 force platforms @ 1000 Hz (z = 0 surface)
+print(platforms[0]["force"].shape, platforms[0]["center_of_pressure"].shape)`,
 
-    video: `# E. Load Synchronized Head-Blurred Reference RGB Video
+    video: `# Load Synchronized Head-Blurred Reference RGB Video
 import imageio.v3 as iio
 
-path = "C1_locomotion/S01_walk_normal/videos/observation.images.ref_cam/chunk-000/file-000.mp4"
+path = "C1_locomotion/<action>/videos/observation.images.ref_cam/chunk-000/file-000.mp4"
 meta = iio.immeta(path)
 frame0 = iio.imread(path, index=0)
 print(frame0.shape, meta)`,
@@ -141,15 +139,12 @@ print(frame0.shape, meta)`,
     const chip = document.getElementById('subjectChip');
     if (!grid) return;
 
-    const isEpisodes = state.taxonomyVer === 'episodes';
-    if (chip) chip.textContent = isEpisodes ? d.v2Subjects : d.v1Subjects;
+    const onlyAvail = state.taxonomyVer === 'avail';
+    if (chip) chip.textContent = onlyAvail ? d.v2Subjects : d.v1Subjects;
 
-    const list = isEpisodes ? d.episodes : d.items;
+    const list = onlyAvail ? d.items.filter(x => x.status === 'avail') : d.items;
     grid.innerHTML = list.map(item => {
-      const badgeHtml = isEpisodes
-        ? `<span class="${item.grade.includes('A') ? 'tax-status-avail' : 'tax-status-upcoming'}">${item.grade}</span>`
-        : `<span class="${item.status === 'avail' ? 'tax-status-avail' : 'tax-status-upcoming'}">${item.status === 'avail' ? d.availLabel : d.upcomingLabel}</span>`;
-
+      const badgeHtml = `<span class="${item.status === 'avail' ? 'tax-status-avail' : 'tax-status-upcoming'}">${item.status === 'avail' ? d.availLabel : d.upcomingLabel}</span>`;
       return `
         <article class="tax-cell">
           <div class="tax-top">
@@ -254,7 +249,7 @@ print(frame0.shape, meta)`,
     const cur = d.layers[state.activeLayer];
     detail.innerHTML = `
       <div>
-        <div class="kicker" style="margin-bottom:14px;">${cur.id} · CONTRACT SPECIFICATION</div>
+        <div class="kicker" style="margin-bottom:14px;">LAYER ${cur.id} · STANDARD SPECIFICATION</div>
         <h3 class="trinity-title" style="font-size:1.5rem;margin-bottom:12px;">${cur.title}</h3>
         <p class="body-copy">${cur.desc}</p>
         <div class="schema-fields">
@@ -295,7 +290,7 @@ print(frame0.shape, meta)`,
       el.innerHTML = `
         <thead>
           <tr>
-            ${d.headers.map((h, i) => `<th${i === 4 ? ' style="color:var(--accent);"' : ''}>${h}</th>`).join('')}
+            ${d.headers.map((h, i) => `<th${i === 3 ? ' style="color:var(--accent);"' : ''}>${h}</th>`).join('')}
           </tr>
         </thead>
         <tbody>
@@ -303,12 +298,8 @@ print(frame0.shape, meta)`,
             <tr>
               <td style="font-weight:500;">${r[0]}</td>
               <td class="cell-mono" style="color:var(--text-secondary);">${r[1]}</td>
-              <td class="cell-mono">${r[2]}</td>
-              <td class="cell-mono">${r[3]}</td>
-              <td class="${r[4] === 'A' ? 'cell-a' : 'cell-b'}" style="font-weight:600;">${r[4]}</td>
-              <td class="cell-mono">${r[5]}</td>
-              <td class="cell-mono">${r[6]}</td>
-              <td class="cell-mono">${r[7]}</td>
+              <td style="color:var(--text-secondary);">${r[2]}</td>
+              <td class="cell-a">${r[3]}</td>
             </tr>
           `).join('')}
         </tbody>
@@ -503,28 +494,27 @@ print(frame0.shape, meta)`,
 
     document.getElementById('btnExportSpec')?.addEventListener('click', () => {
       const txt = [
-        '# BSR-KINEFORCE — Humanoid Mocap, 6D Foot Force & Synchronized Video Dataset',
+        '# BSR-KINEFORCE — Multimodal Humanoid Motion Capture & 6D Force Dataset',
         'BSR Intelligence Technology Company, Ltd. | 南京佰赛睿智能科技有限公司',
         'Homepage: https://257687572qq-dev.github.io/bsr-kineforce-demo/ | Contact: contact@bsr-robotics.com',
         '',
-        '- Scope (C1_locomotion, S01 75 kg / 183 cm): 6 episodes, 181,314 frames @ 100 Hz, 30.21 min',
-        '- Authoritative Source: LRDT lrdt-processed-v1.1 (ca8d6e2, projection_cop_temporal_v7) in right-handed FLU',
-        '- Modalities: 50-marker optical mocap (100 Hz), 60-bone skeleton (100 Hz), SMPL (50 Hz, 2:1 aligned),',
-        '  40-plate x 1000 Hz 6D GRF/GRM & Type-2 C3D (0.0 N ezc3d round-trip diff), head-blurred MP4 video',
-        '- Force Verification: 250,977 valid 1000 Hz per-foot records match 100 Hz force_feet means within 4.88e-5',
-        '- C1 QC Summary: S=0, A=3, B=3, C=0, Reject=0 | 3/6 Full-Episode S/A | 95.05% Mean 5s Clean Window',
-        '- Layered License: CC BY-NC 4.0 (data/C3D/video/meta), CC BY-NC 4.0 + SMPL/Meshcapade (data_smpl/, 0 .pkl),',
-        '  Apache-2.0 (scripts/ in separate code repo)',
+        '- Modalities: 100 Hz 50-marker optical motion capture & 60-bone skeleton, 1000 Hz 40-plate 6-axis GRF/GRM,',
+        '  50 Hz synchronized SMPL / AMASS .npz, Type-2 C3D biomechanics files, and head-blurred reference RGB video (MP4)',
+        '- Coordinate & Unit Standard: Right-handed FLU (+X Forward, +Y Left, +Z Up), SI units (m, N, N·m)',
+        '- Action Taxonomy: C1 Locomotion (Available), C2 Transition, C3 Agility, C4 Terrain, C5 Perturbation, C6 Loco-Manipulation',
+        '- Open Standards: Apache Parquet (LeRobot-style layout), AMASS .npz, Type-2 C3D, SHA-256 release manifest',
+        '- Layered License: CC BY-NC 4.0 (core data, C3D, video, metadata), CC BY-NC 4.0 + SMPL / Meshcapade (data_smpl/, 0 .pkl),',
+        '  Apache-2.0 (processing & verification scripts in separate code repository)',
         '- Acknowledgments: FZMotion (https://ymate3d.com/) & NBIT FP (http://www.nbit6d.com/)'
       ].join('\n');
       const blob = new Blob([txt], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'BSR-KINEFORCE-Spec.md';
+      a.download = 'BSR-KINEFORCE-Overview.md';
       a.click();
       URL.revokeObjectURL(url);
-      showToast(state.lang === 'zh' ? '已导出数据集技术规格 (.md)' : 'EXPORTED BSR-KINEFORCE-SPEC.MD');
+      showToast(state.lang === 'zh' ? '已导出数据集技术概览 (.md)' : 'EXPORTED BSR-KINEFORCE-OVERVIEW.MD');
     });
 
     const modal = document.getElementById('inquiryModal');

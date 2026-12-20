@@ -1,7 +1,7 @@
 /* ==========================================================================
-   BSR-KineForce v2.0 Controller
-   Scroll-aware hairline navbar (Figure AI), floating dock (Bones Studio),
-   instant EN (default) / ZH switching, live 40-plate cross-array simulation
+   BSR-KINEFORCE Controller
+   Scroll-aware hairline navbar, floating dock, EN (default) / ZH toggle,
+   verified README.md quick-load examples, C1–C6 taxonomy & 6-run QC table
    ========================================================================== */
 
 (function () {
@@ -9,65 +9,70 @@
 
   const state = {
     lang: 'en',
-    taxonomyVer: 'v1',
+    taxonomyVer: 'taxonomy',
     activeStage: 0,
     activeLayer: 0,
-    activeCode: 'hf',
+    activeCode: 'parquet',
     fullscreen: false
   };
 
   const CODE_SNIPPETS = {
-    hf: `# Stream Grade-A 50-Pt Skeleton + 40-Plate 6-Axis Force/Torque (CC BY 4.0)
-from datasets import load_dataset
-
-ds = load_dataset(
-    "bsr-intelligence/humanoid-mocap-ft-dataset",
-    data_dir="data_raw_50pt",
-    split="train",
-    streaming=True,
-)
-
-for frame in ds:
-    if frame["qc_grade"] == "A" and frame["frame_lock_1to10_pass"]:
-        q_50pt = frame["skeleton_50pt_pos"]       # Global right-hand Z-up (m)
-        ft_lr  = frame["foot_6axis_wrench_lr"]    # [Fx, Fy, Fz, Mx, My, Mz] (N, N·m)
-        cop_lr = frame["local_cop_xy"]            # L1 Ground-Truth CoP & Contact Mask
-        break`,
-
-    slice: `# Dual-View Access: Continuous Episode + Subtask Frame Index (LeRobot v3.0)
+    parquet: `# A. Load 100 Hz 50-Pt Mocap + 1000 Hz Total Force (LeRobot v3.0-style Parquet)
+import numpy as np
 import pyarrow.parquet as pq
 
-subtasks = pq.read_table("meta/subtasks.parquet").to_pandas()
-episodes = pq.read_table("meta/episodes.parquet").to_pandas()
+tbl = pq.read_table("C1_locomotion/S01_walk_normal/data_raw_50pt/chunk-000/file-000.parquet")
+df = tbl.to_pandas()
+print(df[["episode_index", "frame_index", "timestamp", "l1.contact_mode", "l1.shared_plate_flag"]].head())
 
-# Filter Grade-A push recovery slices (C5) with < 0.02 m/s foot-slip velocity
-grade_a = episodes.query("qc_grade == 'A' and foot_slip_vel_mps < 0.02")["episode_id"]
-slices = subtasks[
-    (subtasks["episode_id"].isin(grade_a)) &
-    (subtasks["action_label"] == "perturbation_push_recovery")
-][["episode_id", "start_frame", "end_frame", "action_label"]]
+# 1000 Hz net GRF, flattened: (29882, 10, 3) -> (298820, 3) N; NaN = LRDT missing sample
+grf_1000hz = tbl["observation.ft_total_grf_1000hz"].combine_chunks().values.to_numpy(zero_copy_only=False).reshape(-1, 3)
+grf_1000hz_valid = np.asarray(tbl["observation.ft_total_grf_1000hz_valid"].to_pylist(), dtype=bool).reshape(-1)`,
 
-print(f"Loaded {len(slices)} Grade-A push recovery intervals.")`,
+    smpl: `# B. Load SMPL Universal Format (50 Hz, exact 2:1 aligned)
+import pyarrow.parquet as pq
 
-    smpl: `# Drop-in AMASS-Compatible SMPL + Frame-Locked 6-Axis Force Loading
+tbl_smpl = pq.read_table("C1_locomotion/S01_walk_normal/data_smpl/chunk-000/file-000.parquet")
+print(tbl_smpl.schema)
+
+# Example: 50 Hz rows eligible for complete-step left-foot force analysis.
+# Keep unknown/shared flags visible; do not read unknown contact as definite swing.
+smpl = tbl_smpl.to_pandas()
+eligible_left = (~smpl["l1.unknown_left"]) & smpl["l1.step_force_valid_left"]`,
+
+    amass: `# C. Load AMASS-Compatible .npz (frozen S01 betas across all 6 actions)
 import numpy as np
 
-sample  = np.load("data_smpl/S04_flat_C5_push_recovery_0kg_20261214_01.npz")
-trans   = sample["trans"]                 # (T, 3) Root translation (Z-up)
-poses   = sample["poses"]                 # (T, 156) Quaternion-cleaned poses
-betas   = sample["betas"]                 # (16,) Fixed subject betas
-fps     = float(sample["mocap_framerate"])  # 50.0 Hz (or 100 Hz raw 1:10)
+amass = np.load("C1_locomotion/S01_walk_normal/data_smpl/amass_npz/S01_C1_walk_normal_RUN002_0kg_20261216.npz")
+trans = amass["trans"]       # (14941, 3) m, global FLU
+poses = amass["poses"]       # (14941, 72) axis-angle
+betas = amass["betas"]       # (10,) frozen subject shape
+ft_left = amass["ft_left"]   # (14941, 6) exclusive-plate foot GRF/GRM (may be partial or 0 on shared frames)`,
 
-grf_lr  = sample["foot_6axis_wrench_lr"]  # (T, 2, 6) Synced 6-axis wrench
-contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
+    c3d: `# D. Load Full 1000 Hz C3D (100 Hz Markers + 1000 Hz x 40 Type-2 Platforms)
+import ezc3d
+
+c3d = ezc3d.c3d("C1_locomotion/S01_walk_normal/data_c3d/S01_C1_walk_normal_RUN002_0kg_20261216.c3d", extract_forceplat_data=True)
+points_mm = c3d["data"]["points"]      # (4, 50, 29882) mm @ 100 Hz
+platforms = c3d["data"]["platform"]    # 40 Type-2 platforms @ 1000 Hz
+print(platforms[0]["force"].shape, platforms[0]["center_of_pressure"].shape)
+# All 6 C3Ds contain full native 40-plate x 1000 Hz calibrated waveforms from raw/force-raw.bin`,
+
+    video: `# E. Load Synchronized Head-Blurred Reference RGB Video
+import imageio.v3 as iio
+
+path = "C1_locomotion/S01_walk_normal/videos/observation.images.ref_cam/chunk-000/file-000.mp4"
+meta = iio.immeta(path)
+frame0 = iio.imread(path, index=0)
+print(frame0.shape, meta)`,
 
     bib: `@dataset{bsr_kineforce_2026,
-  title     = {BSR-KineForce: A 50-Point Optical Motion Capture and Synchronized 40-Plate 6-Axis Force Dataset for Humanoid Whole-Body Control},
-  author    = {{BSR Intelligence Technology Co., Ltd.}},
+  author    = {{BSR Intelligence Technology Company, Ltd.}},
+  title     = {{BSR-KINEFORCE}: Humanoid Mocap, 6D Foot Force \\& Synchronized Video Dataset},
   year      = {2026},
-  publisher = {Hugging Face Hub},
-  note      = {LeRobot v3.0 compliant; Raw 50-Pt + 6D F/T under CC BY 4.0, Scripts under Apache-2.0},
-  url       = {https://huggingface.co/datasets/bsr-intelligence/humanoid-mocap-ft-dataset}
+  publisher = {BSR Intelligence Technology Company, Ltd.},
+  url       = {https://257687572qq-dev.github.io/bsr-kineforce-demo/},
+  note      = {License: CC BY-NC 4.0}
 }`
   };
 
@@ -89,149 +94,7 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
     toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
   }
 
-  /* 148,000-Point Laser Runner SVG Overlay (Exact j0.csv coords + Live Dust Wake + Parallax) */
-  function initLaserHero() {
-    const gridEl = document.getElementById('laserGrid');
-    const bonesEl = document.getElementById('laserBones');
-    const rigEl = document.getElementById('laserRig');
-    const heroEl = document.getElementById('heroSection');
-    const dustCanvas = document.getElementById('laserDustCanvas');
-    if (!gridEl || !bonesEl) return;
-
-    const lime = '#c2e922';
-    const mkLine = (a, b, col, w = 1, op = 1) =>
-      `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${col}" stroke-width="${w}" opacity="${op}" stroke-linecap="round" fill="none"/>`;
-    const mkDot = (a, r, fill, stroke = 'none', sw = 1, cls = '') =>
-      `<circle cx="${a[0]}" cy="${a[1]}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${cls ? ` class="${cls}"` : ''}/>`;
-
-    // 1. Perspective optical floor calibration grid
-    let gridHtml = '';
-    for (let i = -23; i <= 23; i++) {
-      gridHtml += mkLine([465 + i * 20, 479], [310 + i * 105, 650], '#9eaf85', 0.8);
-    }
-    for (let i = 0; i < 16; i++) {
-      gridHtml += mkLine([0, 496 + i * i * 0.78], [880, 496 + i * i * 0.78], '#9eaf85', 0.8);
-    }
-    gridEl.innerHTML = gridHtml;
-
-    // 2. Exact projected 15-joint coordinates from laser-kit/work/j0.csv
-    const pts = [
-      [557.2, 95.8],  [548.4, 132.5], [475.0, 294.6],
-      [464.7, 299.7], [587.0, 339.0], [555.3, 467.7],
-      [501.4, 141.6], [439.2, 189.9], [477.2, 258.5],
-      [483.8, 306.2], [424.3, 437.8], [326.4, 514.4],
-      [580.0, 165.8], [631.2, 224.9], [673.9, 170.2]
-    ];
-    const links = [
-      [0,1],[1,2],[2,3],[3,4],[4,5],
-      [1,6],[6,7],[7,8],[2,9],[9,10],
-      [10,11],[1,12],[12,13],[13,14]
-    ];
-    const hiddenJoints = new Set([1, 3, 9]);
-
-    bonesEl.innerHTML =
-      links.map(([a, b]) =>
-        mkLine(pts[a], pts[b], '#111800', 3, 0.35) +
-        mkLine(pts[a], pts[b], lime, 1.5, 0.92)
-      ).join('') +
-      pts.map((p, idx) => {
-        if (hiddenJoints.has(idx)) return '';
-        const delay = (idx * 0.21).toFixed(2);
-        return (
-          `<circle cx="${p[0]}" cy="${p[1]}" r="10.5" fill="#c2e92233" class="laser-halo" style="animation-delay:${delay}s"/>` +
-          mkDot(p, 4.8, lime, '#2c3810', 1.4) +
-          mkDot(p, 2.1, '#ffffff')
-        );
-      }).join('');
-
-    // 3. Silky 3D Perspective Camera Sway on Mouse Move (gentle micro-tilt, zero drag, preserves layout!)
-    if (heroEl && rigEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let targetRY = 0, targetRX = 0, targetTX = 0, targetTY = 0;
-      let curRY = 0, curRX = 0, curTX = 0, curTY = 0;
-      let swayActive = true;
-
-      heroEl.addEventListener('mousemove', e => {
-        const rect = heroEl.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-        const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-        targetRY = nx * 7.5;   // subtle ±3.75° 3D yaw sway
-        targetRX = -ny * 4.2;  // subtle ±2.1° 3D pitch sway
-        targetTX = -nx * 14;   // subtle horizontal depth shift
-        targetTY = -ny * 8;    // subtle vertical depth shift
-      }, { passive: true });
-
-      heroEl.addEventListener('mouseleave', () => {
-        targetRY = 0; targetRX = 0; targetTX = 0; targetTY = 0;
-      });
-
-      const animateSway = () => {
-        if (swayActive) {
-          curRY += (targetRY - curRY) * 0.075;
-          curRX += (targetRX - curRX) * 0.075;
-          curTX += (targetTX - curTX) * 0.075;
-          curTY += (targetTY - curTY) * 0.075;
-          rigEl.style.transform = `translate3d(${curTX.toFixed(2)}px, ${curTY.toFixed(2)}px, 0) rotateY(${curRY.toFixed(3)}deg) rotateX(${curRX.toFixed(3)}deg)`;
-        }
-        requestAnimationFrame(animateSway);
-      };
-      new IntersectionObserver(([entry]) => { swayActive = entry.isIntersecting; }).observe(heroEl);
-      requestAnimationFrame(animateSway);
-    }
-
-    // 4. Feather-light drifting laser dust wake behind the runner
-    if (dustCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const ctx = dustCanvas.getContext('2d');
-      let W = 0, H = 0;
-      const resize = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const r = dustCanvas.getBoundingClientRect();
-        W = Math.max(1, r.width);
-        H = Math.max(1, r.height);
-        dustCanvas.width = Math.round(W * dpr);
-        dustCanvas.height = Math.round(H * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      };
-      resize();
-      window.addEventListener('resize', resize);
-
-      const motes = Array.from({ length: 48 }, () => ({
-        x: 0.28 + Math.random() * 0.44,
-        y: 0.16 + Math.random() * 0.66,
-        vx: -(0.0005 + Math.random() * 0.0014),
-        vy: -(0.00004 + Math.random() * 0.00018),
-        r: 0.7 + Math.random() * 1.4,
-        lime: Math.random() < 0.34,
-        life: Math.random()
-      }));
-
-      let rafId = 0;
-      const drawDust = () => {
-        ctx.clearRect(0, 0, W, H);
-        for (const m of motes) {
-          m.x += m.vx;
-          m.y += m.vy;
-          m.life += 0.006;
-          if (m.x < 0.08 || m.life > 1) {
-            m.x = 0.44 + Math.random() * 0.24;
-            m.y = 0.18 + Math.random() * 0.62;
-            m.life = 0;
-          }
-          const alpha = Math.sin(m.life * Math.PI) * (m.lime ? 0.65 : 0.42);
-          ctx.fillStyle = m.lime ? `rgba(194,233,34,${alpha.toFixed(3)})` : `rgba(232,242,255,${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(m.x * W, m.y * H, m.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        rafId = requestAnimationFrame(drawDust);
-      };
-      new IntersectionObserver(([entry]) => {
-        cancelAnimationFrame(rafId);
-        if (entry.isIntersecting) rafId = requestAnimationFrame(drawDust);
-      }).observe(dustCanvas);
-    }
-  }
-
-  /* Live 1:10 Hardware Sync Rail & Monochrome/Lime 40-Plate Cross Array */
+  /* Live Hardware Sync Rail & Monochrome/Lime 40-Plate Cross Array */
   function initHardwareInstrument() {
     const mocapEl = document.getElementById('mocapTicks');
     const forceEl = document.getElementById('forceTicks');
@@ -278,21 +141,26 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
     const chip = document.getElementById('subjectChip');
     if (!grid) return;
 
-    if (chip) chip.textContent = state.taxonomyVer === 'v1' ? d.v1Subjects : d.v2Subjects;
+    const isEpisodes = state.taxonomyVer === 'episodes';
+    if (chip) chip.textContent = isEpisodes ? d.v2Subjects : d.v1Subjects;
 
-    grid.innerHTML = d.items.map(item => {
-      const qty = state.taxonomyVer === 'v1' ? item.v1 : item.v2;
+    const list = isEpisodes ? d.episodes : d.items;
+    grid.innerHTML = list.map(item => {
+      const badgeHtml = isEpisodes
+        ? `<span class="${item.grade.includes('A') ? 'tax-status-avail' : 'tax-status-upcoming'}">${item.grade}</span>`
+        : `<span class="${item.status === 'avail' ? 'tax-status-avail' : 'tax-status-upcoming'}">${item.status === 'avail' ? d.availLabel : d.upcomingLabel}</span>`;
+
       return `
         <article class="tax-cell">
           <div class="tax-top">
             <span class="tax-code">/ ${item.code}</span>
-            <span class="tax-qty">${qty} ${d.seqUnit}</span>
+            ${badgeHtml}
           </div>
           <h3 class="tax-name">${item.title}</h3>
           <div class="tax-slug">${item.slug}</div>
           <ul class="tax-list">${item.tags.map(t => `<li>${t}</li>`).join('')}</ul>
           <div class="tax-foot">
-            <span class="mono-meta" style="font-size:10.5px;">1–3 MIN · 1:10 SYNC</span>
+            <span class="mono-meta" style="font-size:10.5px;">${d.epMetaLabel}</span>
             <button type="button" class="tax-jump" data-jump-viewer>${d.previewBtn}</button>
           </div>
         </article>
@@ -386,7 +254,7 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
     const cur = d.layers[state.activeLayer];
     detail.innerHTML = `
       <div>
-        <div class="kicker" style="margin-bottom:14px;">${cur.id} · SCHEMA SPECIFICATION</div>
+        <div class="kicker" style="margin-bottom:14px;">${cur.id} · CONTRACT SPECIFICATION</div>
         <h3 class="trinity-title" style="font-size:1.5rem;margin-bottom:12px;">${cur.title}</h3>
         <p class="body-copy">${cur.desc}</p>
         <div class="schema-fields">
@@ -412,30 +280,52 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
 
   function renderQcTable() {
     const d = getDict().qc;
+    const sumEl = document.getElementById('qcSummaryStrip');
     const el = document.getElementById('qcTable');
-    if (!el) return;
-    el.innerHTML = `
-      <thead>
-        <tr>
-          <th>${d.hDim}</th>
-          <th>${d.hMetric}</th>
-          <th style="color:var(--accent);">${d.hA}</th>
-          <th>${d.hB}</th>
-          <th>${d.hC}</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${d.rows.map(r => `
+    const notesEl = document.getElementById('qcNotesBar');
+    if (sumEl) {
+      sumEl.innerHTML = d.summary.map(s => `
+        <div class="qc-sum-cell">
+          <span class="qc-sum-k">${s.k}</span>
+          <span class="qc-sum-v ${s.accent ? 'accent' : ''}">${s.v}</span>
+        </div>
+      `).join('');
+    }
+    if (el) {
+      el.innerHTML = `
+        <thead>
           <tr>
-            <td style="font-weight:500;">${r[0]}</td>
-            <td style="color:var(--text-secondary);">${r[1]}</td>
-            <td class="cell-a">${r[2]}</td>
-            <td class="cell-b">${r[3]}</td>
-            <td class="cell-c">${r[4]}</td>
+            ${d.headers.map((h, i) => `<th${i === 4 ? ' style="color:var(--accent);"' : ''}>${h}</th>`).join('')}
           </tr>
-        `).join('')}
-      </tbody>
-    `;
+        </thead>
+        <tbody>
+          ${d.rows.map(r => `
+            <tr>
+              <td style="font-weight:500;">${r[0]}</td>
+              <td class="cell-mono" style="color:var(--text-secondary);">${r[1]}</td>
+              <td class="cell-mono">${r[2]}</td>
+              <td class="cell-mono">${r[3]}</td>
+              <td class="${r[4] === 'A' ? 'cell-a' : 'cell-b'}" style="font-weight:600;">${r[4]}</td>
+              <td class="cell-mono">${r[5]}</td>
+              <td class="cell-mono">${r[6]}</td>
+              <td class="cell-mono">${r[7]}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+    if (notesEl) {
+      notesEl.innerHTML = `
+        <div class="qc-note-cell">
+          <div class="mono-meta" style="color:var(--accent);margin-bottom:6px;">${d.note1Title}</div>
+          <div>${d.note1Body}</div>
+        </div>
+        <div class="qc-note-cell">
+          <div class="mono-meta" style="color:var(--text-primary);margin-bottom:6px;">${d.note2Title}</div>
+          <div>${d.note2Body}</div>
+        </div>
+      `;
+    }
   }
 
   function renderCompareTable() {
@@ -473,9 +363,25 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
     `;
   }
 
+  function renderAccessNotes() {
+    const d = getDict().access;
+    const callout = document.getElementById('compatCallout');
+    if (!callout) return;
+    callout.innerHTML = `
+      <div class="compat-callout-item">
+        <div class="mono-meta" style="color:var(--accent);margin-bottom:6px;">${d.compatTitle}</div>
+        <div>${d.compatBody}</div>
+      </div>
+      <div class="compat-callout-item">
+        <div class="mono-meta" style="color:var(--text-primary);margin-bottom:6px;">${d.namingTitle}</div>
+        <div>${d.namingBody}</div>
+      </div>
+    `;
+  }
+
   function renderCode() {
     const el = document.getElementById('codeDisplay');
-    if (el) el.textContent = CODE_SNIPPETS[state.activeCode] || CODE_SNIPPETS.hf;
+    if (el) el.textContent = CODE_SNIPPETS[state.activeCode] || CODE_SNIPPETS.parquet;
   }
 
   function applyLanguage(lang) {
@@ -508,6 +414,7 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
     renderAnnotations();
     renderQcTable();
     renderCompareTable();
+    renderAccessNotes();
     renderCode();
   }
 
@@ -523,7 +430,6 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
       const pct = (y / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
       if (progressEl) progressEl.style.width = `${Math.min(100, pct)}%`;
 
-      // Figure AI scroll-aware navbar behavior
       if (navbar) {
         if (y > 140 && y > lastY + 4) {
           navbar.classList.add('nav-hidden');
@@ -531,7 +437,6 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
           navbar.classList.remove('nav-hidden');
         }
       }
-      // Bones Studio floating dock appears past viewer & hides over access/footer
       if (dock) {
         const viewerRect = document.getElementById('viewer')?.getBoundingClientRect();
         const accessRect = document.getElementById('access')?.getBoundingClientRect();
@@ -585,8 +490,6 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
       setTimeout(() => { if (lbl) lbl.textContent = getDict().access.copyBtn; }, 1600);
     });
 
-    // Removed NAS path copy (public desensitized showcase)
-
     const shell = document.getElementById('workbenchShell');
     const toggleFs = (val) => {
       state.fullscreen = typeof val === 'boolean' ? val : !state.fullscreen;
@@ -600,23 +503,28 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
 
     document.getElementById('btnExportSpec')?.addEventListener('click', () => {
       const txt = [
-        '# BSR-KineForce Technical Specification Summary',
-        'BSR Intelligence Technology Co., Ltd. | 南京佰赛睿智能科技有限公司',
+        '# BSR-KINEFORCE — Humanoid Mocap, 6D Foot Force & Synchronized Video Dataset',
+        'BSR Intelligence Technology Company, Ltd. | 南京佰赛睿智能科技有限公司',
+        'Homepage: https://257687572qq-dev.github.io/bsr-kineforce-demo/ | Contact: contact@bsr-robotics.com',
         '',
-        '- Optical MoCap: 50-Point Full-Body Marker Skeleton (100 Hz, <1.0 mm calibration, <2 mm RMSE)',
-        '- Force Array: 40-Plate Cross 6-Axis Array (0.4m x 0.4m/plate @ 1000 Hz, drift <1 N)',
-        '- Hardware Sync: Strict 1:10 Frame-Lock (N_force = 10 * N_mocap) + 30 fps 1440x1080 RGB',
-        '- Trinity Licensing: data_raw_50pt (CC BY 4.0) / scripts (Apache-2.0, 0 .pkl) / data_smpl (SMPL boundary)',
-        '- Grade-A QC Gate: 0 NaN, RMSE <2 mm, MPJPE <15 mm, Foot-Slip <0.02 m/s, Dynamics Residual <8%'
+        '- Scope (C1_locomotion, S01 75 kg / 183 cm): 6 episodes, 181,314 frames @ 100 Hz, 30.21 min',
+        '- Authoritative Source: LRDT lrdt-processed-v1.1 (ca8d6e2, projection_cop_temporal_v7) in right-handed FLU',
+        '- Modalities: 50-marker optical mocap (100 Hz), 60-bone skeleton (100 Hz), SMPL (50 Hz, 2:1 aligned),',
+        '  40-plate x 1000 Hz 6D GRF/GRM & Type-2 C3D (0.0 N ezc3d round-trip diff), head-blurred MP4 video',
+        '- Force Verification: 250,977 valid 1000 Hz per-foot records match 100 Hz force_feet means within 4.88e-5',
+        '- C1 QC Summary: S=0, A=3, B=3, C=0, Reject=0 | 3/6 Full-Episode S/A | 95.05% Mean 5s Clean Window',
+        '- Layered License: CC BY-NC 4.0 (data/C3D/video/meta), CC BY-NC 4.0 + SMPL/Meshcapade (data_smpl/, 0 .pkl),',
+        '  Apache-2.0 (scripts/ in separate code repo)',
+        '- Acknowledgments: FZMotion (https://ymate3d.com/) & NBIT FP (http://www.nbit6d.com/)'
       ].join('\n');
       const blob = new Blob([txt], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'BSR-KineForce-Spec.md';
+      a.download = 'BSR-KINEFORCE-Spec.md';
       a.click();
       URL.revokeObjectURL(url);
-      showToast(state.lang === 'zh' ? '已导出技术规格书 (.md)' : 'EXPORTED BSR-KINEFORCE-SPEC.MD');
+      showToast(state.lang === 'zh' ? '已导出数据集技术规格 (.md)' : 'EXPORTED BSR-KINEFORCE-SPEC.MD');
     });
 
     const modal = document.getElementById('inquiryModal');
@@ -634,7 +542,6 @@ contact = sample["contact_state_lr"]      # (T, 2) Ground-truth contact mask`,
       showToast(getDict().modal.successToast);
     });
 
-    // Seamless wheel fallback from embedded viewer iframe (works over both http:// and file://, never double-scrolls)
     window.addEventListener('message', e => {
       if (!e.data || e.data.type !== 'bsr-viewer-wheel' || state.fullscreen) return;
       const y0 = window.scrollY;

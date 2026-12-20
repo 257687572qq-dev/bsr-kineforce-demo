@@ -188,7 +188,7 @@
       gridVerts.push(-gridSpan, 0.001, g, gridSpan, 0.001, g);
     }
 
-    // 3D Concentric Force-Plate Contact Rings + Crisp Upward GRF Vector + 3D Skeleton
+    // 3D Concentric Force-Plate Contact Rings + 3D Skeleton
     const fc = cloud.footCenter;
     const accentLineVerts = [];
     for (const r of [0.11, 0.19, 0.29]) {
@@ -203,32 +203,77 @@
         );
       }
     }
-    const ax0 = fc[0], ay0 = 0.003, az0 = fc[2];
-    const ax1 = fc[0] - 0.06, ay1 = 0.40, az1 = fc[2] + 0.01;
-    accentLineVerts.push(ax0, ay0, az0, ax1, ay1, az1);
-    accentLineVerts.push(ax1, ay1, az1, ax1 - 0.026, ay1 - 0.058, az1);
-    accentLineVerts.push(ax1, ay1, az1, ax1 + 0.032, ay1 - 0.052, az1);
-    accentLineVerts.push(ax1, ay1, az1, ax1, ay1 - 0.055, az1 - 0.028);
-    accentLineVerts.push(ax1, ay1, az1, ax1, ay1 - 0.055, az1 + 0.028);
+
+    // Dedicated High-Visibility 3D Volumetric Ground Reaction Force (GRF) Laser Arrow
+    function buildVolumetricArrow(p0, pTip, rShaft, rHead, headLen, segs) {
+      const dx = pTip[0] - p0[0], dy = pTip[1] - p0[1], dz = pTip[2] - p0[2];
+      const L = Math.hypot(dx, dy, dz) || 1;
+      const ux = dx / L, uy = dy / L, uz = dz / L;
+      // Orthonormal basis (u along arrow, b1 & b2 perpendicular)
+      const refX = Math.abs(ux) < 0.8 ? 1 : 0, refY = Math.abs(ux) < 0.8 ? 0 : 1, refZ = 0;
+      let b1x = uy * refZ - uz * refY, b1y = uz * refX - ux * refZ, b1z = ux * refY - uy * refX;
+      const b1l = Math.hypot(b1x, b1y, b1z) || 1;
+      b1x /= b1l; b1y /= b1l; b1z /= b1l;
+      const b2x = uy * b1z - uz * b1y, b2y = uz * b1x - ux * b1z, b2z = ux * b1y - uy * b1x;
+
+      const shaftEnd = Math.max(0.05, L - headLen);
+      const fracMid = shaftEnd / L;
+      const pMid = [p0[0] + ux * shaftEnd, p0[1] + uy * shaftEnd, p0[2] + uz * shaftEnd];
+      const ringPt = (c, r, ang) => {
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        return [
+          c[0] + (b1x * ca + b2x * sa) * r,
+          c[1] + (b1y * ca + b2y * sa) * r,
+          c[2] + (b1z * ca + b2z * sa) * r
+        ];
+      };
+      const verts = [];
+      const fracs = [];
+      const pushTri = (a, fa, b, fb, c, fc_) => {
+        verts.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+        fracs.push(fa, fb, fc_);
+      };
+      for (let i = 0; i < segs; i++) {
+        const a0 = (i / segs) * Math.PI * 2;
+        const a1 = ((i + 1) / segs) * Math.PI * 2;
+        // 3D cylindrical laser shaft
+        const s00 = ringPt(p0, rShaft, a0), s01 = ringPt(p0, rShaft, a1);
+        const s10 = ringPt(pMid, rShaft * 0.88, a0), s11 = ringPt(pMid, rShaft * 0.88, a1);
+        pushTri(s00, 0.0, s01, 0.0, s11, fracMid);
+        pushTri(s00, 0.0, s11, fracMid, s10, fracMid);
+        // 3D sharp conical arrowhead
+        const h0 = ringPt(pMid, rHead, a0), h1 = ringPt(pMid, rHead, a1);
+        pushTri(h0, fracMid, h1, fracMid, pTip, 1.0);
+        // Underside cap of arrowhead
+        pushTri(pMid, fracMid, h1, fracMid, h0, fracMid);
+      }
+      return { verts: new Float32Array(verts), fracs: new Float32Array(fracs), count: verts.length / 3 };
+    }
+    // Propulsive Ground Reaction Force (GRF) vector: pushes UP & FORWARD (+X, +Y) directly toward the runner's CoM!
+    const grfBase = [fc[0], 0.005, fc[2]];
+    const grfTip  = [fc[0] + 0.22, 0.56, fc[2] + 0.02];
+    const grfCore = buildVolumetricArrow(grfBase, grfTip, 0.0095, 0.035, 0.12, 14);
+    const grfGlow = buildVolumetricArrow(grfBase, grfTip, 0.022,  0.058, 0.135, 14);
 
     const joints = cloud.joints;
     const links = [
-      [0,1],[1,2],[2,3],[3,4],[4,5],
+      [0,1],[1,2],[2,3],[3,4],[4,5],[5,15],
       [1,6],[6,7],[7,8],[2,9],[9,10],
-      [10,11],[1,12],[12,13],[13,14]
+      [10,11],[11,16],[1,12],[12,13],[13,14]
     ];
     for (const [u, v] of links) {
+      if (!joints[u] || !joints[v]) continue;
       accentLineVerts.push(
         joints[u][0], joints[u][1], joints[u][2],
         joints[v][0], joints[v][1], joints[v][2]
       );
     }
 
-    // 17 Prominent Optical-Laser MoCap Beacons (12 primary kinematic joints + 5 anatomical MoCap landmarks)
+    // 15 Connected Optical-Laser MoCap Beacons (12 primary kinematic joints + C7 neck + L/R toes — ZERO stray floating dots!)
     const jointPos = [];
     const jointMeta = []; // [tierScale, phaseSeed]
     const hiddenJ = new Set([3, 9]); // Hide internal hip-socket centers to keep pelvis clean
-    const secondaryJ = new Set([1, 15, 16, 17, 18]); // C7 neck, sternum, mid-spine, L-toe, R-toe
+    const secondaryJ = new Set([1, 15, 16]); // C7 neck, L-toe, R-toe
     for (let i = 0; i < joints.length; i++) {
       if (hiddenJ.has(i)) continue;
       jointPos.push(joints[i][0], joints[i][1], joints[i][2]);
@@ -511,6 +556,35 @@
       }
     `);
 
+    // ---- Shader 5: High-Visibility 3D Volumetric GRF Laser Force Arrow ----
+    const arrowProg = compileProgram(gl, `
+      attribute vec3 aPos;
+      attribute float aFrac;
+      uniform mat4 uProj;
+      uniform mat4 uView;
+      varying float vFrac;
+      void main() {
+        vFrac = aFrac;
+        gl_Position = uProj * uView * vec4(aPos, 1.0);
+      }
+    `, `
+      precision mediump float;
+      uniform float uTime;
+      uniform float uOpacity;
+      uniform float uCoreMix;
+      varying float vFrac;
+      void main() {
+        // Energetic upward 1000 Hz force pulse surging from forefoot to arrow tip
+        float surge = exp(-pow(fract(uTime * 0.85 - vFrac * 0.95) - 0.5, 2.0) * 28.0);
+        float tipBoost = smoothstep(0.68, 1.0, vFrac) * 0.35;
+        vec3 lime = vec3(0.80, 1.0, 0.16);
+        vec3 hot  = vec3(0.98, 1.0, 0.86);
+        vec3 col = mix(lime, hot, clamp(uCoreMix * (0.28 + surge * 0.58 + tipBoost), 0.0, 0.92));
+        float a = clamp(uOpacity * (0.82 + 0.28 * surge + tipBoost * 0.4), 0.0, 1.0);
+        gl_FragColor = vec4(col * a, a);
+      }
+    `);
+
     const mkBuf = (arr) => {
       const b = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, b);
@@ -530,6 +604,10 @@
     const bufAccentLines = mkBuf(new Float32Array(accentLineVerts));
     const bufJointPos = mkBuf(new Float32Array(jointPos));
     const bufJointMeta = mkBuf(new Float32Array(jointMeta));
+    const bufGrfCorePos = mkBuf(grfCore.verts);
+    const bufGrfCoreFrac = mkBuf(grfCore.fracs);
+    const bufGrfGlowPos = mkBuf(grfGlow.verts);
+    const bufGrfGlowFrac = mkBuf(grfGlow.fracs);
 
     // Silky, Effortless Mouse-Move 3D Camera Perspective Sway (NO Dragging, Preserves Editorial Framing)
     const baseYaw = 0.03;
@@ -725,7 +803,7 @@
       gl.disableVertexAttribArray(bNrm);
       gl.disableVertexAttribArray(bSpk);
 
-      // 7. 17 High-Visibility Optical-Laser MoCap Star Beacons (Additive Laser Glow!)
+      // 7. 15 High-Visibility Optical-Laser MoCap Star Beacons (Additive Laser Glow!)
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
       gl.useProgram(jointProg);
       gl.uniformMatrix4fv(gl.getUniformLocation(jointProg, 'uProj'), false, proj);
@@ -743,6 +821,39 @@
       gl.drawArrays(gl.POINTS, 0, jointPos.length / 3);
       gl.disableVertexAttribArray(jLoc);
       gl.disableVertexAttribArray(jMeta);
+
+      // 8. Prominent 3D Volumetric Ground Reaction Force (GRF) Vector Arrow (Outer Glow + Blazing Core)
+      gl.useProgram(arrowProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(arrowProg, 'uProj'), false, proj);
+      gl.uniformMatrix4fv(gl.getUniformLocation(arrowProg, 'uView'), false, view);
+      gl.uniform1f(gl.getUniformLocation(arrowProg, 'uTime'), t);
+      const aPosLoc = gl.getAttribLocation(arrowProg, 'aPos');
+      const aFracLoc = gl.getAttribLocation(arrowProg, 'aFrac');
+      gl.enableVertexAttribArray(aPosLoc);
+      gl.enableVertexAttribArray(aFracLoc);
+
+      // Pass A: Soft additive neon laser aura
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufGrfGlowPos);
+      gl.vertexAttribPointer(aPosLoc, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufGrfGlowFrac);
+      gl.vertexAttribPointer(aFracLoc, 1, gl.FLOAT, false, 0, 0);
+      gl.uniform1f(gl.getUniformLocation(arrowProg, 'uOpacity'), 0.24);
+      gl.uniform1f(gl.getUniformLocation(arrowProg, 'uCoreMix'), 0.2);
+      gl.drawArrays(gl.TRIANGLES, 0, grfGlow.count);
+
+      // Pass B: Crisp solid high-luminance optical-lime 3D arrow core
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufGrfCorePos);
+      gl.vertexAttribPointer(aPosLoc, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufGrfCoreFrac);
+      gl.vertexAttribPointer(aFracLoc, 1, gl.FLOAT, false, 0, 0);
+      gl.uniform1f(gl.getUniformLocation(arrowProg, 'uOpacity'), 0.98);
+      gl.uniform1f(gl.getUniformLocation(arrowProg, 'uCoreMix'), 1.0);
+      gl.drawArrays(gl.TRIANGLES, 0, grfCore.count);
+
+      gl.disableVertexAttribArray(aPosLoc);
+      gl.disableVertexAttribArray(aFracLoc);
     }
 
     requestAnimationFrame(frame);

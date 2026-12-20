@@ -488,15 +488,11 @@ html[lang="zh-CN"] .body-copy {
   right: 0;
   height: var(--nav-h);
   z-index: 1000;
-  background: rgba(0, 0, 0, 0.76);
+  background: rgba(0, 0, 0, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line-dark);
-  transition: transform 0.32s var(--ease-out), background-color 0.3s ease;
-}
-
-.navbar.nav-hidden {
-  transform: translateY(-100%);
+  transition: background-color 0.3s ease;
 }
 
 .nav-inner {
@@ -2004,6 +2000,27 @@ thead .col-ours {
   pointer-events: auto;
 }
 
+.dock-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.dock-loc::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
 .dock-cta {
   padding: 11px 16px 12px 14px;
   gap: 18px;
@@ -2137,7 +2154,6 @@ thead .col-ours {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1180px) {
-  .nav-links { display: none; }
   .hero-stage { flex-direction: column; align-items: flex-start; min-height: auto; padding-bottom: 24px; }
   .hero-copy-block { width: 100%; }
   .laser-scene { position: relative; right: auto; width: 108%; margin: 12px -4% 0; aspect-ratio: 880 / 640; height: auto; max-height: 500px; }
@@ -2161,6 +2177,10 @@ thead .col-ours {
   .arch-panel:first-child, .layer-nav, .dev-pane:first-child { border-right: none; border-bottom: 1px solid var(--line-mid); }
   .pipe-rail { grid-template-columns: repeat(3, 1fr); }
   .footer-main { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
 }
 
 @media (max-width: 720px) {

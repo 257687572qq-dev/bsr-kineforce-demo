@@ -16,10 +16,10 @@ window.BSR_I18N = {
       ctaHf: 'QUICK START'
     },
     hero: {
-      pill: 'MULTIMODAL HUMANOID MOTION & DYNAMICS DATASET · CC BY-NC 4.0',
-      titleLine1: 'Humanoid Motion,',
-      titleBox: 'Grounded in 6D Force',
-      subtitle: 'An open-access multimodal benchmark synchronizing 100 Hz optical motion capture, 1000 Hz 6-axis ground reaction forces and moments, AMASS-compatible SMPL kinematics, Type-2 C3D biomechanics data, and privacy-protected reference RGB video for whole-body control and reinforcement learning.',
+      pill: 'BSR-KINEFORCE · CC BY-NC 4.0',
+      titleBox: 'Physics-Grounded',
+      titleLine2: 'Multimodal Motion Dataset',
+      subtitle: 'BSR-KINEFORCE provides temporally synchronized 100 Hz optical motion capture, 1000 Hz six-axis ground reaction forces and moments, AMASS-compatible SMPL kinematics, Type-2 C3D biomechanics data, and privacy-protected reference RGB video for whole-body control, reinforcement learning, and biomechanics.',
       btnDownload: 'EXPLORE DATA & QUICK START',
       btnDownloadSub: 'Apache Parquet · AMASS .npz · Type-2 C3D · MP4',
       btnViewer: 'INTERACTIVE 3D SHOWCASE',
@@ -32,8 +32,8 @@ window.BSR_I18N = {
       m1Val: '50 MARKERS · 100 HZ',
       m1Lbl: 'Full-Body Optical Capture, 60-Bone Skeleton & 50 Hz SMPL',
       m2Idx: '/ 02 · CONTACT DYNAMICS',
-      m2Val: '40 PLATES · 1000 HZ',
-      m2Lbl: 'Synchronized 6-Axis Ground Reaction Force & Moment Array',
+      m2Val: 'FORCE PLATES · 1000 HZ',
+      m2Lbl: 'Synchronized 6-Axis Ground Reaction Force & Moment',
       m3Idx: '/ 03 · OPEN STANDARDS',
       m3Val: 'PARQUET · AMASS · C3D',
       m3Lbl: 'Apache Arrow Parquet, AMASS .npz, Type-2 C3D & Reference MP4',
@@ -51,7 +51,7 @@ window.BSR_I18N = {
       btnFullscreen: 'FULLSCREEN',
       btnExitFullscreen: 'EXIT FULLSCREEN',
       wb1k: 'FORCE-PLATE ARRAY',
-      wb1v: '40-Plate 6-Axis Array · 1000 Hz Native Sampling',
+      wb1v: 'Multi-Plate 6-Axis Force Array · 1000 Hz Native',
       wb2k: 'MULTIMODAL STREAMS',
       wb2v: '100 Hz Optical · 50 Hz SMPL · 1000 Hz 6D GRF · RGB Video',
       wb3k: 'COORDINATE CONVENTION',
@@ -67,14 +67,14 @@ window.BSR_I18N = {
       c1Title: 'Optical Motion Capture, 6D Force & Reference Video',
       c1Desc: '100 Hz 50-marker trajectories and 60-bone parent-relative skeletal rotations synchronized with 1000 Hz 6-axis ground reaction forces and moments, paired with privacy-protected (head-blurred) reference RGB video.',
       c2Title: 'Standard Biomechanics C3D (1000 Hz Force Plates)',
-      c2Desc: 'Industry-standard C3D files combining 100 Hz 3D marker coordinates with native 1000 Hz calibrated 6-axis analog waveforms across all 40 Type-2 force platforms, directly compatible with ezc3d, OpenSim, and Visual3D.',
+      c2Desc: 'Industry-standard C3D files combining 100 Hz 3D marker coordinates with native 1000 Hz calibrated 6-axis analog waveforms across Type-2 force platforms, directly compatible with ezc3d, OpenSim, and Visual3D.',
       c3Title: 'Synchronized 50 Hz SMPL & AMASS-Compatible .npz',
       c3Desc: 'Drop-in AMASS-compatible .npz and Parquet files containing global translation, 72-DoF axis-angle poses, consistent subject shape parameters, and synchronized per-foot contact and force channels—with zero bundled .pkl weights.',
       syncKicker: 'HARDWARE SYNCHRONIZATION · 1:10 RATIO',
       syncTitle: '100 Hz Optical Kinematics Locked to 1000 Hz 6D Force',
       syncDesc: 'High-frequency 1000 Hz 6-axis force-plate sampling captures heel-strike impulses, shear friction, and weight-transfer dynamics at 10× the optical frame rate, while preserving exclusive per-foot attribution without synthetic load splitting on shared plates.',
       r1: 'OPTICAL MOCAP & SKELETON',
-      r2: '40-PLATE 6-AXIS FORCE',
+      r2: '6-AXIS FORCE PLATES',
       syncFoot: 'EXACT 1:10 TEMPORAL ALIGNMENT · SI UNITS (M, N, N·M)',
       dvKicker: 'COORDINATE FRAME & DATA INTEGRITY',
       c4Title: 'Unified FLU Convention & Transparent Missing-Data Masks',
@@ -113,12 +113,12 @@ window.BSR_I18N = {
         {
           num: '01', short: 'Acquisition',
           title: 'Stage 01 · Synchronized Multi-Modal Acquisition',
-          desc: 'Captures 100 Hz 50-marker optical kinematics, 60-bone skeletal motion, 1000 Hz 40-plate 6-axis ground reaction forces, and reference RGB video under unified spatial calibration.',
-          input: 'Calibrated optical capture volume, 40-plate 6D force array & RGB camera',
+          desc: 'Captures 100 Hz 50-marker optical kinematics, 60-bone skeletal motion, 1000 Hz 6-axis force-plate signals, and reference RGB video under unified spatial calibration.',
+          input: 'Calibrated optical capture volume, 6-axis force plates & RGB camera',
           output: 'Time-synchronized multi-modal optical, force, and reference video streams',
           steps: [
             { tag: 'OPTICAL', title: 'Full-Body 50-Marker & 60-Bone Capture (100 Hz)', desc: 'Records sub-millimeter 3D optical marker trajectories and complete hierarchical body kinematics.' },
-            { tag: 'FORCE', title: '40-Plate 6-Axis Force Array (1000 Hz)', desc: 'Captures full-resolution vertical, anterior-posterior, and mediolateral forces alongside 3-axis moments.' },
+            { tag: 'FORCE', title: '6-Axis Force Plates (1000 Hz)', desc: 'Captures full-resolution vertical, anterior-posterior, and mediolateral forces alongside 3-axis moments.' },
             { tag: 'PRIVACY', title: 'Privacy-Protected Reference Video', desc: 'Provides synchronized head-blurred RGB video for visual verification while protecting subject identity.' }
           ]
         },
@@ -155,7 +155,7 @@ window.BSR_I18N = {
           steps: [
             { tag: 'PARQUET', title: 'Apache Arrow / Parquet Columnar Storage', desc: 'Stores 100 Hz kinematics and 1000 Hz 6D wrenches with nullable Arrow semantics for high-throughput ML loading.' },
             { tag: 'AMASS', title: 'Exact 2:1 Aligned 50 Hz SMPL & AMASS .npz', desc: 'Fits consistent subject shape parameters with 72-DoF axis-angle poses synchronized frame-by-frame with contact states.' },
-            { tag: 'C3D', title: 'Standard Type-2 Biomechanics C3D', desc: 'Packages 100 Hz 3D markers alongside 40-plate × 1000 Hz calibrated analog channels for standard biomechanics tools.' }
+            { tag: 'C3D', title: 'Standard Type-2 Biomechanics C3D', desc: 'Packages 100 Hz 3D markers alongside calibrated 1000 Hz force-plate analog channels for standard biomechanics tools.' }
           ]
         },
         {
@@ -205,7 +205,7 @@ window.BSR_I18N = {
           id: '02', name: '6-Axis Ground Reaction Force & CoP', short: '1000 HZ · 40-PLATE ARRAY',
           title: '02 · Synchronized 6-Axis GRF, Moments & Contact States',
           desc: 'Native 1000 Hz net and per-foot 3D forces and moments calibrated to the plate surface, paired with stance indicators, support center of pressure (CoP), gait phase, friction ratio, and nullable uncertainty flags.',
-          fields: ['1000 Hz Net GRF (N)', '1000 Hz Per-Foot 6D Wrench (N, N·m)', '40 Type-2 Force Platforms', 'Support & Foot CoP (m)', 'Stance, Gait & Contact Mode Masks'],
+          fields: ['1000 Hz Net GRF (N)', '1000 Hz Per-Foot 6D Wrench (N, N·m)', 'Type-2 Force Platforms', 'Support & Foot CoP (m)', 'Stance, Gait & Contact Mode Masks'],
           granularity: '1000 Hz Analog / Force + 100 Hz Contact States',
           method: 'Exclusive Plate Attribution · Nullable Arrow Semantics',
           path: 'data_raw_50pt/*.parquet · data_c3d/*.c3d'
@@ -223,7 +223,7 @@ window.BSR_I18N = {
           id: '04', name: 'Reference Video & Action Metadata', short: 'SYNCHRONIZED MP4 · PARQUET',
           title: '04 · Privacy-Protected Reference RGB & Task Labels',
           desc: 'Time-aligned head-blurred RGB reference video paired with structured episode, task, and subtask tables to support visual inspection, semantic indexing, and multi-task policy training.',
-          fields: ['Head-Blurred Reference RGB (MP4)', 'Category & Action Labels (C1–C6)', 'Episode & Subtask Tables', 'Channel Statistics (Mean / Std / Min / Max)', '40-Plate Geometry Metadata'],
+          fields: ['Head-Blurred Reference RGB (MP4)', 'Category & Action Labels (C1–C6)', 'Episode & Subtask Tables', 'Channel Statistics (Mean / Std / Min / Max)', 'Force-Plate Geometry Metadata'],
           granularity: 'Episode, Subtask & Frame-Synchronized Video',
           method: 'LeRobot-Style Metadata Layout (JSON + Parquet)',
           path: 'videos/*.mp4 · meta/info.json · meta/*.parquet'
@@ -254,7 +254,7 @@ window.BSR_I18N = {
       rows: [
         ['Temporal Synchronization', '100 Hz Optical ↔ 1000 Hz Force', 'Deterministic frame-lock ratio and cross-modal timestamp alignment across kinematics, 6D wrenches, and RGB video', 'meta/info.json · QC_REPORT.md'],
         ['Optical Kinematic Fidelity', '50-Marker & 60-Bone Skeleton', 'Marker occlusion tracking, ghost-spike masking without synthetic interpolation, and unit quaternion norm continuity', 'data_raw_50pt/ · QC_REPORT.md'],
-        ['6D Force & Contact Validity', '40-Plate Type-2 Force Array', 'Calibrated plate-surface wrenches (z = 0), exclusive per-foot attribution, and nullable unknown-contact guards', 'data_c3d/ · data_raw_50pt/'],
+        ['6D Force & Contact Validity', 'Type-2 Force Plate Array', 'Calibrated plate-surface wrenches (z = 0), exclusive per-foot attribution, and nullable unknown-contact guards', 'data_c3d/ · data_raw_50pt/'],
         ['Dynamics & Contact Physics', 'Ground Reaction Mechanics', 'Vertical dynamics closure between measured GRF and body inertia, CoP plate registration, and stance-phase anti-slip', 'QC_REPORT.md · meta/qc_report.json'],
         ['Parametric Body Fitting', '50 Hz SMPL / AMASS .npz', 'Consistent subject shape parameters, marker-reprojection error verification, anatomical joint limits, and ground contact', 'data_smpl/ · QC_REPORT.md'],
         ['Schema & Archive Integrity', 'Full Release Package', 'Strict Apache Arrow / Parquet schema consistency, C3D round-trip validation, and per-file SHA-256 checksums', 'RELEASE_MANIFEST.json']
@@ -275,7 +275,7 @@ window.BSR_I18N = {
       hMotionX: 'MOTION-X',
       hAgibot: 'AGIBOT WORLD',
       rows: [
-        ['Synchronized 6-Axis Foot GRF & Moment', '✓ 40-Plate · 1000 Hz Native', '✗ Kinematics Only', '✗ Kinematics Only', '✗ Kinematics Only', '△ Arm Teleop Force'],
+        ['Synchronized 6-Axis Foot GRF & Moment', '✓ Force Plates · 1000 Hz Native', '✗ Kinematics Only', '✗ Kinematics Only', '✗ Kinematics Only', '△ Arm Teleop Force'],
         ['Physical Dynamics & Contact Verification', '✓ Dynamics Closure & Anti-Slip', '✗ Visual / Semantic', '✗ Optical Only', '✗ Pose Estimation', '△ Policy Filter'],
         ['Standard Biomechanics C3D Support', '✓ Type-2 C3D (1000 Hz Analog)', '✗ BVH / FBX', '✗ .npz Only', '✗ .pkl Only', '✗ HDF5 / Parquet'],
         ['Multi-Modal Delivery Stack', '✓ 50-Pt + SMPL/AMASS + C3D + RGB', '✓ SOMA + Robot', '△ SMPL Only', '△ SMPL-X Only', '△ Robot Joints + RGB'],
@@ -311,17 +311,25 @@ window.BSR_I18N = {
       lic3Desc: 'Open-source data processing, export, and verification scripts are maintained separately under the Apache-2.0 license, with SHA-256 checksums published in RELEASE_MANIFEST.json for end-to-end integrity checks.'
     },
     cta: {
-      kicker: 'COMMERCIAL LICENSING · RESEARCH COLLABORATION · CUSTOM CAPTURE',
-      titleA: 'COMMERCIAL AUTHORIZATION &',
-      titleBox: 'CUSTOM CAPTURE',
-      titleB: 'SERVICES.',
-      desc: 'Contact BSR Intelligence Technology Company, Ltd. (contact@bsr-robotics.com) for commercial licensing authorization, privacy and compliance inquiries, or custom synchronized optical and 6-axis force-plate data acquisition.',
+      kicker: 'ABOUT BSR INTELLIGENCE · VISION',
+      titleBox: 'Physical Ground-Truth Data',
+      titleA: '& Evaluation Infrastructure',
+      titleB: 'for Physical AI.',
+      desc: 'BSR Intelligence develops high-fidelity physical measurement datasets and quantitative evaluation systems advancing motion capabilities in humanoid robotics, whole-body control, and biomechanics.',
       btnPrimary: 'REQUEST AUTHORIZATION OR CUSTOM DATA',
       btnPrimarySub: 'contact@bsr-robotics.com · BSR-KINEFORCE',
       btnSecondary: 'EXPORT TECHNICAL OVERVIEW (.MD)'
     },
     dock: {
-      download: 'EXPLORE DATA & QUICK START'
+      sections: {
+        viewer: '01 / SHOWCASE',
+        overview: '02 / STANDARDS',
+        taxonomy: '03 / TAXONOMY',
+        pipeline: '04 / METHODOLOGY',
+        qc: '05 / QUALITY & COMPARE',
+        access: '06 / ACCESS',
+        about: '07 / ABOUT BSR'
+      }
     },
     modal: {
       title: 'Commercial Licensing & Custom Capture Inquiry',
@@ -378,10 +386,10 @@ window.BSR_I18N = {
       ctaHf: '快速接入'
     },
     hero: {
-      pill: '多模态人形运动捕捉与动力学数据集 · CC BY-NC 4.0',
-      titleLine1: '面向人形全身运控，',
-      titleBox: '融合六维足底力学',
-      subtitle: '面向人形机器人全身运控、强化学习动作追踪与生物力学研究的公开多模态数据集，同步整合 100 Hz 光学动作捕捉、1000 Hz 六维地面反作用力与力矩、AMASS 兼容 SMPL、Type-2 C3D 标准生物力学格式及隐私保护参考 RGB 视频。',
+      pill: 'BSR-KINEFORCE · CC BY-NC 4.0',
+      titleBox: '面向物理真值的',
+      titleLine2: '多模态运动数据集',
+      subtitle: 'BSR-KINEFORCE 同步提供 100 Hz 光学动作捕捉、1000 Hz 六维地面反作用力与力矩、AMASS 兼容 SMPL 运动学、Type-2 C3D 生物力学数据，以及隐私保护参考 RGB 视频，面向全身运控、强化学习与生物力学研究。',
       btnDownload: '浏览数据规范与快速接入',
       btnDownloadSub: 'Apache Parquet · AMASS .npz · Type-2 C3D · MP4',
       btnViewer: '检视实时 3D 演示',
@@ -394,8 +402,8 @@ window.BSR_I18N = {
       m1Val: '50 标记点 · 100 HZ',
       m1Lbl: '全身光学动捕、60 骨骼层级骨架与 50 Hz 拟合 SMPL',
       m2Idx: '/ 02 · 接触动力学',
-      m2Val: '40 块力台 · 1000 HZ',
-      m2Lbl: '硬件同步六维地面反作用力与力矩阵列采集',
+      m2Val: '六维测力台 · 1000 HZ',
+      m2Lbl: '硬件同步六维地面反作用力与力矩采集',
       m3Idx: '/ 03 · 国际通用格式',
       m3Val: 'PARQUET · AMASS · C3D',
       m3Lbl: 'Apache Arrow Parquet、AMASS .npz、Type-2 C3D 与参考 MP4',
@@ -413,7 +421,7 @@ window.BSR_I18N = {
       btnFullscreen: '全屏展开',
       btnExitFullscreen: '退出全屏',
       wb1k: '测力台阵列规格',
-      wb1v: '40 块十字六维测力台 · 原生 1000 Hz 采样',
+      wb1v: '多板六维测力台阵列 · 原生 1000 Hz 采样',
       wb2k: '多模态同步流',
       wb2v: '100 Hz 光学动捕 · 50 Hz SMPL · 1000 Hz 六维力 · RGB 视频',
       wb3k: '空间坐标规范',
@@ -429,14 +437,14 @@ window.BSR_I18N = {
       c1Title: '光学动捕、六维力与参考视频（Parquet）',
       c1Desc: '提供 100 Hz 全身 50 标记点轨迹与 60 骨骼父节点局部四元数姿态，与 1000 Hz 六维地反力及力矩严格同步，并配套经头部模糊隐私处理的参考 RGB 视频。',
       c2Title: '国际标准生物力学 C3D（1000 Hz 力台）',
-      c2Desc: '遵循行业通用 Type-2 测力台规范的 C3D 文件，整合 100 Hz 三维标记点与 40 块测力台原生 1000 Hz 校准模拟波形，可直接接入 ezc3d、OpenSim 与 Visual3D 等工具链。',
+      c2Desc: '遵循行业通用 Type-2 测力台规范的 C3D 文件，整合 100 Hz 三维标记点与原生 1000 Hz 校准模拟波形，可直接接入 ezc3d、OpenSim 与 Visual3D 等工具链。',
       c3Title: '严格对齐 50 Hz SMPL 与 AMASS 兼容 .npz',
       c3Desc: '提供与 AMASS 兼容的 .npz 及 Parquet 格式，包含全局平移、72 自由度轴角姿态、恒定体型参数及同步足底接触与力学通道，仓库严格零打包任何 .pkl 模型权重。',
       syncKicker: '硬件级同步采集 · 1:10 采样比例',
       syncTitle: '100 Hz 光学运动学与 1000 Hz 六维力精确对齐',
       syncDesc: '1000 Hz 高频六维力采样以 10 倍于光学帧率的分辨率完整记录足跟着地冲击、切向摩擦与重心转移过程，同时坚持足-板独占归因原则，不在共踩测力台上进行人工合成拆解。',
       r1: '光学动捕与骨架',
-      r2: '40 块六维测力台',
+      r2: '六维测力台',
       syncFoot: '严格 1:10 时间对齐 · SI 国际单位（M, N, N·M）',
       dvKicker: '坐标规范与数据保真原则',
       c4Title: '统一 FLU 坐标系与透明缺失掩码机制',
@@ -475,12 +483,12 @@ window.BSR_I18N = {
         {
           num: '01', short: '同步采集',
           title: '阶段 01 · 硬件同步多模态数据采集',
-          desc: '在统一空间标定体系下，同步采集 100 Hz 50 标记点光学动捕、60 骨骼运动、1000 Hz 40 块六维测力台信号与参考 RGB 视频。',
-          input: '标定光学动捕空间、40 块六维测力台阵列与参考相机',
+          desc: '在统一空间标定体系下，同步采集 100 Hz 50 标记点光学动捕、60 骨骼运动、1000 Hz 六维测力台信号与参考 RGB 视频。',
+          input: '标定光学动捕空间、六维测力台阵列与参考相机',
           output: '时间严格同步的多模态光学、力学与视频原始流',
           steps: [
             { tag: '光学动捕', title: '全身 50 标记点与 60 骨骼捕捉（100 Hz）', desc: '高精度记录全身三维标记点轨迹与完整层级骨骼运动学信息。' },
-            { tag: '六维力学', title: '40 块六维测力台阵列（1000 Hz）', desc: '以 1000 Hz 高采样率完整捕捉三轴地面反作用力与三轴力矩动态。' },
+            { tag: '六维力学', title: '六维测力台阵列（1000 Hz）', desc: '以 1000 Hz 高采样率完整捕捉三轴地面反作用力与三轴力矩动态。' },
             { tag: '隐私保护', title: '同步脱敏参考 RGB 视频', desc: '提供经头部模糊处理的参考视频，在兼顾可视化核验的同时保护被试隐私。' }
           ]
         },
@@ -517,7 +525,7 @@ window.BSR_I18N = {
           steps: [
             { tag: 'PARQUET', title: 'Apache Arrow / Parquet 列式存储', desc: '基于可空 Arrow 列高效存储 100 Hz 运动学与 1000 Hz 六维力，适配主流 ML 训练管线。' },
             { tag: 'AMASS', title: '严格 2:1 对齐 50 Hz SMPL 与 AMASS .npz', desc: '保持同被试恒定体型参数，输出 72 自由度轴角姿态并与足底接触状态逐帧同步。' },
-            { tag: 'C3D', title: '国际标准 Type-2 生物力学 C3D', desc: '封装 100 Hz 三维标记点与 40 块 × 1000 Hz 模拟波形，无缝衔接专业生物力学分析软件。' }
+            { tag: 'C3D', title: '国际标准 Type-2 生物力学 C3D', desc: '封装 100 Hz 三维标记点与 1000 Hz 校准模拟波形，无缝衔接专业生物力学分析软件。' }
           ]
         },
         {
@@ -564,10 +572,10 @@ window.BSR_I18N = {
           path: 'data_raw_50pt/*.parquet · data_c3d/*.c3d'
         },
         {
-          id: '02', name: '六维地面反作用力与压力中心', short: '1000 HZ · 40 块测力台阵列',
+          id: '02', name: '六维地面反作用力与压力中心', short: '1000 HZ · 六维测力台阵列',
           title: '02 · 同步六维地反力、力矩与接触状态',
           desc: '提供归算至测力台表面的原生 1000 Hz 总力与单脚六维力/力矩，配套支撑状态、压力中心（CoP）、步态相位、摩擦利用比及可空不确定接触标志。',
-          fields: ['1000 Hz 总地反力 (N)', '1000 Hz 单脚六维力/力矩 (N, N·m)', '40 块 Type-2 测力台通道', '支撑与足底 CoP (m)', '支撑/步态与接触模式掩码'],
+          fields: ['1000 Hz 总地反力 (N)', '1000 Hz 单脚六维力/力矩 (N, N·m)', 'Type-2 测力台通道', '支撑与足底 CoP (m)', '支撑/步态与接触模式掩码'],
           granularity: '1000 Hz 力学波形 + 100 Hz 接触状态',
           method: '足-板独占归因 · Apache Arrow 可空语义',
           path: 'data_raw_50pt/*.parquet · data_c3d/*.c3d'
@@ -585,7 +593,7 @@ window.BSR_I18N = {
           id: '04', name: '参考视频与任务语义元数据', short: '同步 MP4 · PARQUET 元数据',
           title: '04 · 隐私保护参考 RGB 视频与动作语义表',
           desc: '提供时间对齐的头部打码参考 RGB 视频，以及标准化的 Episode、Task、Subtask 元数据表与通道统计量，便于可视化核验与多任务策略训练。',
-          fields: ['头部模糊参考 RGB (MP4)', '动作大类与标签 (C1–C6)', 'Episode 与子动作索引表', '全通道均值/方差/极值统计', '40 块测力台空间几何定义'],
+          fields: ['头部模糊参考 RGB (MP4)', '动作大类与标签 (C1–C6)', 'Episode 与子动作索引表', '全通道均值/方差/极值统计', '测力台空间几何定义'],
           granularity: 'Episode / 子动作级与同步视频流',
           method: 'LeRobot 风格标准元数据布局（JSON + Parquet）',
           path: 'videos/*.mp4 · meta/info.json · meta/*.parquet'
@@ -616,7 +624,7 @@ window.BSR_I18N = {
       rows: [
         ['跨模态时间同步', '100 Hz 光学 ↔ 1000 Hz 力台', '校验光学动捕、六维力台与参考视频之间的严格 1:10 采样比例与时间戳对齐', 'meta/info.json · QC_REPORT.md'],
         ['光学运动学保真度', '50 标记点与 60 骨骼骨架', '核验标记遮挡统计、非插值飞点掩码处理与骨骼单位四元数模长连续性', 'data_raw_50pt/ · QC_REPORT.md'],
-        ['六维力学与接触有效性', '40 块 Type-2 测力台阵列', '核验板面（z = 0）力矩校准、足-板独占归因及未知接触可空保护机制', 'data_c3d/ · data_raw_50pt/'],
+        ['六维力学与接触有效性', 'Type-2 测力台阵列', '核验板面（z = 0）力矩校准、足-板独占归因及未知接触可空保护机制', 'data_c3d/ · data_raw_50pt/'],
         ['接触动力学物理验证', '地面反作用力学特性', '检验实测垂向地反力与人体惯性的动力学闭合度、CoP 入板配准与支撑期防滑步', 'QC_REPORT.md · meta/qc_report.json'],
         ['参数化人体拟合精度', '50 Hz SMPL / AMASS .npz', '验证恒定被试体型参数、标记重投影误差、解剖学关节限位与足地穿插控制', 'data_smpl/ · QC_REPORT.md'],
         ['数据结构与归档校验', '全量发布数据包', '保证 Apache Arrow / Parquet 列结构一致、C3D 往返读写无损及全文件 SHA-256 校验', 'RELEASE_MANIFEST.json']
@@ -637,7 +645,7 @@ window.BSR_I18N = {
       hMotionX: 'MOTION-X',
       hAgibot: 'AGIBOT WORLD',
       rows: [
-        ['同步六维足底地反力与力矩', '✓ 40 块力台 · 1000 Hz 原生', '✗ 仅运动学骨架', '✗ 仅运动学骨架', '✗ 仅运动学骨架', '△ 侧重手臂遥操力'],
+        ['同步六维足底地反力与力矩', '✓ 六维测力台 · 1000 Hz 原生', '✗ 仅运动学骨架', '✗ 仅运动学骨架', '✗ 仅运动学骨架', '△ 侧重手臂遥操力'],
         ['物理动力学与防滑步验证', '✓ 动力学闭合与支撑防滑校验', '✗ 视觉 / 语义质检', '✗ 仅光学重建', '✗ 视频姿态估计', '△ 策略级筛选'],
         ['国际标准生物力学 C3D 支持', '✓ Type-2 C3D（1000 Hz 模拟量）', '✗ BVH / FBX', '✗ 仅 .npz', '✗ 仅 .pkl', '✗ HDF5 / Parquet'],
         ['多模态同步交付体系', '✓ 50 点 + SMPL/AMASS + C3D + RGB', '✓ SOMA + 机器人', '△ 仅 SMPL', '△ 仅 SMPL-X', '△ 机器人关节态 + RGB'],
@@ -673,17 +681,25 @@ window.BSR_I18N = {
       lic3Desc: '数据处理、格式导出与自动化校验脚本在独立代码仓库中遵循 Apache-2.0 开源协议维护，所有发行文件均在 RELEASE_MANIFEST.json 中提供 SHA-256 校验值。'
     },
     cta: {
-      kicker: '商业书面授权 · 科研合作 · 定制采集服务',
-      titleA: '商业授权合作与',
-      titleBox: '定制采数',
-      titleB: '服务。',
-      desc: '如需商业使用书面授权、隐私与合规沟通，或面向特定工况、复杂地形及目标人形机器人的同步光学与六维测力台定制采集，请联系南京佰赛睿智能科技有限公司（contact@bsr-robotics.com）。',
+      kicker: '关于 BSR 佰赛睿 · 机构愿景',
+      titleBox: '物理真值数据',
+      titleA: '与评测基础设施',
+      titleB: '面向 Physical AI。',
+      desc: '南京佰赛睿智能科技有限公司致力于构建高精度物理真值数据与量化评测体系，推动人形机器人运动能力、全身运控与生物力学发展。',
       btnPrimary: '申请商业授权或定制采集',
       btnPrimarySub: 'contact@bsr-robotics.com · BSR-KINEFORCE',
       btnSecondary: '导出技术概览 (.MD)'
     },
     dock: {
-      download: '浏览数据规范与快速接入'
+      sections: {
+        viewer: '01 / 实时演示',
+        overview: '02 / 国际标准',
+        taxonomy: '03 / 动作体系',
+        pipeline: '04 / 方法规范',
+        qc: '05 / 质量与对比',
+        access: '06 / 快速接入',
+        about: '07 / 关于 BSR'
+      }
     },
     modal: {
       title: '商业授权申请与定制采数咨询',

@@ -407,36 +407,60 @@ print(frame0.shape, meta)`,
     renderCompareTable();
     renderAccessNotes();
     renderCode();
+    updateScrollSpy();
+  }
+
+  const SECTION_IDS = ['viewer', 'overview', 'taxonomy', 'pipeline', 'qc', 'access', 'about'];
+
+  function updateScrollSpy() {
+    const navLinks = document.querySelectorAll('.nav-links .nav-link');
+    const dockLabel = document.getElementById('dockCurrentLabel');
+    const dict = getDict();
+    const sectionsDict = (dict.dock && dict.dock.sections) || {};
+
+    let activeId = SECTION_IDS[0];
+    const probeY = window.scrollY + Math.min(260, window.innerHeight * 0.34);
+
+    for (const id of SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= probeY) activeId = id;
+    }
+
+    // If user is scrolled to the very bottom, highlight footer/about
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+      activeId = 'about';
+    }
+
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      link.classList.toggle('active', href === `#${activeId}`);
+    });
+
+    if (dockLabel && sectionsDict[activeId]) {
+      dockLabel.textContent = sectionsDict[activeId];
+    }
   }
 
   function initScrollAndNav() {
     const progressEl = document.getElementById('scrollProgress');
-    const navbar = document.getElementById('navbar');
     const dock = document.getElementById('floatingDock');
-    let lastY = window.scrollY;
 
-    window.addEventListener('scroll', () => {
+    const onScroll = () => {
       const y = window.scrollY;
       const h = document.documentElement;
       const pct = (y / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
       if (progressEl) progressEl.style.width = `${Math.min(100, pct)}%`;
 
-      if (navbar) {
-        if (y > 140 && y > lastY + 4) {
-          navbar.classList.add('nav-hidden');
-        } else if (y < lastY - 4 || y <= 140) {
-          navbar.classList.remove('nav-hidden');
-        }
-      }
+      // Persistent bottom-right position dock once past hero (never flickers mid-page)
       if (dock) {
-        const viewerRect = document.getElementById('viewer')?.getBoundingClientRect();
-        const accessRect = document.getElementById('access')?.getBoundingClientRect();
-        const overViewer = viewerRect && viewerRect.top < window.innerHeight - 60 && viewerRect.bottom > 100;
-        const atOrPastAccess = accessRect && accessRect.top < window.innerHeight - 80;
-        dock.classList.toggle('visible', y > 620 && !overViewer && !atOrPastAccess);
+        dock.classList.toggle('visible', y > 320);
       }
-      lastY = y;
-    }, { passive: true });
+
+      updateScrollSpy();
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -498,7 +522,7 @@ print(frame0.shape, meta)`,
         'BSR Intelligence Technology Company, Ltd. | 南京佰赛睿智能科技有限公司',
         'Homepage: https://257687572qq-dev.github.io/bsr-kineforce-demo/ | Contact: contact@bsr-robotics.com',
         '',
-        '- Modalities: 100 Hz 50-marker optical motion capture & 60-bone skeleton, 1000 Hz 40-plate 6-axis GRF/GRM,',
+        '- Modalities: 100 Hz 50-marker optical motion capture & 60-bone skeleton, 1000 Hz 6-axis force plates (GRF/GRM),',
         '  50 Hz synchronized SMPL / AMASS .npz, Type-2 C3D biomechanics files, and head-blurred reference RGB video (MP4)',
         '- Coordinate & Unit Standard: Right-handed FLU (+X Forward, +Y Left, +Z Up), SI units (m, N, N·m)',
         '- Action Taxonomy: C1 Locomotion (Available), C2 Transition, C3 Agility, C4 Terrain, C5 Perturbation, C6 Loco-Manipulation',

@@ -459,6 +459,7 @@ html[lang="zh-CN"] .body-copy {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
+  text-align: left;
   cursor: pointer;
   transition: background-color 0.25s ease;
 }
@@ -1921,7 +1922,7 @@ thead .col-ours {
 
 .footer-top-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--line-charcoal);
   background: rgba(0, 0, 0, 0.36);
   margin-bottom: 12px;
@@ -2336,8 +2337,8 @@ thead .col-ours {
           <div class="kicker" data-i18n="hero.pill">BSR-KINEFORCE · CC BY-NC 4.0</div>
 
           <h1 class="display-h1" style="margin-bottom:24px;">
-            <span class="cv-box" data-i18n="hero.titleBox">Physics-Grounded</span><br />
-            <span data-i18n="hero.titleLine2">Multimodal Motion Dataset</span><span class="hero-title-dot"></span>
+            <span data-i18n="hero.titleBox">Physics-Grounded</span><br />
+            <span data-i18n="hero.titleLine2">Multimodal Motion Dataset</span>
           </h1>
 
           <p class="lead-copy" style="max-width:580px;" data-i18n="hero.subtitle">
@@ -2685,21 +2686,17 @@ thead .col-ours {
               </span>
               <span class="corner-sq"></span>
             </button>
-
-            <button type="button" class="cta-sweep" id="btnExportSpec">
-              <span data-i18n="cta.btnSecondary">EXPORT TECHNICAL OVERVIEW (.MD)</span>
-              <span class="sq-dot"></span>
-            </button>
           </div>
         </div>
       </div>
 
       <div class="ack-strip reveal" id="ackStrip">
         <span data-i18n="footer.ackText">Acknowledgments: We gratefully acknowledge the hardware and technical support provided by FZMotion (optical motion capture system) and NBIT FP (6-axis force plate array) in enabling synchronized multi-modal data acquisition.</span>
-        <span style="display:flex;gap:18px;font-family:var(--font-mono);font-size:11.5px;">
+        <span style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-family:var(--font-mono);font-size:11.5px;">
           <a href="https://ymate3d.com/" target="_blank" rel="noopener noreferrer">FZMotion ↗</a>
           <a href="http://www.nbit6d.com/" target="_blank" rel="noopener noreferrer">NBIT FP ↗</a>
           <a href="https://257687572qq-dev.github.io/bsr-kineforce-demo/" target="_blank" rel="noopener noreferrer" data-i18n="footer.homepageLink">Official Homepage ↗</a>
+          <a href="javascript:void(0)" id="btnExportSpec" data-i18n="cta.btnSecondary">EXPORT TECHNICAL OVERVIEW (.MD)</a>
         </span>
       </div>
 

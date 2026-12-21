@@ -448,6 +448,7 @@ html[lang="zh-CN"] .body-copy {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
+  text-align: left;
   cursor: pointer;
   transition: background-color 0.25s ease;
 }
@@ -1910,7 +1911,7 @@ thead .col-ours {
 
 .footer-top-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--line-charcoal);
   background: rgba(0, 0, 0, 0.36);
   margin-bottom: 12px;

@@ -2896,3 +2896,13 @@ html, body {
   border-radius: 980px !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
 }
+
+
+/* Remove legacy dark-mode left scrim on Hero & keep crisp Apple white mist */
+.hero::before, .hero::after {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 251, 255, 0.68) 40%, rgba(255, 255, 255, 0) 68%) !important;
+  opacity: 1 !important;
+}
+.hero .lead-copy {
+  color: #3a4652 !important;
+}

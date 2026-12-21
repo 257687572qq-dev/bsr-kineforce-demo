@@ -2908,6 +2908,17 @@ html, body {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
 }
 
+
+
+/* Remove legacy dark-mode left scrim on Hero & keep crisp Apple white mist */
+.hero::before, .hero::after {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 251, 255, 0.68) 40%, rgba(255, 255, 255, 0) 68%) !important;
+  opacity: 1 !important;
+}
+.hero .lead-copy {
+  color: #3a4652 !important;
+}
+
 </style>
 </head>
 <body>
@@ -3826,7 +3837,7 @@ window.BSR_LASER_CLOUD_3D = {"nBody":38000,"posScale":2000.0,"footCenter":[-0.41
         float rootEnvelope = pow(1.0 - aFrac, 1.45);
         float energyWave = 0.45 + 0.55 * pow(0.5 + 0.5 * sin(aFrac * 9.5 - uTime * aMeta.y * 7.5 + aMeta.x * 6.283), 1.5);
         float leftGuard = smoothstep(-2.05, -0.78, p.x);
-        vAlpha = rootEnvelope * energyWave * leftGuard * 0.54;
+        vAlpha = rootEnvelope * energyWave * leftGuard * 0.88;
         // Map vertical body height + slight tail shift into BSR Logo spectrum [0..1]
         vBand = clamp(1.0 - (aOrig.y / 1.72) + aFrac * 0.22 + (aMeta.x - 0.5) * 0.14, 0.0, 1.0);
         vFrac = aFrac;
@@ -3838,17 +3849,17 @@ window.BSR_LASER_CLOUD_3D = {"nBody":38000,"posScale":2000.0,"footCenter":[-0.41
       varying float vFrac;
       vec3 bsrSpectrum(float t) {
         // BSR Logo authentic 4-stop gradient: Sky Cyan -> Emerald Green -> Golden Amber -> Coral Orange
-        vec3 c0 = vec3(0.000, 0.580, 0.900); // #0094E6
-        vec3 c1 = vec3(0.110, 0.720, 0.450); // #1CB873
-        vec3 c2 = vec3(0.945, 0.725, 0.050); // #F1B90D
-        vec3 c3 = vec3(0.941, 0.400, 0.125); // #F06620
+        vec3 c0 = vec3(0.000, 0.510, 0.880); // #0094E6
+        vec3 c1 = vec3(0.055, 0.655, 0.380); // #1CB873
+        vec3 c2 = vec3(0.910, 0.640, 0.000); // #F1B90D
+        vec3 c3 = vec3(0.935, 0.340, 0.090); // #F06620
         if (t < 0.333) return mix(c0, c1, t / 0.333);
         if (t < 0.666) return mix(c1, c2, (t - 0.333) / 0.333);
         return mix(c2, c3, (t - 0.666) / 0.334);
       }
       void main() {
         vec3 blueRoot = vec3(0.008, 0.380, 0.820);
-        vec3 col = mix(blueRoot, bsrSpectrum(vBand), smoothstep(0.0, 0.28, vFrac));
+        vec3 col = mix(blueRoot, bsrSpectrum(vBand), smoothstep(0.0, 0.14, vFrac));
         gl_FragColor = vec4(col, vAlpha);
       }
     `);
@@ -3878,7 +3889,7 @@ window.BSR_LASER_CLOUD_3D = {"nBody":38000,"posScale":2000.0,"footCenter":[-0.41
         gl_PointSize = clamp((1.65 + (1.0 - t) * 1.85) * uDpr * (3.8 / d), 1.35, 3.8 * uDpr);
         float leftGuard = smoothstep(-2.10, -0.78, p.x);
         float emitEnv = smoothstep(0.0, 0.03, t) * exp(-dist * 1.45) * (1.0 - smoothstep(0.80, 1.0, t));
-        vAlpha = emitEnv * leftGuard * 0.82;
+        vAlpha = emitEnv * leftGuard * 1.15;
         vBand = clamp(1.0 - (aOrig.y / 1.72) + t * 0.28 + (aMeta.w - 0.5) * 0.12, 0.0, 1.0);
         vT = t;
       }
@@ -3888,10 +3899,10 @@ window.BSR_LASER_CLOUD_3D = {"nBody":38000,"posScale":2000.0,"footCenter":[-0.41
       varying float vBand;
       varying float vT;
       vec3 bsrSpectrum(float t) {
-        vec3 c0 = vec3(0.000, 0.580, 0.900);
-        vec3 c1 = vec3(0.110, 0.720, 0.450);
-        vec3 c2 = vec3(0.945, 0.725, 0.050);
-        vec3 c3 = vec3(0.941, 0.400, 0.125);
+        vec3 c0 = vec3(0.000, 0.510, 0.880);
+        vec3 c1 = vec3(0.055, 0.655, 0.380);
+        vec3 c2 = vec3(0.910, 0.640, 0.000);
+        vec3 c3 = vec3(0.935, 0.340, 0.090);
         if (t < 0.333) return mix(c0, c1, t / 0.333);
         if (t < 0.666) return mix(c1, c2, (t - 0.333) / 0.333);
         return mix(c2, c3, (t - 0.666) / 0.334);
@@ -3902,8 +3913,8 @@ window.BSR_LASER_CLOUD_3D = {"nBody":38000,"posScale":2000.0,"footCenter":[-0.41
         if (d2 > 0.25) discard;
         float falloff = exp(-d2 * 14.5) + exp(-d2 * 4.8) * 0.26;
         vec3 blueRoot = vec3(0.008, 0.420, 0.860);
-        vec3 col = mix(blueRoot, bsrSpectrum(vBand), smoothstep(0.02, 0.24, vT));
-        float a = clamp(falloff * vAlpha, 0.0, 0.82);
+        vec3 col = mix(blueRoot, bsrSpectrum(vBand), smoothstep(0.0, 0.14, vT));
+        float a = clamp(falloff * vAlpha, 0.0, 0.94);
         gl_FragColor = vec4(col, a);
       }
     `);

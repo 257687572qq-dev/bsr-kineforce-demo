@@ -43,7 +43,7 @@ window.BSR_I18N = {
     viewer: {
       kicker: 'SYNCHRONIZED MULTIMODAL DATA PLAYBACK',
       titleA: 'SYNCHRONIZED',
-      titleBox: 'MULTIMODAL DATA',
+      titleBox: 'MULTIMODAL DATA ·',
       titleB: '3D REPLAY',
       desc: 'Pre-rendered synchronized replay of full-body optical kinematics, 40-plate cross-array force activation, 6-axis ground reaction force and moment traces, and head-blurred reference RGB video — all locked to a single timeline.',
       sampleLabel: 'SYNCHRONIZED REPLAY // BIPEDAL LOCOMOTION · 40-PLATE 6D FORCE, MOMENT & RGB SYNC',

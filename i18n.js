@@ -190,7 +190,6 @@ window.BSR_I18N = {
       lHf: 'Official Project Homepage',
       lInquiry: 'Commercial & Custom Inquiry',
       lFeedback: 'Dataset Feedback & Suggestions',
-      copyEmail: 'COPY',
       lLocation: 'Nanjing, Jiangsu, China',
       copyright: '© 2026 BSR Intelligence Technology Company, Ltd. (南京佰赛睿智能科技有限公司). License: CC BY-NC 4.0.'
     }
@@ -382,7 +381,6 @@ window.BSR_I18N = {
       lHf: '官方项目主页',
       lInquiry: '商业授权与定制咨询',
       lFeedback: '数据集建议与问题反馈',
-      copyEmail: '复制',
       lLocation: '中国 · 江苏省南京市',
       copyright: '© 2026 南京佰赛睿智能科技有限公司 (BSR Intelligence Technology Company, Ltd.). 协议：CC BY-NC 4.0。'
     }

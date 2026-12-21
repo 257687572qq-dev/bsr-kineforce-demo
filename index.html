@@ -2255,34 +2255,7 @@ thead .col-ours {
   .footer-top-panel { padding: 24px; }
 }
 
-.contact-email-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
 
-.copy-email-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px 7px;
-  border: 1px solid var(--line-mid);
-  background: transparent;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  line-height: 1.3;
-  cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
-}
-
-.copy-email-btn:hover {
-  border-color: var(--accent);
-  color: #000000;
-  background: var(--accent);
-}
 
 </style>
 </head>
@@ -2673,10 +2646,7 @@ thead .col-ours {
             <div class="kicker" style="margin-bottom:10px;" data-i18n="cta.kicker">CONTACT US · LICENSING &amp; CUSTOM DATA</div>
             <h3 class="trinity-title" style="margin-bottom:10px;" data-i18n="cta.title">Get in Touch</h3>
             <p class="body-copy" data-i18n="cta.desc">Contact us for commercial licensing beyond CC BY-NC 4.0, custom capture inquiries, or dataset feedback.</p>
-            <span class="contact-email-row" style="margin-top:14px;">
-              <a href="mailto:contact@bsr-robotics.com" class="access-hf-url" style="margin-top:0;">contact@bsr-robotics.com</a>
-              <button type="button" class="copy-email-btn" data-copy-email title="Copy email" data-i18n="footer.copyEmail">COPY</button>
-            </span>
+            <a href="mailto:contact@bsr-robotics.com" class="access-hf-url" style="margin-top:14px;">contact@bsr-robotics.com</a>
           </div>
           <div class="footer-top-actions">
             <button type="button" class="cta-block" data-open-modal>
@@ -2726,10 +2696,7 @@ thead .col-ours {
         <div class="footer-col">
           <h4 data-i18n="footer.col3">/ CONTACT</h4>
           <a href="https://257687572qq-dev.github.io/bsr-kineforce-demo/" target="_blank" rel="noopener noreferrer" data-i18n="footer.lHf">Official Project Homepage</a>
-          <span class="contact-email-row">
-            <a href="mailto:contact@bsr-robotics.com">contact@bsr-robotics.com</a>
-            <button type="button" class="copy-email-btn" data-copy-email title="Copy email" data-i18n="footer.copyEmail">COPY</button>
-          </span>
+          <a href="mailto:contact@bsr-robotics.com">contact@bsr-robotics.com</a>
           <a href="javascript:void(0)" data-open-modal="commercial" data-i18n="footer.lInquiry">Commercial &amp; Custom Inquiry</a>
           <a href="javascript:void(0)" data-open-modal="feedback" data-i18n="footer.lFeedback">Dataset Feedback &amp; Suggestions</a>
           <span data-i18n="footer.lLocation">Nanjing, Jiangsu, China</span>
@@ -2754,10 +2721,7 @@ thead .col-ours {
     <div class="modal-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
         <div>
-          <div class="kicker" style="margin-bottom:10px;display:flex;align-items:center;gap:10px;">
-            <span>CONTACT@BSR-ROBOTICS.COM</span>
-            <button type="button" class="copy-email-btn" data-copy-email title="Copy email" data-i18n="footer.copyEmail">COPY</button>
-          </div>
+          <div class="kicker" style="margin-bottom:10px;">CONTACT@BSR-ROBOTICS.COM</div>
           <h3 id="modalTitle" style="font-family:var(--font-display);font-size:1.45rem;font-weight:400;" data-i18n="modal.title">Commercial Licensing &amp; Custom Capture Inquiry</h3>
         </div>
         <button type="button" class="copy-mini" id="closeModalBtn" aria-label="Close">ESC ✕</button>
@@ -3863,7 +3827,6 @@ window.BSR_I18N = {
       lHf: 'Official Project Homepage',
       lInquiry: 'Commercial & Custom Inquiry',
       lFeedback: 'Dataset Feedback & Suggestions',
-      copyEmail: 'COPY',
       lLocation: 'Nanjing, Jiangsu, China',
       copyright: '© 2026 BSR Intelligence Technology Company, Ltd. (南京佰赛睿智能科技有限公司). License: CC BY-NC 4.0.'
     }
@@ -4055,7 +4018,6 @@ window.BSR_I18N = {
       lHf: '官方项目主页',
       lInquiry: '商业授权与定制咨询',
       lFeedback: '数据集建议与问题反馈',
-      copyEmail: '复制',
       lLocation: '中国 · 江苏省南京市',
       copyright: '© 2026 南京佰赛睿智能科技有限公司 (BSR Intelligence Technology Company, Ltd.). 协议：CC BY-NC 4.0。'
     }
@@ -4551,25 +4513,6 @@ window.BSR_I18N = {
     const closeM = () => modal?.classList.remove('open');
     document.querySelectorAll('[data-open-modal]').forEach(b => {
       b.addEventListener('click', () => openM(b.dataset.openModal || ''));
-    });
-    document.querySelectorAll('[data-copy-email]').forEach(btn => {
-      btn.addEventListener('click', async e => {
-        e.preventDefault();
-        const email = 'contact@bsr-robotics.com';
-        try {
-          await navigator.clipboard.writeText(email);
-        } catch (_) {
-          const ta = document.createElement('textarea');
-          ta.value = email;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (__) {}
-          document.body.removeChild(ta);
-        }
-        showToast(getDict().modal.emailCopiedToast || 'COPIED: CONTACT@BSR-ROBOTICS.COM');
-      });
     });
     document.getElementById('closeModalBtn')?.addEventListener('click', closeM);
     document.getElementById('cancelModalBtn')?.addEventListener('click', closeM);

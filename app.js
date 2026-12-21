@@ -486,25 +486,6 @@
     document.querySelectorAll('[data-open-modal]').forEach(b => {
       b.addEventListener('click', () => openM(b.dataset.openModal || ''));
     });
-    document.querySelectorAll('[data-copy-email]').forEach(btn => {
-      btn.addEventListener('click', async e => {
-        e.preventDefault();
-        const email = 'contact@bsr-robotics.com';
-        try {
-          await navigator.clipboard.writeText(email);
-        } catch (_) {
-          const ta = document.createElement('textarea');
-          ta.value = email;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (__) {}
-          document.body.removeChild(ta);
-        }
-        showToast(getDict().modal.emailCopiedToast || 'COPIED: CONTACT@BSR-ROBOTICS.COM');
-      });
-    });
     document.getElementById('closeModalBtn')?.addEventListener('click', closeM);
     document.getElementById('cancelModalBtn')?.addEventListener('click', closeM);
     modal?.addEventListener('click', e => { if (e.target === modal) closeM(); });

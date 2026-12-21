@@ -2244,4 +2244,14 @@ thead .col-ours {
   .footer-top-panel { padding: 24px; }
 }
 
+.hero-sub-list {
+  margin: 8px 0 10px 1.25em;
+  padding: 0;
+  list-style: disc;
+}
+
+.hero-sub-list li {
+  margin: 2px 0;
+}
+
 

@@ -108,6 +108,22 @@
       bodySpk[i] = spkQ[i] * invS;
     }
 
+    // Subsampled lower-leg reflection points (y < 0.78, every 2nd point -> ~90% GPU saving in reflection pass)
+    const reflIdx = [];
+    for (let i = 0; i < N_BODY; i += 2) {
+      if (bodyPos[i * 3 + 1] < 0.78) reflIdx.push(i);
+    }
+    const N_REFL = reflIdx.length;
+    const reflPos = new Float32Array(N_REFL * 3);
+    const reflNrm = new Float32Array(N_REFL * 3);
+    const reflSpk = new Float32Array(N_REFL);
+    for (let k = 0; k < N_REFL; k++) {
+      const i = reflIdx[k];
+      reflPos[k * 3] = bodyPos[i * 3]; reflPos[k * 3 + 1] = bodyPos[i * 3 + 1]; reflPos[k * 3 + 2] = bodyPos[i * 3 + 2];
+      reflNrm[k * 3] = bodyNrm[i * 3]; reflNrm[k * 3 + 1] = bodyNrm[i * 3 + 1]; reflNrm[k * 3 + 2] = bodyNrm[i * 3 + 2];
+      reflSpk[k] = bodySpk[i];
+    }
+
     let rngState = 20260808;
     const rand = () => {
       rngState = (rngState * 1664525 + 1013904223) >>> 0;
@@ -159,7 +175,7 @@
     }
 
     // Layer B: 11,000 Skin-Emitted Flowing 3D Micro-Sparkle Wake Particles (densest right at body edge!)
-    const N_TRAIL = 11000;
+    const N_TRAIL = 7200;
     const trailOrig = new Float32Array(N_TRAIL * 3);
     const trailMeta = new Float32Array(N_TRAIL * 4); // [phase0, speed, spreadY, isLime]
     for (let i = 0; i < N_TRAIL; i++) {
@@ -313,10 +329,10 @@
         vec3 shadowCol = vec3(0.060, 0.145, 0.285);
         vec3 oceanBlue = vec3(0.000, 0.443, 0.890);
         float edgeFade = 1.0 - smoothstep(1.8, 3.8, length(vWorld.xz));
-        float castShadow = exp(-dShadow * dShadow * 2.2) * 0.28 + exp(-dFoot * dFoot * 9.5) * 0.34;
+        float castShadow = exp(-dShadow * dShadow * 2.1) * 0.38 + exp(-dFoot * dFoot * 9.0) * 0.46;
         float bluePool = (footCore * 0.42 + footHalo * 0.26) * pulse;
         vec3 col = mix(shadowCol, oceanBlue, clamp(bluePool * 1.45, 0.0, 0.72));
-        float alpha = clamp((castShadow + bluePool * 0.48 + bodySpill * 0.16) * edgeFade, 0.0, 0.46);
+        float alpha = clamp((castShadow + bluePool * 0.52 + bodySpill * 0.18) * edgeFade, 0.0, 0.58);
         gl_FragColor = vec4(col, alpha);
       }
     `);
@@ -474,7 +490,7 @@
         gl_PointSize = clamp((1.65 + (1.0 - t) * 1.85) * uDpr * (3.8 / d), 1.35, 3.8 * uDpr);
         float leftGuard = smoothstep(-2.10, -0.78, p.x);
         float emitEnv = smoothstep(0.0, 0.03, t) * exp(-dist * 1.45) * (1.0 - smoothstep(0.80, 1.0, t));
-        vAlpha = emitEnv * leftGuard * 1.15;
+        vAlpha = emitEnv * leftGuard * 1.35;
         vBand = clamp(1.0 - (aOrig.y / 1.72) + t * 0.28 + (aMeta.w - 0.5) * 0.12, 0.0, 1.0);
         vT = t;
       }
@@ -620,6 +636,9 @@
     const bufBodyPos = mkBuf(bodyPos);
     const bufBodyNrm = mkBuf(bodyNrm);
     const bufBodySpk = mkBuf(bodySpk);
+    const bufReflPos = mkBuf(reflPos);
+    const bufReflNrm = mkBuf(reflNrm);
+    const bufReflSpk = mkBuf(reflSpk);
     const bufStreakOrig = mkBuf(streakOrig);
     const bufStreakMeta = mkBuf(streakMeta);
     const bufStreakFrac = mkBuf(streakFrac);
@@ -657,7 +676,7 @@
 
     let W = 1, H = 1, dpr = 1;
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.35);
       const r = canvas.getBoundingClientRect();
       W = Math.max(1, r.width);
       H = Math.max(1, r.height);
@@ -669,12 +688,18 @@
     window.addEventListener('resize', resize);
 
     let inView = true;
+    let lastScrollTs = 0;
+    let skipToggle = 0;
+    window.addEventListener('scroll', () => { lastScrollTs = performance.now(); }, { passive: true });
     new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(heroEl);
 
     const t0 = performance.now();
+    let lastDrawTs = 0;
     function frame(now) {
       requestAnimationFrame(frame);
       if (!inView) return;
+      if (now - lastScrollTs < 160 && (now - lastDrawTs < 85)) return;
+      lastDrawTs = now;
 
       const t = (now - t0) * 0.001;
       const idleYaw = Math.sin(t * 0.38) * 0.026;
@@ -730,8 +755,8 @@
 
       gl.bindBuffer(gl.ARRAY_BUFFER, bufGrid);
       gl.vertexAttribPointer(lPos, 3, gl.FLOAT, false, 0, 0);
-      gl.uniform3f(gl.getUniformLocation(lineProg, 'uColor'), 0.34, 0.46, 0.62);
-      gl.uniform1f(gl.getUniformLocation(lineProg, 'uOpacity'), 0.34);
+      gl.uniform3f(gl.getUniformLocation(lineProg, 'uColor'), 0.16, 0.25, 0.38);
+      gl.uniform1f(gl.getUniformLocation(lineProg, 'uOpacity'), 0.56);
       gl.uniform1f(gl.getUniformLocation(lineProg, 'uFadeRadius'), 3.6);
       gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);
 
@@ -747,17 +772,17 @@
       const bPos = gl.getAttribLocation(bodyProg, 'aPos');
       const bNrm = gl.getAttribLocation(bodyProg, 'aNrm');
       const bSpk = gl.getAttribLocation(bodyProg, 'aSpk');
-      gl.bindBuffer(gl.ARRAY_BUFFER, bufBodyPos);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufReflPos);
       gl.enableVertexAttribArray(bPos);
       gl.vertexAttribPointer(bPos, 3, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, bufBodyNrm);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufReflNrm);
       gl.enableVertexAttribArray(bNrm);
       gl.vertexAttribPointer(bNrm, 3, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, bufBodySpk);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufReflSpk);
       gl.enableVertexAttribArray(bSpk);
       gl.vertexAttribPointer(bSpk, 1, gl.FLOAT, false, 0, 0);
       gl.uniform1f(gl.getUniformLocation(bodyProg, 'uReflect'), 1.0);
-      gl.drawArrays(gl.POINTS, 0, N_BODY);
+      gl.drawArrays(gl.POINTS, 0, N_REFL);
 
       // 4. Crisp 3D Foot Contact Rings (Apple Sapphire Blue)
       gl.useProgram(lineProg);

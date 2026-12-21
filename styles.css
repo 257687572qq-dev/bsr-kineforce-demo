@@ -3177,3 +3177,219 @@ a.cta-sweep.nav-cta-mini:hover {
     white-space: nowrap;
   }
 }
+
+
+/* === HOLISTIC APPLE SPACIOUS REFINEMENT & 60FPS SCROLL OPTIMIZATION === */
+:root {
+  --max-w: 1280px !important;
+  --gutter-x: clamp(28px, 4.8vw, 72px) !important;
+}
+
+/* Smooth GPU-composited reading bar (transform instead of width) */
+.scroll-progress {
+  width: 100% !important;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Eliminate expensive multi-layer backdrop-filter readbacks over WebGL */
+.navbar {
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  transform: translateZ(0);
+}
+.telemetry-grid,
+.laser-caption,
+.floating-dock {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+.hero-3d-canvas {
+  will-change: transform;
+  transform: translateZ(0);
+}
+.band {
+  contain: layout style;
+  padding: clamp(104px, 9.5vw, 144px) 0 !important;
+}
+
+/* Coordinating Hero with Colleague's 3-Line H1 & 5-Point List (Balanced Air & Alignment) */
+.band.hero > .wrap.hero-stage {
+  min-height: clamp(650px, 82vh, 800px) !important;
+  padding-top: clamp(72px, 6.5vw, 104px) !important;
+  padding-bottom: clamp(56px, 5vw, 84px) !important;
+}
+.hero-copy-block {
+  max-width: 650px !important;
+  width: min(54%, 650px) !important;
+}
+.display-h1 {
+  font-size: clamp(2.45rem, 3.65vw, 3.5rem) !important;
+  line-height: 1.10 !important;
+  letter-spacing: -0.032em !important;
+  margin-bottom: 24px !important;
+}
+html[lang="zh-CN"] .display-h1 {
+  font-size: clamp(2.15rem, 3.3vw, 3.25rem) !important;
+  line-height: 1.24 !important;
+}
+.hero-sub-list {
+  margin: 12px 0 14px 0 !important;
+  padding-left: 1.25em !important;
+}
+.hero-sub-list li {
+  margin: 6px 0 !important;
+  padding-left: 4px;
+}
+.hero-cta-row {
+  margin-top: 32px !important;
+}
+.telemetry-strip {
+  padding-top: 8px !important;
+  padding-bottom: 60px !important;
+}
+.telemetry-cell {
+  padding: 28px 28px !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+.tel-val {
+  margin: 4px 0 2px !important;
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem) !important;
+}
+
+/* Generous Breathing Rhythm Across All Content Sections */
+.section-head-split,
+.viewer-intro {
+  align-items: flex-end !important;
+  margin-bottom: 56px !important;
+  row-gap: 24px !important;
+}
+.sh-left {
+  grid-column: 1 / 7 !important;
+}
+.sh-right {
+  grid-column: 8 / 13 !important;
+}
+.viewer-intro-left {
+  grid-column: 1 / 7 !important;
+}
+.viewer-intro-right {
+  grid-column: 8 / 13 !important;
+}
+.trinity-columns {
+  gap: 28px !important;
+  margin-top: 0 !important;
+}
+.trinity-col {
+  padding: 36px 32px !important;
+}
+.arch-matrix {
+  margin-top: 32px !important;
+  gap: 28px !important;
+}
+.arch-panel {
+  padding: 38px 36px !important;
+}
+.tax-controls {
+  margin-bottom: 36px !important;
+  padding-bottom: 22px !important;
+  border-bottom: 1px solid rgba(15, 35, 66, 0.08) !important;
+}
+.tax-grid {
+  gap: 26px !important;
+}
+.tax-cell {
+  padding: 34px 30px !important;
+  gap: 16px !important;
+}
+.qc-summary-strip {
+  gap: 22px !important;
+  margin-bottom: 26px !important;
+}
+.qc-sum-cell {
+  padding: 26px 24px !important;
+}
+.swiss-table-wrap {
+  margin-bottom: 26px !important;
+}
+.swiss-table th,
+.swiss-table td {
+  padding: 19px 24px !important;
+  line-height: 1.58 !important;
+}
+.qc-notes-bar {
+  gap: 24px !important;
+}
+.qc-note-cell {
+  padding: 30px 32px !important;
+}
+.footer-band {
+  padding: clamp(88px, 8vw, 128px) 0 56px !important;
+}
+.footer-top-grid {
+  gap: 28px !important;
+  margin-bottom: 28px !important;
+}
+.footer-top-panel {
+  padding: 42px 38px !important;
+}
+.ack-strip {
+  padding: 24px 30px !important;
+  margin-bottom: 36px !important;
+}
+.footer-main {
+  padding: 48px 0 40px !important;
+  gap: 40px !important;
+}
+.footer-bottom {
+  padding-top: 28px !important;
+}
+
+@media (max-width: 1020px) {
+  .sh-left, .sh-right, .viewer-intro-left, .viewer-intro-right {
+    grid-column: 1 / -1 !important;
+  }
+  .hero-copy-block {
+    width: 100% !important;
+  }
+}
+
+
+/* === HERO ABOVE-THE-FOLD FRAMING + INSTANT SCROLL RESPONSE === */
+html {
+  scroll-behavior: auto !important;
+}
+.hero {
+  padding: 68px 0 0 !important;
+  min-height: 0 !important;
+}
+.band.hero > .wrap.hero-stage {
+  min-height: clamp(540px, 68vh, 635px) !important;
+  padding-top: clamp(28px, 3vw, 44px) !important;
+  padding-bottom: clamp(36px, 3.6vw, 52px) !important;
+}
+.hero-copy-block {
+  max-width: 640px !important;
+  width: min(53%, 640px) !important;
+}
+.display-h1 {
+  font-size: clamp(2.25rem, 3.4vw, 3.25rem) !important;
+  line-height: 1.09 !important;
+  margin-bottom: 18px !important;
+}
+.hero-sub-list {
+  margin: 10px 0 12px 0 !important;
+}
+.hero-sub-list li {
+  margin: 4px 0 !important;
+}
+.hero-cta-row {
+  margin-top: 24px !important;
+}
+.telemetry-strip {
+  padding-top: 4px !important;
+  padding-bottom: 44px !important;
+}

@@ -350,36 +350,47 @@
 
     renderTaxonomy();
     renderQcTable();
-    updateScrollSpy();
+    recalcLayoutCache();
+    updateScrollSpy(true);
     postToViewer({ type: 'bsr-set-lang', lang });
   }
 
   const SECTION_IDS = ['viewer', 'overview', 'taxonomy', 'qc', 'access', 'about'];
 
-  function updateScrollSpy() {
-    const navLinks = document.querySelectorAll('.nav-links .nav-link');
+  let cachedSectionTops = [];
+  let cachedMaxScroll = 1;
+  let lastActiveId = '';
+  let lastDockVis = null;
+
+  function recalcLayoutCache() {
+    const h = document.documentElement;
+    cachedMaxScroll = Math.max(1, h.scrollHeight - h.clientHeight);
+    cachedSectionTops = SECTION_IDS.map(id => {
+      const el = document.getElementById(id);
+      return { id, top: el ? (el.getBoundingClientRect().top + window.scrollY) : Infinity };
+    });
+  }
+
+  function updateScrollSpy(force) {
+    if (!cachedSectionTops.length) recalcLayoutCache();
+    const y = window.scrollY;
+    let activeId = SECTION_IDS[0];
+    const probeY = y + Math.min(260, window.innerHeight * 0.34);
+
+    for (let i = 0; i < cachedSectionTops.length; i++) {
+      if (cachedSectionTops[i].top <= probeY) activeId = cachedSectionTops[i].id;
+    }
+    if (y >= cachedMaxScroll - 40) activeId = 'about';
+
+    if (!force && activeId === lastActiveId) return;
+    lastActiveId = activeId;
+
+    document.querySelectorAll('.nav-links .nav-link').forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+    });
     const dockLabel = document.getElementById('dockCurrentLabel');
     const dict = getDict();
     const sectionsDict = (dict.dock && dict.dock.sections) || {};
-
-    let activeId = SECTION_IDS[0];
-    const probeY = window.scrollY + Math.min(260, window.innerHeight * 0.34);
-
-    for (const id of SECTION_IDS) {
-      const el = document.getElementById(id);
-      if (el && (el.getBoundingClientRect().top + window.scrollY) <= probeY) activeId = id;
-    }
-
-    // If user is scrolled to the very bottom, highlight footer/about
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-      activeId = 'about';
-    }
-
-    navLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      link.classList.toggle('active', href === `#${activeId}`);
-    });
-
     if (dockLabel && sectionsDict[activeId]) {
       dockLabel.textContent = sectionsDict[activeId];
     }
@@ -388,23 +399,32 @@
   function initScrollAndNav() {
     const progressEl = document.getElementById('scrollProgress');
     const dock = document.getElementById('floatingDock');
+    recalcLayoutCache();
+
+    let scrollRaf = 0;
+    const applyScrollFrame = () => {
+      scrollRaf = 0;
+      const y = window.scrollY;
+      if (progressEl) {
+        const ratio = Math.max(0, Math.min(1, y / Math.max(1, cachedMaxScroll)));
+        progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      const wantDock = y > 320;
+      if (dock && wantDock !== lastDockVis) {
+        lastDockVis = wantDock;
+        dock.classList.toggle('visible', wantDock);
+      }
+      updateScrollSpy(false);
+    };
 
     const onScroll = () => {
-      const y = window.scrollY;
-      const h = document.documentElement;
-      const pct = (y / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
-      if (progressEl) progressEl.style.width = `${Math.min(100, pct)}%`;
-
-      // Persistent bottom-right position dock once past hero (never flickers mid-page)
-      if (dock) {
-        dock.classList.toggle('visible', y > 320);
-      }
-
-      updateScrollSpy();
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(applyScrollFrame);
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('resize', () => { recalcLayoutCache(); applyScrollFrame(); }, { passive: true });
+    window.addEventListener('load', () => { recalcLayoutCache(); applyScrollFrame(); });
+    applyScrollFrame();
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -478,6 +498,17 @@
       if (lbl) lbl.textContent = state.fullscreen ? getDict().viewer.btnExitFullscreen : getDict().viewer.btnFullscreen;
     };
     document.getElementById('btnToggleFullscreen')?.addEventListener('click', () => toggleFs());
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
     document.getElementById('btnScrollTop')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
     document.getElementById('btnExportSpec')?.addEventListener('click', () => {

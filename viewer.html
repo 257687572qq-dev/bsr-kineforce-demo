@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>动捕与六维力回放</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101012;color:#f5f5f5;font:14px Arial,"Microsoft YaHei",sans-serif;overflow:hidden;--fx:#b8bcc2;--fy:#63676e;--fz:#69bcff;--mx:var(--fz);--my:#d4d7dc;--mz:var(--fy);--line:#2b2b2e}
+*{box-sizing:border-box}body{margin:0;background:#101012;color:#f5f5f5;font:14px Arial,"Microsoft YaHei",sans-serif;overflow:hidden;--fx:#94a3b8;--fy:#64748b;--fz:#00897b;--mx:#0071e3;--my:#64748b;--mz:#94a3b8;--line:#2b2b2e}
 header,#viewFront,#viewFront~button,#btnNext,#btnPrev{display:none}
 .main-grid{display:grid;grid-template-columns:58% 42%;height:calc(100dvh - 56px)}
 .right-col{display:grid;grid-template-rows:1fr 1fr;border-left:1px solid var(--line);min-height:0;min-width:0}
@@ -52,8 +52,8 @@ html,body{background:#ffffff !important;color:#1d1d1f !important}
   box-shadow:0 1px 4px rgba(15,23,42,0.10),0 0 0 0.5px rgba(0,113,227,0.10) !important;
 }
 .hud-overlay{
-  background:rgba(255,255,255,0.88) !important;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(255,255,255,0.96) !important;
+  
   border:1px solid rgba(15,23,42,0.08) !important;
   box-shadow:0 8px 24px rgba(15,23,42,0.06) !important;
   border-radius:14px !important;
@@ -63,8 +63,8 @@ html,body{background:#ffffff !important;color:#1d1d1f !important}
 .pip-box{
   position:absolute;top:14px;right:14px;width:218px;z-index:18;
   padding:5px;
-  background:rgba(255,255,255,0.92);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.97);
+  
   border:1px solid rgba(15,23,42,0.10);
   border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
   box-shadow:0 12px 32px rgba(15,23,42,0.10),inset 0 1px 0 rgba(255,255,255,0.95);
@@ -390,7 +390,7 @@ window.LRTS_SESSIONS["RUN-123_WRW_16s"] = {"session_id":"RUN-123_WRW_16s","frame
   function resizeCanvases() {
     for (const [wrapId, cvs] of [['wrap3d', canvas3d], ['wrapForce', canvasForce], ['wrapMoment', canvasMoment]]) {
       const wrap = document.getElementById(wrapId);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.4);
       const w = wrap.clientWidth;
       const h = wrap.clientHeight;
       if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
@@ -662,13 +662,14 @@ window.LRTS_SESSIONS["RUN-123_WRW_16s"] = {"session_id":"RUN-123_WRW_16s","frame
       ctx3d.save();
       ctx3d.fillStyle = `rgba(255, 23, 68, ${(0.95 * mkEff).toFixed(3)})`;
       const mOff = f * 50 * 3, mm = smplSt.markersMm;
+      ctx3d.beginPath();
       for (let i = 0; i < 50; i++) {
         const p = B.project(mm[mOff + i * 3] * 0.001, mm[mOff + i * 3 + 1] * 0.001, mm[mOff + i * 3 + 2] * 0.001);
         if (!p) continue;
-        ctx3d.beginPath();
+        ctx3d.moveTo(p[0] + 2.0, p[1]);
         ctx3d.arc(p[0], p[1], 2.0, 0, Math.PI * 2);
-        ctx3d.fill();
       }
+      ctx3d.fill();
       ctx3d.restore();
     }
   }
@@ -676,7 +677,7 @@ window.LRTS_SESSIONS["RUN-123_WRW_16s"] = {"session_id":"RUN-123_WRW_16s","frame
   function render3D() {
     const s = curSess;
     if (!s) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.4);
     const W = canvas3d.width / dpr, H = canvas3d.height / dpr;
     ctx3d.save();
     ctx3d.scale(dpr, dpr);
@@ -696,8 +697,8 @@ window.LRTS_SESSIONS["RUN-123_WRW_16s"] = {"session_id":"RUN-123_WRW_16s","frame
     const B = getCameraBasis(W, H);
 
     // 1. Subtle architectural ground grid
-    ctx3d.strokeStyle = 'rgba(15, 23, 42, 0.05)';
-    ctx3d.lineWidth = 1;
+    ctx3d.strokeStyle = 'rgba(15, 23, 42, 0.22)';
+    ctx3d.lineWidth = 1.15;
     for (let gx = -1.8; gx <= 1.801; gx += 0.4) {
       const a = B.project(gx, -1.8, 0), b = B.project(gx, 1.8, 0);
       if (a && b) { ctx3d.beginPath(); ctx3d.moveTo(a[0], a[1]); ctx3d.lineTo(b[0], b[1]); ctx3d.stroke(); }
@@ -731,9 +732,9 @@ window.LRTS_SESSIONS["RUN-123_WRW_16s"] = {"session_id":"RUN-123_WRW_16s","frame
       ];
       if (pts.some(p => !p)) continue;
 
-      let fill = '#f4f7fb';
-      let stroke = '#cbd5e1';
-      let lw = 1;
+      let fill = '#eef3f8';
+      let stroke = 'rgba(30, 41, 59, 0.62)';
+      let lw = 1.35;
       const mpInfo = (pl.active && pl.idx !== undefined && pl.idx >= 0) ? multiPlateMap.get(pl.idx) : null;
       if (mpInfo) {
         const owner = mpInfo.owner;
@@ -763,7 +764,7 @@ window.LRTS_SESSIONS["RUN-123_WRW_16s"] = {"session_id":"RUN-123_WRW_16s","frame
       ctx3d.stroke();
 
       // Plate ID label
-      ctx3d.fillStyle = 'rgba(100, 116, 139, 0.65)';
+      ctx3d.fillStyle = 'rgba(30, 41, 59, 0.85)';
       ctx3d.font = '9.5px "Roboto Mono", monospace';
       ctx3d.textAlign = 'center';
       ctx3d.textBaseline = 'middle';
@@ -1109,7 +1110,7 @@ window.LRTS_SESSIONS["RUN-123_WRW_16s"] = {"session_id":"RUN-123_WRW_16s","frame
 
   function renderChart(cvs, ctx, chIndices, unitLabel) {
     const s = curSess;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.4);
     const W = cvs.width / dpr, H = cvs.height / dpr;
     const pw = Math.max(10, W - PAD.l - PAD.r);
     const ph = Math.max(10, H - PAD.t - PAD.b);
@@ -1340,7 +1341,7 @@ window.LRTS_SESSIONS["RUN-123_WRW_16s"] = {"session_id":"RUN-123_WRW_16s","frame
     const targetT = Math.max(0, Math.min(dur - 0.02, t));
     if (active) {
       if (pipVideo.paused) { try { pipVideo.currentTime = targetT; } catch (_) {} pipVideo.play().catch(() => {}); }
-      else if (Math.abs(pipVideo.currentTime - targetT) > 0.14) { try { pipVideo.currentTime = targetT; } catch (_) {} }
+      else if (Math.abs(pipVideo.currentTime - targetT) > 0.24 && (!window._lastPipSeek || performance.now() - window._lastPipSeek > 350)) { window._lastPipSeek = performance.now(); try { pipVideo.currentTime = targetT; } catch (_) {} }
     } else if (!pipVideo.paused) {
       pipVideo.pause();
     }

@@ -2245,3 +2245,654 @@ thead .col-ours {
 }
 
 
+
+
+/* === APPLE BLUE-WHITE THEME START === */
+
+/* ==========================================================================
+   BSR-KINEFORCE · APPLE BLUE-WHITE KEYNOTE EDITION (design/apple-blue-white)
+   Palette: Crisp White #FFFFFF · Mist #F5F5F7 · Apple Ocean Blue #024F97 -> #0071E3 -> #1D6EB6
+   Typography: High-Contrast Semibold/Bold Display + Airy Regular Body + Generous Whitespace
+   ========================================================================== */
+:root {
+  --bg-void: #ffffff;
+  --bg-charcoal: #f5f5f7;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f0f5fb;
+  --text-primary: #1d1d1f;
+  --text-secondary: #4e5d68;
+  --text-muted: #6e6e73;
+  --text-dim: #86868b;
+  --accent: #0071e3;
+  --accent-deep: #024f97;
+  --accent-bright: #1d6eb6;
+  --accent-grad: linear-gradient(135deg, #024f97 0%, #0071e3 54%, #1d9bf0 100%);
+  --accent-dim: rgba(0, 113, 227, 0.08);
+  --accent-line: rgba(0, 113, 227, 0.26);
+  --line-dark: rgba(15, 35, 66, 0.08);
+  --line-mid: rgba(15, 35, 66, 0.13);
+  --line-charcoal: rgba(15, 35, 66, 0.09);
+  --shadow-card: 0 4px 24px rgba(15, 35, 66, 0.045), 0 1px 2px rgba(15, 35, 66, 0.035);
+  --shadow-hover: 0 14px 40px rgba(2, 79, 151, 0.09), 0 2px 6px rgba(15, 35, 66, 0.04);
+  --shadow-pro: 0 28px 72px rgba(15, 35, 66, 0.14), 0 4px 16px rgba(15, 35, 66, 0.06);
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Geist', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Geist', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+html, body {
+  background: #ffffff !important;
+  color: var(--text-primary) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(0, 113, 227, 0.18);
+  color: #024f97;
+}
+
+.scroll-progress {
+  height: 2.5px;
+  background: var(--accent-grad) !important;
+}
+
+/* Remove harsh dark-mode industrial marks & dot matrices */
+.fiducial-tl, .fiducial-tr, .corner-sq, .sq-dot { display: none !important; }
+.band-dots { background-image: none !important; }
+
+/* Generous Apple Section Rhythm */
+.band {
+  padding: 124px 0 !important;
+  border-bottom: 1px solid var(--line-dark) !important;
+}
+.band-void { background: #ffffff !important; }
+.band-charcoal { background: #f5f5f7 !important; }
+
+/* Apple Frosted Glass Navbar */
+.navbar {
+  background: rgba(255, 255, 255, 0.80) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid rgba(15, 35, 66, 0.08) !important;
+  height: 68px !important;
+}
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.90) !important;
+  box-shadow: 0 1px 16px rgba(15, 35, 66, 0.05);
+}
+.brand-plate {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+.brand-plate img {
+  height: 28px !important;
+  width: auto !important;
+  filter: none !important;
+}
+.brand-sep { background: rgba(15, 35, 66, 0.18) !important; height: 16px !important; }
+.brand-code {
+  color: #1d1d1f !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+}
+.nav-link {
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  padding: 6px 12px !important;
+  border-radius: 980px !important;
+  transition: color 0.2s ease, background-color 0.2s ease !important;
+}
+.nav-link:hover {
+  color: var(--accent) !important;
+  background: rgba(0, 113, 227, 0.06) !important;
+}
+.nav-link.active {
+  color: var(--accent) !important;
+  background: rgba(0, 113, 227, 0.09) !important;
+}
+.lang-toggle {
+  background: #f2f4f7 !important;
+  border: 1px solid rgba(15, 35, 66, 0.08) !important;
+  border-radius: 980px !important;
+  padding: 3px !important;
+}
+.lang-opt {
+  color: var(--text-secondary) !important;
+  border-radius: 980px !important;
+  padding: 4px 12px !important;
+  font-weight: 500 !important;
+}
+.lang-opt.active {
+  background: #ffffff !important;
+  color: #1d1d1f !important;
+  box-shadow: 0 1px 4px rgba(15, 35, 66, 0.12) !important;
+}
+.nav-cta-mini {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 980px !important;
+  padding: 8px 18px !important;
+  font-family: var(--font-body) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+.nav-cta-mini:hover {
+  background: #0077ed !important;
+  box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28) !important;
+  transform: translateY(-1px);
+}
+
+/* Typography Hierarchy — Extreme Scale & Weight Contrast (Apple Slides 5 & 6) */
+.kicker {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 5px 13px !important;
+  border-radius: 980px !important;
+  background: rgba(0, 113, 227, 0.08) !important;
+  color: var(--accent-deep) !important;
+  font-family: var(--font-body) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  border: 1px solid rgba(0, 113, 227, 0.14) !important;
+  margin-bottom: 18px !important;
+}
+.kicker::before { display: none !important; }
+
+.display-h1 {
+  font-family: var(--font-display) !important;
+  font-size: clamp(3.0rem, 5.2vw, 4.75rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.07 !important;
+  letter-spacing: -0.036em !important;
+  color: #1d1d1f !important;
+}
+.display-h1 [data-i18n="hero.titleBox"] {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.display-h2 {
+  font-family: var(--font-display) !important;
+  font-size: clamp(2.05rem, 3.4vw, 3.05rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.03em !important;
+  text-transform: none !important;
+  color: #1d1d1f !important;
+}
+.display-h2 [data-i18n="viewer.titleBox"],
+.display-h2 [data-i18n="trinity.titleBox"],
+.display-h2 [data-i18n="qc.titleBox"] {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.lead-copy {
+  font-family: var(--font-body) !important;
+  font-size: clamp(1.0rem, 1.25vw, 1.12rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.72 !important;
+  color: var(--text-secondary) !important;
+}
+.body-copy {
+  font-family: var(--font-body) !important;
+  color: var(--text-secondary) !important;
+  line-height: 1.68 !important;
+}
+
+/* Band 01: Airy Luminous Apple Blue-White Hero */
+.hero {
+  padding: 68px 0 0 !important;
+  min-height: 92vh !important;
+  background:
+    radial-gradient(ellipse 64% 62% at 72% 45%, rgba(29, 110, 182, 0.10) 0%, rgba(235, 244, 255, 0.55) 42%, rgba(255, 255, 255, 0) 76%),
+    linear-gradient(180deg, #f6faff 0%, #ffffff 64%, #f5f5f7 100%) !important;
+}
+.hero-stage {
+  padding-top: 84px !important;
+  padding-bottom: 64px !important;
+}
+.hero-copy-block {
+  max-width: 600px !important;
+}
+.hero-cta-row {
+  margin-top: 34px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+.cta-block {
+  background: var(--accent-grad) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 980px !important;
+  padding: 16px 32px !important;
+  box-shadow: 0 10px 28px rgba(0, 113, 227, 0.28) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+  text-transform: none !important;
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+}
+.cta-block:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 16px 38px rgba(2, 79, 151, 0.34) !important;
+}
+.cta-block-sub {
+  color: rgba(255, 255, 255, 0.84) !important;
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  margin-top: 3px !important;
+}
+.laser-caption {
+  color: var(--text-muted) !important;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  padding: 6px 14px;
+  border-radius: 980px;
+  border: 1px solid rgba(15, 35, 66, 0.08);
+}
+.laser-caption b { color: var(--accent-deep) !important; }
+.laser-caption i { background: rgba(0, 113, 227, 0.35) !important; }
+
+/* Floating Apple Frosted Telemetry Strip */
+.telemetry-strip {
+  background: transparent !important;
+  border-top: none !important;
+  padding-bottom: 44px !important;
+}
+.telemetry-grid {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(15, 35, 66, 0.08) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--shadow-card) !important;
+  overflow: hidden;
+}
+.telemetry-cell {
+  border-right: 1px solid var(--line-dark) !important;
+  padding: 26px 28px !important;
+  background: transparent !important;
+}
+.telemetry-cell:last-child { border-right: none !important; }
+.tel-idx {
+  color: var(--text-dim) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+}
+.tel-val {
+  color: #1d1d1f !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.25rem, 1.85vw, 1.65rem) !important;
+  margin: 8px 0 6px !important;
+}
+.tel-val.accent {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.tel-lbl {
+  color: var(--text-muted) !important;
+  font-family: var(--font-body) !important;
+  font-size: 12.5px !important;
+}
+
+/* Band 02: Apple Pro Display Framed 3D Workbench */
+.viewer-intro {
+  margin-bottom: 48px !important;
+}
+.viewer-intro-right .lead-copy {
+  text-align: left !important;
+}
+.workbench-frame-outer {
+  border: 1px solid rgba(15, 35, 66, 0.10) !important;
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  background: #0c111b !important;
+  box-shadow: var(--shadow-pro) !important;
+}
+.workbench-frame-outer::before, .workbench-frame-outer::after { display: none !important; }
+.workbench-toolbar {
+  background: #f8fafd !important;
+  border-bottom: 1px solid rgba(15, 35, 66, 0.08) !important;
+  padding: 14px 22px !important;
+}
+.wb-status-sq {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: var(--accent) !important;
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.16);
+}
+.workbench-toolbar .mono-meta {
+  color: #1d1d1f !important;
+  font-weight: 500 !important;
+}
+.wb-btn {
+  background: #ffffff !important;
+  color: #1d1d1f !important;
+  border: 1px solid rgba(15, 35, 66, 0.14) !important;
+  border-radius: 980px !important;
+  padding: 7px 16px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+.wb-btn:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+.wb-spec-bar {
+  background: #ffffff !important;
+  border-top: 1px solid rgba(15, 35, 66, 0.08) !important;
+}
+.wb-spec-cell {
+  border-right: 1px solid var(--line-dark) !important;
+  padding: 18px 22px !important;
+}
+.wb-spec-k { color: var(--text-dim) !important; font-weight: 600 !important; }
+.wb-spec-v { color: #1d1d1f !important; font-weight: 500 !important; }
+
+/* Band 03: Open Standards & Multi-Format Cards */
+.trinity-columns {
+  gap: 24px !important;
+  border: none !important;
+  margin-top: 48px !important;
+}
+.trinity-col {
+  background: #ffffff !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 22px !important;
+  padding: 34px 30px !important;
+  box-shadow: var(--shadow-card) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+.trinity-col::before { display: none !important; }
+.trinity-col:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover) !important;
+}
+.trinity-idx {
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+}
+.trinity-title {
+  color: #1d1d1f !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+.arch-matrix {
+  margin-top: 28px !important;
+  gap: 24px !important;
+  border: none !important;
+  background: transparent !important;
+}
+.arch-panel {
+  background: #f5f5f7 !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 22px !important;
+  padding: 36px 34px !important;
+}
+.arch-panel h3 { color: #1d1d1f !important; font-weight: 600 !important; }
+.sync-rail {
+  background: #ffffff !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 14px !important;
+  padding: 16px 18px !important;
+}
+.sync-rail-lbl { color: #1d1d1f !important; font-weight: 600 !important; }
+.pulse-tick { background: rgba(0, 113, 227, 0.22) !important; }
+.pulse-tick.hi { background: var(--accent) !important; }
+.cross-instrument {
+  background: #ffffff !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 16px !important;
+}
+.plate-cell {
+  background: #f0f5fb !important;
+  border-color: rgba(0, 113, 227, 0.16) !important;
+}
+.plate-cell.active {
+  background: var(--accent) !important;
+  box-shadow: 0 0 12px rgba(0, 113, 227, 0.45) !important;
+}
+
+/* Band 04: Action Taxonomy C1-C6 */
+.seg-control {
+  background: #e8ecf1 !important;
+  border: none !important;
+  border-radius: 980px !important;
+  padding: 4px !important;
+}
+.seg-btn {
+  color: var(--text-secondary) !important;
+  border-radius: 980px !important;
+  border: none !important;
+  font-weight: 500 !important;
+  padding: 9px 20px !important;
+}
+.seg-btn.active {
+  background: #ffffff !important;
+  color: #1d1d1f !important;
+  box-shadow: 0 2px 8px rgba(15, 35, 66, 0.10) !important;
+}
+.tax-grid {
+  gap: 22px !important;
+  background: transparent !important;
+  border: none !important;
+}
+.tax-card {
+  background: #ffffff !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 22px !important;
+  padding: 30px 28px !important;
+  box-shadow: var(--shadow-card) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+.tax-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--shadow-hover) !important;
+  border-color: rgba(0, 113, 227, 0.28) !important;
+}
+.tax-code { color: var(--accent) !important; font-weight: 600 !important; }
+.tax-name { color: #1d1d1f !important; font-weight: 600 !important; }
+.tax-pill {
+  border-radius: 980px !important;
+  font-weight: 600 !important;
+}
+.tax-pill.avail {
+  background: rgba(0, 113, 227, 0.10) !important;
+  color: var(--accent-deep) !important;
+  border: 1px solid rgba(0, 113, 227, 0.22) !important;
+}
+.tax-pill.plan {
+  background: #f2f4f7 !important;
+  color: var(--text-muted) !important;
+  border: 1px solid rgba(15, 35, 66, 0.08) !important;
+}
+.tax-sub {
+  background: #f5f7fa !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid rgba(15, 35, 66, 0.06) !important;
+  border-radius: 8px !important;
+}
+.tax-cta {
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+}
+
+/* Band 05: Quality Assurance */
+.qc-summary-strip {
+  gap: 18px !important;
+  background: transparent !important;
+  border: none !important;
+}
+.qc-sum-cell {
+  background: #f5f5f7 !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 18px !important;
+  padding: 24px 22px !important;
+}
+.qc-sum-k { color: var(--text-dim) !important; font-weight: 600 !important; }
+.qc-sum-v { color: #1d1d1f !important; font-weight: 600 !important; }
+.qc-notes-bar {
+  gap: 20px !important;
+  background: transparent !important;
+  border: none !important;
+}
+.qc-note-cell {
+  background: #f8fafd !important;
+  border: 1px solid rgba(0, 113, 227, 0.12) !important;
+  border-radius: 18px !important;
+  padding: 26px 28px !important;
+}
+.qc-note-cell h4 { color: var(--accent-deep) !important; font-weight: 600 !important; }
+.qc-table-wrap {
+  background: #ffffff !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-card) !important;
+}
+.qc-table th {
+  background: #f5f7fa !important;
+  color: var(--text-secondary) !important;
+  border-bottom: 1px solid var(--line-dark) !important;
+  font-weight: 600 !important;
+}
+.qc-table td {
+  color: var(--text-secondary) !important;
+  border-bottom: 1px solid var(--line-dark) !important;
+}
+.qc-table td:first-child { color: #1d1d1f !important; font-weight: 600 !important; }
+.qc-table tr:hover td { background: #f8fbff !important; }
+
+/* Band 06: Access, About BSR & Footer */
+.footer-band {
+  background: #f5f5f7 !important;
+  border-top: 1px solid var(--line-dark) !important;
+  padding: 108px 0 48px !important;
+}
+.footer-top-panel {
+  background: #ffffff !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 24px !important;
+  padding: 40px 38px !important;
+  box-shadow: var(--shadow-card) !important;
+}
+.footer-top-panel h2, .footer-top-panel h3 {
+  color: #1d1d1f !important;
+  font-weight: 600 !important;
+}
+.ack-strip {
+  background: #ffffff !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 18px !important;
+  padding: 22px 28px !important;
+  color: var(--text-secondary) !important;
+}
+.ack-strip a {
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+}
+.cta-sweep {
+  background: #ffffff !important;
+  color: #1d1d1f !important;
+  border: 1px solid rgba(15, 35, 66, 0.14) !important;
+  border-radius: 980px !important;
+  padding: 10px 22px !important;
+  font-weight: 500 !important;
+}
+.cta-sweep:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+.footer-main {
+  border-top: 1px solid var(--line-dark) !important;
+}
+.footer-col h4 { color: #1d1d1f !important; font-weight: 600 !important; }
+.footer-col a { color: var(--text-secondary) !important; }
+.footer-col a:hover { color: var(--accent) !important; }
+.footer-bottom {
+  border-top: 1px solid var(--line-dark) !important;
+  color: var(--text-dim) !important;
+}
+
+/* Floating Position Dock (Apple Glass Pill) */
+.floating-dock {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: saturate(180%) blur(18px) !important;
+  border: 1px solid rgba(15, 35, 66, 0.10) !important;
+  border-radius: 980px !important;
+  box-shadow: 0 8px 28px rgba(15, 35, 66, 0.10) !important;
+  padding: 6px 8px 6px 16px !important;
+}
+.dock-loc { color: var(--text-secondary) !important; font-weight: 600 !important; }
+.dock-top {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 50% !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+/* Modal (Apple Clean Light Sheet) */
+.modal-backdrop {
+  background: rgba(15, 23, 42, 0.36) !important;
+  backdrop-filter: blur(12px) !important;
+}
+.modal-panel {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 35, 66, 0.10) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 28px 80px rgba(15, 35, 66, 0.18) !important;
+  color: #1d1d1f !important;
+}
+.modal-panel h3 { color: #1d1d1f !important; font-weight: 600 !important; }
+.modal-panel label { color: var(--text-secondary) !important; font-weight: 600 !important; }
+.form-ctrl {
+  background: #f5f7fa !important;
+  border: 1px solid rgba(15, 35, 66, 0.12) !important;
+  border-radius: 12px !important;
+  color: #1d1d1f !important;
+}
+.form-ctrl:focus {
+  background: #ffffff !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14) !important;
+}
+.copy-mini {
+  background: #f2f4f7 !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid rgba(15, 35, 66, 0.10) !important;
+  border-radius: 980px !important;
+}
+.wb-btn-accent {
+  background: var(--accent-grad) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 980px !important;
+}
+.toast {
+  background: #1d1d1f !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 980px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
+}

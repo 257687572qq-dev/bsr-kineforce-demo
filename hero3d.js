@@ -310,18 +310,16 @@
         float dShadow = length((vWorld.xz - vec2(-0.05, 0.0)) * vec2(1.25, 1.75));
         float occlusion = 1.0 - exp(-dShadow * dShadow * 3.6) * 0.42;
 
-        vec3 lime = vec3(0.76, 0.95, 0.17);
-        vec3 silver = vec3(0.78, 0.87, 0.97);
-        vec3 col = (lime * (footCore + footHalo) + silver * (bodySpill + frontMist)) * occlusion;
-
-        float edgeFade = 1.0 - smoothstep(1.7, 3.7, length(vWorld.xz));
-        col *= edgeFade;
-        float alpha = clamp(max(col.r, max(col.g, col.b)) * 1.35, 0.0, 0.84);
+        vec3 oceanBlue = vec3(0.008, 0.380, 0.820);
+        vec3 mistSlate = vec3(0.420, 0.560, 0.740);
+        float edgeFade = 1.0 - smoothstep(1.6, 3.6, length(vWorld.xz));
+        vec3 col = mix(mistSlate, oceanBlue, clamp(footCore * 1.4 + footHalo, 0.0, 1.0));
+        float alpha = clamp((footCore * 0.34 + footHalo * 0.24 + bodySpill * 0.16 + frontMist * 0.10) * edgeFade, 0.0, 0.26);
         gl_FragColor = vec4(col, alpha);
       }
     `);
 
-    // ---- Shader 1: 38,000 Razor-Crisp Volumetric Laser Points (+ Obsidian Floor Reflection) ----
+    // ---- Shader 1: 38,000 Razor-Crisp Apple Ocean-Blue Laser Points (+ Soft Floor Reflection) ----
     const bodyProg = compileProgram(gl, `
       attribute vec3 aPos;
       attribute vec3 aNrm;
@@ -333,14 +331,15 @@
       uniform float uDpr;
       uniform float uReflect;
       varying float vBright;
-      varying float vLime;
+      varying float vScan;
+      varying float vHeight;
       varying float vRef;
       void main() {
         vec3 p = aPos;
         p.y += sin(uTime * 1.2 + p.x * 1.6) * 0.0025;
         float origY = p.y;
         if (uReflect > 0.5) {
-          p.y = -p.y * 0.56 - 0.005;
+          p.y = -p.y * 0.54 - 0.005;
         }
         vec4 mvPos = uView * vec4(p, 1.0);
         gl_Position = uProj * mvPos;
@@ -350,61 +349,66 @@
         if (uReflect > 0.5) n.y = -n.y;
 
         float ndotvRaw = dot(n, viewDir);
-        float sideVis = ndotvRaw >= -0.08 ? 1.0 : 0.16;
+        float sideVis = ndotvRaw >= -0.08 ? 1.0 : 0.24;
         float ndotv = abs(ndotvRaw);
 
-        float rim = pow(1.0 - ndotv, 2.35) * 1.55;
-        float key = pow(max(0.0, dot(n, normalize(vec3(0.68, 0.58, 0.42)))), 1.25) * 0.72;
-        float scan = exp(-pow(fract(uTime * 0.11 - origY * 0.34) - 0.5, 2.0) * 100.0) * 0.36;
+        float rim = pow(1.0 - ndotv, 2.0) * 1.35;
+        float key = pow(max(0.0, dot(n, normalize(vec3(0.68, 0.58, 0.42)))), 1.15) * 0.65;
+        float scan = exp(-pow(fract(uTime * 0.11 - origY * 0.34) - 0.5, 2.0) * 100.0) * 0.42;
 
-        float spark = pow(aSpk, 2.55);
-        float baseLum = (0.13 + key + rim + scan) * (0.32 + spark * 1.95) * sideVis;
+        float spark = pow(aSpk, 2.2);
+        float baseLum = (0.28 + key + rim + scan) * (0.46 + spark * 1.45) * sideVis;
 
         if (uReflect > 0.5) {
-          vBright = baseLum * exp(-origY * 3.25) * 0.62;
-          vLime = smoothstep(0.0, 0.32, 0.32 - origY) * 0.45;
+          vBright = baseLum * exp(-origY * 3.4) * 0.42;
         } else {
           vBright = baseLum;
-          vLime = smoothstep(0.55, 1.0, scan) * 0.34;
         }
+        vScan = smoothstep(0.18, 0.42, scan);
+        vHeight = clamp(origY / 1.72, 0.0, 1.0);
         vRef = uReflect;
 
         float dist = max(1.4, -mvPos.z);
         float sz = (uReflect > 0.5)
-          ? (1.55 + spark * 1.25) * uDpr * (3.8 / dist)
-          : (1.38 + spark * 1.60 + rim * 0.52) * uDpr * (3.8 / dist);
-        gl_PointSize = clamp(sz, 1.15, 3.6 * uDpr);
+          ? (1.55 + spark * 1.15) * uDpr * (3.8 / dist)
+          : (1.52 + spark * 1.55 + rim * 0.48) * uDpr * (3.8 / dist);
+        gl_PointSize = clamp(sz, 1.25, 3.8 * uDpr);
       }
     `, `
       precision mediump float;
       varying float vBright;
-      varying float vLime;
+      varying float vScan;
+      varying float vHeight;
       varying float vRef;
       void main() {
         vec2 c = gl_PointCoord - 0.5;
         float d2 = dot(c, c);
         if (d2 > 0.25) discard;
-        float core = exp(-d2 * 28.0);
-        float halo = exp(-d2 * 8.5) * (vRef > 0.5 ? 0.34 : 0.22);
+        float core = exp(-d2 * 26.0);
+        float halo = exp(-d2 * 7.5) * (vRef > 0.5 ? 0.24 : 0.20);
         float shape = core + halo;
-        vec3 silver = vec3(0.92, 0.96, 1.0);
-        vec3 lime = vec3(0.79, 0.97, 0.19);
-        vec3 col = mix(silver, lime, vLime);
-        float alpha = clamp(shape * vBright, 0.0, 0.80);
-        gl_FragColor = vec4(col * alpha, alpha);
+        // Apple Ocean-Blue ("超拉风") vertical gradient: deep #024F97 -> sapphire #0071E3 -> luminous sky #1D9BF0
+        vec3 deepBlue = vec3(0.008, 0.310, 0.592);
+        vec3 midBlue  = vec3(0.000, 0.443, 0.890);
+        vec3 skyCyan  = vec3(0.114, 0.608, 0.941);
+        vec3 col = mix(deepBlue, midBlue, smoothstep(0.08, 0.88, vHeight));
+        col = mix(col, skyCyan, clamp(vScan * 0.72 + (1.0 - vHeight) * 0.08, 0.0, 0.85));
+        float alpha = clamp(shape * vBright * (vRef > 0.5 ? 0.55 : 0.88), 0.0, 0.90);
+        gl_FragColor = vec4(col, alpha);
       }
     `);
 
-    // ---- Shader 2A: 260 Body-Anchored Multi-Segment 3D Photonic Laser Filaments ----
+    // ---- Shader 2A: 260 Body-Anchored BSR-Logo Rainbow-Gradient Laser Filaments ----
     const streakProg = compileProgram(gl, `
       attribute vec3 aOrig;
-      attribute vec4 aMeta; // [phase0, speed, totalLength, isLime]
+      attribute vec4 aMeta; // [phase0, speed, totalLength, seed]
       attribute float aFrac; // 0.0 = anchored directly on runner skin -> 1.0 = fading tail
       uniform mat4 uProj;
       uniform mat4 uView;
       uniform float uTime;
       varying float vAlpha;
-      varying float vIsLime;
+      varying float vBand;
+      varying float vFrac;
       void main() {
         float breathe = 0.86 + 0.14 * sin(uTime * aMeta.y * 2.1 + aMeta.x * 6.283);
         float dx = aFrac * aMeta.z * breathe;
@@ -413,26 +417,37 @@
         p.y += dx * 0.020 + sin(uTime * 1.2 + aOrig.x * 1.6) * 0.0025;
 
         gl_Position = uProj * uView * vec4(p, 1.0);
-        // Anchored directly to skin (aFrac=0) with a photonic energy wave rushing outward to tail (aFrac=1)!
-        float rootEnvelope = pow(1.0 - aFrac, 1.55);
-        float energyWave = 0.42 + 0.58 * pow(0.5 + 0.5 * sin(aFrac * 9.5 - uTime * aMeta.y * 7.5 + aMeta.x * 6.283), 1.6);
+        float rootEnvelope = pow(1.0 - aFrac, 1.45);
+        float energyWave = 0.45 + 0.55 * pow(0.5 + 0.5 * sin(aFrac * 9.5 - uTime * aMeta.y * 7.5 + aMeta.x * 6.283), 1.5);
         float leftGuard = smoothstep(-2.05, -0.78, p.x);
-        vAlpha = rootEnvelope * energyWave * leftGuard * 0.78;
-        vIsLime = aMeta.w;
+        vAlpha = rootEnvelope * energyWave * leftGuard * 0.54;
+        // Map vertical body height + slight tail shift into BSR Logo spectrum [0..1]
+        vBand = clamp(1.0 - (aOrig.y / 1.72) + aFrac * 0.22 + (aMeta.x - 0.5) * 0.14, 0.0, 1.0);
+        vFrac = aFrac;
       }
     `, `
       precision mediump float;
       varying float vAlpha;
-      varying float vIsLime;
+      varying float vBand;
+      varying float vFrac;
+      vec3 bsrSpectrum(float t) {
+        // BSR Logo authentic 4-stop gradient: Sky Cyan -> Emerald Green -> Golden Amber -> Coral Orange
+        vec3 c0 = vec3(0.000, 0.580, 0.900); // #0094E6
+        vec3 c1 = vec3(0.110, 0.720, 0.450); // #1CB873
+        vec3 c2 = vec3(0.945, 0.725, 0.050); // #F1B90D
+        vec3 c3 = vec3(0.941, 0.400, 0.125); // #F06620
+        if (t < 0.333) return mix(c0, c1, t / 0.333);
+        if (t < 0.666) return mix(c1, c2, (t - 0.333) / 0.333);
+        return mix(c2, c3, (t - 0.666) / 0.334);
+      }
       void main() {
-        vec3 silver = vec3(0.92, 0.97, 1.0);
-        vec3 lime = vec3(0.81, 0.99, 0.20);
-        vec3 col = mix(silver, lime, vIsLime);
-        gl_FragColor = vec4(col * vAlpha, vAlpha);
+        vec3 blueRoot = vec3(0.008, 0.380, 0.820);
+        vec3 col = mix(blueRoot, bsrSpectrum(vBand), smoothstep(0.0, 0.28, vFrac));
+        gl_FragColor = vec4(col, vAlpha);
       }
     `);
 
-    // ---- Shader 2B: 11,000 Skin-Emitted Flowing 3D Micro-Sparkle Wake Particles ----
+    // ---- Shader 2B: 11,000 Skin-Emitted Flowing BSR-Logo Spectrum Micro-Particles ----
     const trailProg = compileProgram(gl, `
       attribute vec3 aOrig;
       attribute vec4 aMeta;
@@ -441,10 +456,10 @@
       uniform float uTime;
       uniform float uDpr;
       varying float vAlpha;
-      varying float vIsLime;
+      varying float vBand;
+      varying float vT;
       void main() {
         float t = fract(aMeta.x + uTime * aMeta.y * 0.28);
-        // Peel smoothly straight off the runner's skin (dense near body, dispersing leftward!)
         float dist = pow(t, 1.45) * 1.95;
         vec3 p = aOrig;
         p.x -= dist;
@@ -454,29 +469,40 @@
         vec4 mvPos = uView * vec4(p, 1.0);
         gl_Position = uProj * mvPos;
         float d = max(1.4, -mvPos.z);
-        gl_PointSize = clamp((1.55 + (1.0 - t) * 1.85) * uDpr * (3.8 / d), 1.25, 3.6 * uDpr);
+        gl_PointSize = clamp((1.65 + (1.0 - t) * 1.85) * uDpr * (3.8 / d), 1.35, 3.8 * uDpr);
         float leftGuard = smoothstep(-2.10, -0.78, p.x);
-        // Bright immediately as particles emit off skin (smoothstep 0->0.03), then decay organically leftward!
-        float emitEnv = smoothstep(0.0, 0.03, t) * exp(-dist * 1.42) * (1.0 - smoothstep(0.82, 1.0, t));
-        vAlpha = emitEnv * leftGuard * 1.05;
-        vIsLime = aMeta.w;
+        float emitEnv = smoothstep(0.0, 0.03, t) * exp(-dist * 1.45) * (1.0 - smoothstep(0.80, 1.0, t));
+        vAlpha = emitEnv * leftGuard * 0.82;
+        vBand = clamp(1.0 - (aOrig.y / 1.72) + t * 0.28 + (aMeta.w - 0.5) * 0.12, 0.0, 1.0);
+        vT = t;
       }
     `, `
       precision mediump float;
       varying float vAlpha;
-      varying float vIsLime;
+      varying float vBand;
+      varying float vT;
+      vec3 bsrSpectrum(float t) {
+        vec3 c0 = vec3(0.000, 0.580, 0.900);
+        vec3 c1 = vec3(0.110, 0.720, 0.450);
+        vec3 c2 = vec3(0.945, 0.725, 0.050);
+        vec3 c3 = vec3(0.941, 0.400, 0.125);
+        if (t < 0.333) return mix(c0, c1, t / 0.333);
+        if (t < 0.666) return mix(c1, c2, (t - 0.333) / 0.333);
+        return mix(c2, c3, (t - 0.666) / 0.334);
+      }
       void main() {
         vec2 c = gl_PointCoord - 0.5;
         float d2 = dot(c, c);
         if (d2 > 0.25) discard;
-        float falloff = exp(-d2 * 14.5) + exp(-d2 * 4.8) * 0.34;
-        vec3 col = mix(vec3(0.92, 0.97, 1.0), vec3(0.81, 0.99, 0.20), vIsLime);
-        float a = clamp(falloff * vAlpha, 0.0, 0.90);
-        gl_FragColor = vec4(col * a, a);
+        float falloff = exp(-d2 * 14.5) + exp(-d2 * 4.8) * 0.26;
+        vec3 blueRoot = vec3(0.008, 0.420, 0.860);
+        vec3 col = mix(blueRoot, bsrSpectrum(vBand), smoothstep(0.02, 0.24, vT));
+        float a = clamp(falloff * vAlpha, 0.0, 0.82);
+        gl_FragColor = vec4(col, a);
       }
     `);
 
-    // ---- Shader 3: Fine 3D Optical Calibration Floor Grid & Internal Skeleton Links ----
+    // ---- Shader 3: Fine 3D Optical Calibration Floor Grid & Contact Rings ----
     const lineProg = compileProgram(gl, `
       attribute vec3 aPos;
       uniform mat4 uProj;
@@ -501,14 +527,14 @@
           float radial = clamp(1.0 - smoothstep(0.18, 1.0, r), 0.0, 1.0);
           float dFoot = length(vWorld.xz - uFoot.xz);
           float lit = exp(-dFoot * dFoot * 1.8);
-          col = mix(uColor, vec3(0.78, 0.96, 0.20), lit * 0.52);
-          a = (uOpacity + lit * 0.20) * radial;
+          col = mix(uColor, vec3(0.00, 0.44, 0.89), lit * 0.65);
+          a = (uOpacity + lit * 0.16) * radial;
         }
-        gl_FragColor = vec4(col * a, a);
+        gl_FragColor = vec4(col, a);
       }
     `);
 
-    // ---- Shader 4: High-Visibility Optical-Laser MoCap Star Beacons (Core + Ring + 4-Pt Cross-Flare!) ----
+    // ---- Shader 4: Crisp Optical-Sapphire MoCap Star Beacons ----
     const jointProg = compileProgram(gl, `
       attribute vec3 aPos;
       attribute vec2 aMeta; // [tierScale, phaseSeed]
@@ -522,11 +548,11 @@
         vec4 mvPos = uView * vec4(aPos, 1.0);
         gl_Position = uProj * mvPos;
         float d = max(1.4, -mvPos.z);
-        float pulse = 0.88 + 0.18 * sin(uTime * 3.0 + aMeta.y);
+        float pulse = 0.88 + 0.16 * sin(uTime * 3.0 + aMeta.y);
         vPulse = pulse;
         vTier = aMeta.x;
-        float basePx = 33.0 * aMeta.x;
-        gl_PointSize = clamp(basePx * (0.94 + 0.08 * pulse) * uDpr * (3.9 / d), 17.0, 48.0 * uDpr);
+        float basePx = 28.0 * aMeta.x;
+        gl_PointSize = clamp(basePx * (0.94 + 0.08 * pulse) * uDpr * (3.9 / d), 15.0, 40.0 * uDpr);
       }
     `, `
       precision mediump float;
@@ -537,26 +563,24 @@
         float r = length(c);
         if (r > 0.5) discard;
 
-        // 1. Blazing pure-white optical-laser core
-        float core = exp(-r * r * 145.0) * 1.55;
-        // 2. Crisp electric optical-lime tracking ring
-        float ring = smoothstep(0.195, 0.155, r) * smoothstep(0.095, 0.125, r) * 0.98;
-        // 3. Razor-sharp elongated 4-point photonic laser diffraction cross-flare
-        float flareH = exp(-abs(c.y) * 34.0) * exp(-abs(c.x) * 4.8) * 1.05;
-        float flareV = exp(-abs(c.x) * 34.0) * exp(-abs(c.y) * 4.8) * 0.85;
+        float core = exp(-r * r * 140.0);
+        float ring = smoothstep(0.21, 0.16, r) * smoothstep(0.095, 0.13, r) * 0.95;
+        float flareH = exp(-abs(c.y) * 32.0) * exp(-abs(c.x) * 5.2) * 0.72;
+        float flareV = exp(-abs(c.x) * 32.0) * exp(-abs(c.y) * 5.2) * 0.60;
         float flare = (flareH + flareV) * vPulse;
-        // 4. Soft volumetric laser bloom halo
-        float halo = exp(-r * r * 14.0) * 0.44 * vPulse;
+        float halo = exp(-r * r * 15.0) * 0.34 * vPulse;
 
-        vec3 lime = vec3(0.80, 0.99, 0.19);
-        vec3 white = vec3(1.0, 1.0, 0.96);
-        vec3 col = lime * (halo + ring + flare * 0.78) + white * (core + flare * 0.52);
-        float a = clamp((halo + ring + flare * 0.85 + core) * (0.86 + 0.14 * vTier), 0.0, 1.0);
+        vec3 sapphire = vec3(0.000, 0.443, 0.890);
+        vec3 deepBlue = vec3(0.008, 0.310, 0.592);
+        vec3 white    = vec3(1.0, 1.0, 1.0);
+        vec3 col = mix(sapphire, deepBlue, ring * 0.55);
+        col = mix(col, white, clamp(core * 0.92, 0.0, 1.0));
+        float a = clamp((halo + ring + flare * 0.78 + core) * (0.84 + 0.16 * vTier), 0.0, 0.96);
         gl_FragColor = vec4(col, a);
       }
     `);
 
-    // ---- Shader 5: High-Visibility 3D Volumetric GRF Laser Force Arrow ----
+    // ---- Shader 5: Crisp 3D Volumetric Ocean-Blue GRF Force Arrow ----
     const arrowProg = compileProgram(gl, `
       attribute vec3 aPos;
       attribute float aFrac;
@@ -574,14 +598,13 @@
       uniform float uCoreMix;
       varying float vFrac;
       void main() {
-        // Energetic upward 1000 Hz force pulse surging from forefoot to arrow tip
         float surge = exp(-pow(fract(uTime * 0.85 - vFrac * 0.95) - 0.5, 2.0) * 28.0);
         float tipBoost = smoothstep(0.68, 1.0, vFrac) * 0.35;
-        vec3 lime = vec3(0.80, 1.0, 0.16);
-        vec3 hot  = vec3(0.98, 1.0, 0.86);
-        vec3 col = mix(lime, hot, clamp(uCoreMix * (0.28 + surge * 0.58 + tipBoost), 0.0, 0.92));
-        float a = clamp(uOpacity * (0.82 + 0.28 * surge + tipBoost * 0.4), 0.0, 1.0);
-        gl_FragColor = vec4(col * a, a);
+        vec3 deep = vec3(0.008, 0.310, 0.592);
+        vec3 bright = vec3(0.114, 0.608, 0.941);
+        vec3 col = mix(deep, bright, clamp(vFrac * 0.65 + surge * 0.45 + tipBoost * 0.3, 0.0, 1.0));
+        float a = clamp(uOpacity * (0.84 + 0.22 * surge + tipBoost * 0.3), 0.0, 0.96);
+        gl_FragColor = vec4(col, a);
       }
     `);
 
@@ -680,8 +703,8 @@
       gl.enable(gl.BLEND);
       gl.disable(gl.DEPTH_TEST);
 
-      // 1. Studio Obsidian Ground Light Pool & Soft Contact Shadow
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      // 1. Soft Ice-Blue Ground Light Pool & Contact Shadow (Normal Alpha for Light Canvas)
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(groundProg);
       gl.uniformMatrix4fv(gl.getUniformLocation(groundProg, 'uProj'), false, proj);
       gl.uniformMatrix4fv(gl.getUniformLocation(groundProg, 'uView'), false, view);
@@ -694,7 +717,7 @@
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       gl.disableVertexAttribArray(gPos);
 
-      // 2. Fine 3D Optical Calibration Floor Grid
+      // 2. Fine 3D Optical Calibration Floor Grid (Cool Slate-Blue)
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(lineProg);
       gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, 'uProj'), false, proj);
@@ -705,13 +728,13 @@
 
       gl.bindBuffer(gl.ARRAY_BUFFER, bufGrid);
       gl.vertexAttribPointer(lPos, 3, gl.FLOAT, false, 0, 0);
-      gl.uniform3f(gl.getUniformLocation(lineProg, 'uColor'), 0.52, 0.60, 0.44);
-      gl.uniform1f(gl.getUniformLocation(lineProg, 'uOpacity'), 0.22);
+      gl.uniform3f(gl.getUniformLocation(lineProg, 'uColor'), 0.46, 0.58, 0.72);
+      gl.uniform1f(gl.getUniformLocation(lineProg, 'uOpacity'), 0.16);
       gl.uniform1f(gl.getUniformLocation(lineProg, 'uFadeRadius'), 3.3);
       gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);
 
-      // 3. Glossy Obsidian Floor Mirror Reflection (Lower Leg & Forefoot)
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      // 3. Soft Floor Mirror Reflection
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(bodyProg);
       gl.uniformMatrix4fv(gl.getUniformLocation(bodyProg, 'uProj'), false, proj);
       gl.uniformMatrix4fv(gl.getUniformLocation(bodyProg, 'uView'), false, view);
@@ -734,19 +757,19 @@
       gl.uniform1f(gl.getUniformLocation(bodyProg, 'uReflect'), 1.0);
       gl.drawArrays(gl.POINTS, 0, N_BODY);
 
-      // 4. Crisp 3D Foot Contact Rings + Upward GRF Vector + Internal Skeleton
+      // 4. Crisp 3D Foot Contact Rings (Apple Sapphire Blue)
       gl.useProgram(lineProg);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufAccentLines);
       gl.enableVertexAttribArray(lPos);
       gl.vertexAttribPointer(lPos, 3, gl.FLOAT, false, 0, 0);
-      gl.uniform3f(gl.getUniformLocation(lineProg, 'uColor'), 0.79, 0.97, 0.19);
-      gl.uniform1f(gl.getUniformLocation(lineProg, 'uOpacity'), 0.56);
+      gl.uniform3f(gl.getUniformLocation(lineProg, 'uColor'), 0.00, 0.443, 0.890);
+      gl.uniform1f(gl.getUniformLocation(lineProg, 'uOpacity'), 0.58);
       gl.uniform1f(gl.getUniformLocation(lineProg, 'uFadeRadius'), 0.0);
       gl.drawArrays(gl.LINES, 0, accentLineVerts.length / 3);
       gl.disableVertexAttribArray(lPos);
 
-      // 5A. 260 Body-Anchored Multi-Segment 3D Photonic Laser Filaments
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      // 5A. 260 Body-Anchored BSR-Logo Rainbow-Gradient Filaments
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(streakProg);
       gl.uniformMatrix4fv(gl.getUniformLocation(streakProg, 'uProj'), false, proj);
       gl.uniformMatrix4fv(gl.getUniformLocation(streakProg, 'uView'), false, view);
@@ -768,7 +791,7 @@
       gl.disableVertexAttribArray(sMeta);
       gl.disableVertexAttribArray(sFrac);
 
-      // 5B. 9,600 Luminous Flowing 3D Micro-Sparkle Wake Particles
+      // 5B. 11,000 Flowing BSR-Logo Spectrum Micro-Particles
       gl.useProgram(trailProg);
       gl.uniformMatrix4fv(gl.getUniformLocation(trailProg, 'uProj'), false, proj);
       gl.uniformMatrix4fv(gl.getUniformLocation(trailProg, 'uView'), false, view);
@@ -786,7 +809,7 @@
       gl.disableVertexAttribArray(tOrig);
       gl.disableVertexAttribArray(tMeta);
 
-      // 6. Main 38,000 Razor-Crisp Volumetric Laser Points
+      // 6. Main 38,000 Apple Ocean-Blue Laser Points
       gl.useProgram(bodyProg);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufBodyPos);
       gl.enableVertexAttribArray(bPos);
@@ -803,8 +826,8 @@
       gl.disableVertexAttribArray(bNrm);
       gl.disableVertexAttribArray(bSpk);
 
-      // 7. 15 High-Visibility Optical-Laser MoCap Star Beacons (Additive Laser Glow!)
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      // 7. 15 Optical-Sapphire MoCap Star Beacons
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(jointProg);
       gl.uniformMatrix4fv(gl.getUniformLocation(jointProg, 'uProj'), false, proj);
       gl.uniformMatrix4fv(gl.getUniformLocation(jointProg, 'uView'), false, view);
@@ -822,7 +845,7 @@
       gl.disableVertexAttribArray(jLoc);
       gl.disableVertexAttribArray(jMeta);
 
-      // 8. Prominent 3D Volumetric Ground Reaction Force (GRF) Vector Arrow (Outer Glow + Blazing Core)
+      // 8. 3D Volumetric Ocean-Blue GRF Force Arrow
       gl.useProgram(arrowProg);
       gl.uniformMatrix4fv(gl.getUniformLocation(arrowProg, 'uProj'), false, proj);
       gl.uniformMatrix4fv(gl.getUniformLocation(arrowProg, 'uView'), false, view);
@@ -832,23 +855,20 @@
       gl.enableVertexAttribArray(aPosLoc);
       gl.enableVertexAttribArray(aFracLoc);
 
-      // Pass A: Soft additive neon laser aura
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufGrfGlowPos);
       gl.vertexAttribPointer(aPosLoc, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufGrfGlowFrac);
       gl.vertexAttribPointer(aFracLoc, 1, gl.FLOAT, false, 0, 0);
-      gl.uniform1f(gl.getUniformLocation(arrowProg, 'uOpacity'), 0.24);
+      gl.uniform1f(gl.getUniformLocation(arrowProg, 'uOpacity'), 0.22);
       gl.uniform1f(gl.getUniformLocation(arrowProg, 'uCoreMix'), 0.2);
       gl.drawArrays(gl.TRIANGLES, 0, grfGlow.count);
 
-      // Pass B: Crisp solid high-luminance optical-lime 3D arrow core
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufGrfCorePos);
       gl.vertexAttribPointer(aPosLoc, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufGrfCoreFrac);
       gl.vertexAttribPointer(aFracLoc, 1, gl.FLOAT, false, 0, 0);
-      gl.uniform1f(gl.getUniformLocation(arrowProg, 'uOpacity'), 0.98);
+      gl.uniform1f(gl.getUniformLocation(arrowProg, 'uOpacity'), 0.96);
       gl.uniform1f(gl.getUniformLocation(arrowProg, 'uCoreMix'), 1.0);
       gl.drawArrays(gl.TRIANGLES, 0, grfCore.count);
 

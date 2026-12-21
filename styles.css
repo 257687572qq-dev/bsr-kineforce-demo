@@ -2906,3 +2906,218 @@ html, body {
 .hero .lead-copy {
   color: #3a4652 !important;
 }
+
+
+
+/* === APPLE BLUE-WHITE POLISH PASS (KILL ALL REMAINING DARK ARTIFACTS) === */
+
+/* 1. Kill stray underline on active nav pill & clean Quick Start blue pill */
+.nav-link::before, .nav-link::after { display: none !important; }
+.cta-sweep::before, .cta-sweep::after { display: none !important; }
+.cta-sweep {
+  border-bottom: 1px solid rgba(15, 35, 66, 0.14) !important;
+}
+.navbar .nav-cta-mini,
+a.cta-sweep.nav-cta-mini {
+  background: var(--accent-grad) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 980px !important;
+  padding: 8px 18px !important;
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.24) !important;
+}
+.navbar .nav-cta-mini:hover,
+a.cta-sweep.nav-cta-mini:hover {
+  background: linear-gradient(135deg, #024687 0%, #0077ed 60%, #249ef2 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(0, 113, 227, 0.32) !important;
+}
+
+/* 2. Balanced 2-line Hero H1 Keynote Alignment */
+.hero-copy-block {
+  max-width: 680px !important;
+}
+.display-h1 {
+  font-size: clamp(2.45rem, 4.05vw, 3.85rem) !important;
+  line-height: 1.09 !important;
+  letter-spacing: -0.035em !important;
+}
+@media (min-width: 980px) {
+  .display-h1 [data-i18n="hero.titleLine2"] {
+    white-space: nowrap;
+  }
+}
+
+/* 3. Band 03: Clean Apple Light 40-Plate Cross-Array Instrument (NO BLACK BOX!) */
+.trinity-tag.lime, .trinity-tag {
+  background: rgba(0, 113, 227, 0.08) !important;
+  color: var(--accent-deep) !important;
+  border: 1px solid rgba(0, 113, 227, 0.18) !important;
+  border-radius: 980px !important;
+}
+.trinity-path { color: var(--text-dim) !important; }
+.cross-instrument {
+  background: #ffffff !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 18px !important;
+  padding: 20px !important;
+}
+.cross-grid {
+  background: #f4f7fb !important;
+  border: 1px solid rgba(15, 35, 66, 0.08) !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+}
+.cg-cell {
+  background: transparent !important;
+  border: none !important;
+}
+.cg-cell.plate {
+  background: #e4ebf4 !important;
+  border: 1px solid rgba(15, 35, 66, 0.10) !important;
+  border-radius: 4px !important;
+}
+.cg-cell.plate.on-l, .cg-cell.plate.active-l, .cg-cell.plate.active {
+  background: #0071e3 !important;
+  border-color: #0071e3 !important;
+  box-shadow: 0 0 12px rgba(0, 113, 227, 0.45) !important;
+}
+.cg-cell.plate.on-r, .cg-cell.plate.active-r {
+  background: #024f97 !important;
+  border-color: #024f97 !important;
+  box-shadow: 0 0 12px rgba(2, 79, 151, 0.42) !important;
+}
+.rail-tick-m { background: var(--accent) !important; }
+.rail-tick-f { background: rgba(0, 113, 227, 0.32) !important; }
+
+/* 4. Band 04: Action Taxonomy C1-C6 (KILL black seg-switch & mid-grey tax-cell!) */
+.seg-switch {
+  background: #e6ebf2 !important;
+  border: 1px solid rgba(15, 35, 66, 0.08) !important;
+  border-radius: 980px !important;
+  padding: 4px !important;
+  display: inline-flex !important;
+  gap: 4px !important;
+}
+.seg-switch .seg-btn {
+  background: transparent !important;
+  color: #4e5d68 !important;
+  border: none !important;
+  border-radius: 980px !important;
+  padding: 9px 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+}
+.seg-switch .seg-btn.active {
+  background: #ffffff !important;
+  color: #1d1d1f !important;
+  box-shadow: 0 2px 8px rgba(15, 35, 66, 0.10) !important;
+}
+.tax-grid {
+  background: transparent !important;
+  border: none !important;
+  gap: 22px !important;
+}
+.tax-cell {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 35, 66, 0.08) !important;
+  border-radius: 22px !important;
+  padding: 30px 28px !important;
+  box-shadow: var(--shadow-card) !important;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease !important;
+}
+.tax-cell:hover {
+  background: #ffffff !important;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover) !important;
+  border-color: rgba(0, 113, 227, 0.28) !important;
+}
+.tax-code { color: var(--accent) !important; font-weight: 600 !important; }
+.tax-name { color: #1d1d1f !important; font-weight: 600 !important; }
+.tax-slug { color: var(--text-dim) !important; }
+.tax-status-avail {
+  background: rgba(0, 113, 227, 0.10) !important;
+  color: var(--accent-deep) !important;
+  border: 1px solid rgba(0, 113, 227, 0.22) !important;
+  border-radius: 980px !important;
+  font-weight: 600 !important;
+}
+.tax-status-upcoming {
+  background: #f2f4f7 !important;
+  color: #6e6e73 !important;
+  border: 1px solid rgba(15, 35, 66, 0.08) !important;
+  border-radius: 980px !important;
+  font-weight: 500 !important;
+}
+.tax-list li {
+  background: #f4f7fb !important;
+  color: #3a4652 !important;
+  border: 1px solid rgba(15, 35, 66, 0.07) !important;
+  border-radius: 8px !important;
+}
+.tax-foot {
+  border-top: 1px solid rgba(15, 35, 66, 0.08) !important;
+  color: var(--text-dim) !important;
+}
+.tax-jump { color: var(--accent) !important; font-weight: 600 !important; }
+
+/* 5. Band 05: Swiss QC Table (KILL dark charcoal header & muddy grey rows!) */
+.swiss-table-wrap {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 35, 66, 0.09) !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-card) !important;
+}
+.swiss-table {
+  background: #ffffff !important;
+  border-collapse: collapse !important;
+}
+.swiss-table thead,
+.swiss-table thead tr,
+.swiss-table th {
+  background: #f5f7fa !important;
+  color: #4e5d68 !important;
+  border-bottom: 1px solid rgba(15, 35, 66, 0.09) !important;
+  font-weight: 600 !important;
+}
+.swiss-table tbody,
+.swiss-table tbody tr,
+.swiss-table td {
+  background: #ffffff !important;
+  color: #4e5d68 !important;
+  border-bottom: 1px solid rgba(15, 35, 66, 0.07) !important;
+}
+.swiss-table tbody tr:hover td {
+  background: #f7fbff !important;
+}
+.swiss-table td:first-child,
+.swiss-table .cell-a {
+  color: #1d1d1f !important;
+  font-weight: 600 !important;
+}
+.swiss-table .cell-mono,
+.swiss-table td:last-child {
+  color: var(--accent) !important;
+  font-weight: 500 !important;
+}
+.qc-sum-v.accent {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* 6. Band 06: Footer Dual Cards (KILL dark grey corner triangles on .footer-top-grid!) */
+.footer-top-grid {
+  background: transparent !important;
+  border: none !important;
+  gap: 24px !important;
+}
+.access-hf-url {
+  color: var(--accent) !important;
+  font-weight: 500 !important;
+}
+.access-hf-url:hover {
+  color: var(--accent-deep) !important;
+}

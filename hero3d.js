@@ -310,11 +310,13 @@
         float dShadow = length((vWorld.xz - vec2(-0.05, 0.0)) * vec2(1.25, 1.75));
         float occlusion = 1.0 - exp(-dShadow * dShadow * 3.6) * 0.42;
 
-        vec3 oceanBlue = vec3(0.008, 0.380, 0.820);
-        vec3 mistSlate = vec3(0.420, 0.560, 0.740);
-        float edgeFade = 1.0 - smoothstep(1.6, 3.6, length(vWorld.xz));
-        vec3 col = mix(mistSlate, oceanBlue, clamp(footCore * 1.4 + footHalo, 0.0, 1.0));
-        float alpha = clamp((footCore * 0.34 + footHalo * 0.24 + bodySpill * 0.16 + frontMist * 0.10) * edgeFade, 0.0, 0.26);
+        vec3 shadowCol = vec3(0.060, 0.145, 0.285);
+        vec3 oceanBlue = vec3(0.000, 0.443, 0.890);
+        float edgeFade = 1.0 - smoothstep(1.8, 3.8, length(vWorld.xz));
+        float castShadow = exp(-dShadow * dShadow * 2.2) * 0.28 + exp(-dFoot * dFoot * 9.5) * 0.34;
+        float bluePool = (footCore * 0.42 + footHalo * 0.26) * pulse;
+        vec3 col = mix(shadowCol, oceanBlue, clamp(bluePool * 1.45, 0.0, 0.72));
+        float alpha = clamp((castShadow + bluePool * 0.48 + bodySpill * 0.16) * edgeFade, 0.0, 0.46);
         gl_FragColor = vec4(col, alpha);
       }
     `);
@@ -728,9 +730,9 @@
 
       gl.bindBuffer(gl.ARRAY_BUFFER, bufGrid);
       gl.vertexAttribPointer(lPos, 3, gl.FLOAT, false, 0, 0);
-      gl.uniform3f(gl.getUniformLocation(lineProg, 'uColor'), 0.46, 0.58, 0.72);
-      gl.uniform1f(gl.getUniformLocation(lineProg, 'uOpacity'), 0.16);
-      gl.uniform1f(gl.getUniformLocation(lineProg, 'uFadeRadius'), 3.3);
+      gl.uniform3f(gl.getUniformLocation(lineProg, 'uColor'), 0.34, 0.46, 0.62);
+      gl.uniform1f(gl.getUniformLocation(lineProg, 'uOpacity'), 0.34);
+      gl.uniform1f(gl.getUniformLocation(lineProg, 'uFadeRadius'), 3.6);
       gl.drawArrays(gl.LINES, 0, gridVerts.length / 3);
 
       // 3. Soft Floor Mirror Reflection
@@ -763,7 +765,7 @@
       gl.enableVertexAttribArray(lPos);
       gl.vertexAttribPointer(lPos, 3, gl.FLOAT, false, 0, 0);
       gl.uniform3f(gl.getUniformLocation(lineProg, 'uColor'), 0.00, 0.443, 0.890);
-      gl.uniform1f(gl.getUniformLocation(lineProg, 'uOpacity'), 0.58);
+      gl.uniform1f(gl.getUniformLocation(lineProg, 'uOpacity'), 0.78);
       gl.uniform1f(gl.getUniformLocation(lineProg, 'uFadeRadius'), 0.0);
       gl.drawArrays(gl.LINES, 0, accentLineVerts.length / 3);
       gl.disableVertexAttribArray(lPos);

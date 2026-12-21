@@ -2728,21 +2728,22 @@ thead .col-ours {
       </div>
 
       <form class="form-stack" id="inquiryForm">
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
         <div>
           <label for="fName" data-i18n="modal.nameLbl">Name / Role</label>
-          <input type="text" id="fName" class="form-ctrl" required />
+          <input type="text" id="fName" name="name" class="form-ctrl" required />
         </div>
         <div>
           <label for="fOrg" data-i18n="modal.orgLbl">Organization / Company</label>
-          <input type="text" id="fOrg" class="form-ctrl" required />
+          <input type="text" id="fOrg" name="organization" class="form-ctrl" required />
         </div>
         <div>
           <label for="fEmail" data-i18n="modal.emailLbl">Work Email</label>
-          <input type="email" id="fEmail" class="form-ctrl" required />
+          <input type="email" id="fEmail" name="email" class="form-ctrl" required />
         </div>
         <div>
           <label for="fScope" data-i18n="modal.scopeLbl">Primary Interest</label>
-          <select id="fScope" class="form-ctrl">
+          <select id="fScope" name="interest" class="form-ctrl">
             <option value="commercial" data-i18n="modal.opt1">Commercial License Authorization (Beyond CC BY-NC 4.0)</option>
             <option value="expansion" data-i18n="modal.opt2">Upcoming Categories (C2–C6) &amp; Dataset Expansion</option>
             <option value="custom" data-i18n="modal.opt3">Custom Optical Motion Capture &amp; 6-Axis Force Acquisition</option>
@@ -2752,11 +2753,11 @@ thead .col-ours {
         </div>
         <div>
           <label for="fNotes" data-i18n="modal.notesLbl">Technical Requirements (Optional)</label>
-          <textarea id="fNotes" rows="3" class="form-ctrl"></textarea>
+          <textarea id="fNotes" name="message" rows="3" class="form-ctrl"></textarea>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:14px;margin-top:8px;">
           <button type="button" class="copy-mini" id="cancelModalBtn" data-i18n="modal.cancel">CANCEL</button>
-          <button type="submit" class="wb-btn wb-btn-accent" style="padding:10px 22px;" data-i18n="modal.submit">SUBMIT INQUIRY</button>
+          <button type="submit" id="submitInquiryBtn" class="wb-btn wb-btn-accent" style="padding:10px 22px;" data-i18n="modal.submit">SUBMIT INQUIRY</button>
         </div>
       </form>
     </div>
@@ -3806,8 +3807,10 @@ window.BSR_I18N = {
       notesLbl: 'Technical Requirements (Optional)',
       notesPh: 'Intended deployment, action categories (C1–C6), format requirements (Parquet / AMASS / C3D), or custom capture setup...',
       submit: 'SUBMIT INQUIRY',
+      sending: 'SENDING...',
       cancel: 'CANCEL',
-      successToast: 'INQUIRY STAGED LOCALLY — CONTACT@BSR-ROBOTICS.COM',
+      successToast: 'INQUIRY SENT TO CONTACT@BSR-ROBOTICS.COM',
+      errorToast: 'SEND FAILED — PLEASE EMAIL CONTACT@BSR-ROBOTICS.COM DIRECTLY',
       emailCopiedToast: 'COPIED EMAIL: CONTACT@BSR-ROBOTICS.COM'
     },
     footer: {
@@ -3997,8 +4000,10 @@ window.BSR_I18N = {
       notesLbl: '具体技术需求（选填）',
       notesPh: '预期应用场景、所需动作大类（C1–C6）、数据格式需求（Parquet / AMASS / C3D）或定制采集工况...',
       submit: '提交咨询意向',
+      sending: '发送中...',
       cancel: '取消',
-      successToast: '咨询意向已在本地暂存 — 欢迎同步致信 contact@bsr-robotics.com',
+      successToast: '已成功发送至 contact@bsr-robotics.com，我们将尽快回复',
+      errorToast: '发送失败 — 请直接致信 contact@bsr-robotics.com',
       emailCopiedToast: '已复制联系邮箱：contact@bsr-robotics.com'
     },
     footer: {
@@ -4518,11 +4523,55 @@ window.BSR_I18N = {
     document.getElementById('cancelModalBtn')?.addEventListener('click', closeM);
     modal?.addEventListener('click', e => { if (e.target === modal) closeM(); });
 
-    document.getElementById('inquiryForm')?.addEventListener('submit', e => {
+    document.getElementById('inquiryForm')?.addEventListener('submit', async e => {
       e.preventDefault();
-      closeM();
-      e.target.reset();
-      showToast(getDict().modal.successToast);
+      const form = e.target;
+      const submitBtn = document.getElementById('submitInquiryBtn');
+      const dictM = getDict().modal;
+      const nameVal = (document.getElementById('fName')?.value || '').trim();
+      const orgVal = (document.getElementById('fOrg')?.value || '').trim();
+      const emailVal = (document.getElementById('fEmail')?.value || '').trim();
+      const scopeEl = document.getElementById('fScope');
+      const interestText = scopeEl?.options[scopeEl.selectedIndex]?.text || scopeEl?.value || 'Inquiry';
+      const notesVal = (document.getElementById('fNotes')?.value || '').trim();
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = dictM.sending || 'SENDING...';
+      }
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: '1c064d34-8ec8-4236-ab0a-8d5c5d46aed9',
+            subject: `[BSR-KINEFORCE] ${interestText} — ${orgVal}`,
+            from_name: 'BSR-KINEFORCE Website',
+            replyto: emailVal,
+            name: nameVal,
+            organization: orgVal,
+            email: emailVal,
+            primary_interest: interestText,
+            message: notesVal || '(No additional notes)',
+            botcheck: false
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success) {
+          closeM();
+          form.reset();
+          showToast(dictM.successToast);
+        } else {
+          showToast(dictM.errorToast || 'SEND FAILED — PLEASE EMAIL CONTACT@BSR-ROBOTICS.COM');
+        }
+      } catch (_) {
+        showToast(dictM.errorToast || 'SEND FAILED — PLEASE EMAIL CONTACT@BSR-ROBOTICS.COM');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = dictM.submit;
+        }
+      }
     });
 
     window.addEventListener('message', e => {

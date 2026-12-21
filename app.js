@@ -490,11 +490,55 @@
     document.getElementById('cancelModalBtn')?.addEventListener('click', closeM);
     modal?.addEventListener('click', e => { if (e.target === modal) closeM(); });
 
-    document.getElementById('inquiryForm')?.addEventListener('submit', e => {
+    document.getElementById('inquiryForm')?.addEventListener('submit', async e => {
       e.preventDefault();
-      closeM();
-      e.target.reset();
-      showToast(getDict().modal.successToast);
+      const form = e.target;
+      const submitBtn = document.getElementById('submitInquiryBtn');
+      const dictM = getDict().modal;
+      const nameVal = (document.getElementById('fName')?.value || '').trim();
+      const orgVal = (document.getElementById('fOrg')?.value || '').trim();
+      const emailVal = (document.getElementById('fEmail')?.value || '').trim();
+      const scopeEl = document.getElementById('fScope');
+      const interestText = scopeEl?.options[scopeEl.selectedIndex]?.text || scopeEl?.value || 'Inquiry';
+      const notesVal = (document.getElementById('fNotes')?.value || '').trim();
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = dictM.sending || 'SENDING...';
+      }
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: '1c064d34-8ec8-4236-ab0a-8d5c5d46aed9',
+            subject: `[BSR-KINEFORCE] ${interestText} — ${orgVal}`,
+            from_name: 'BSR-KINEFORCE Website',
+            replyto: emailVal,
+            name: nameVal,
+            organization: orgVal,
+            email: emailVal,
+            primary_interest: interestText,
+            message: notesVal || '(No additional notes)',
+            botcheck: false
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success) {
+          closeM();
+          form.reset();
+          showToast(dictM.successToast);
+        } else {
+          showToast(dictM.errorToast || 'SEND FAILED — PLEASE EMAIL CONTACT@BSR-ROBOTICS.COM');
+        }
+      } catch (_) {
+        showToast(dictM.errorToast || 'SEND FAILED — PLEASE EMAIL CONTACT@BSR-ROBOTICS.COM');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = dictM.submit;
+        }
+      }
     });
 
     window.addEventListener('message', e => {

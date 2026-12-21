@@ -348,8 +348,10 @@ window.BSR_I18N = {
       notesLbl: 'Technical Requirements (Optional)',
       notesPh: 'Intended deployment, action categories (C1–C6), format requirements (Parquet / AMASS / C3D), or custom capture setup...',
       submit: 'SUBMIT INQUIRY',
+      sending: 'SENDING...',
       cancel: 'CANCEL',
-      successToast: 'INQUIRY STAGED LOCALLY — CONTACT@BSR-ROBOTICS.COM',
+      successToast: 'INQUIRY SENT TO CONTACT@BSR-ROBOTICS.COM',
+      errorToast: 'SEND FAILED — PLEASE EMAIL CONTACT@BSR-ROBOTICS.COM DIRECTLY',
       emailCopiedToast: 'COPIED EMAIL: CONTACT@BSR-ROBOTICS.COM'
     },
     footer: {
@@ -722,8 +724,10 @@ window.BSR_I18N = {
       notesLbl: '具体技术需求（选填）',
       notesPh: '预期应用场景、所需动作大类（C1–C6）、数据格式需求（Parquet / AMASS / C3D）或定制采集工况...',
       submit: '提交咨询意向',
+      sending: '发送中...',
       cancel: '取消',
-      successToast: '咨询意向已在本地暂存 — 欢迎同步致信 contact@bsr-robotics.com',
+      successToast: '已成功发送至 contact@bsr-robotics.com，我们将尽快回复',
+      errorToast: '发送失败 — 请直接致信 contact@bsr-robotics.com',
       emailCopiedToast: '已复制联系邮箱：contact@bsr-robotics.com'
     },
     footer: {

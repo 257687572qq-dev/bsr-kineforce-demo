@@ -10,7 +10,7 @@ window.BSR_I18N = {
       viewer: '01 Showcase',
       overview: '02 Standards',
       taxonomy: '03 Taxonomy',
-      qc: '04 Quality & Compare',
+      qc: '04 Quality',
       access: '05 Access',
       ctaHf: 'QUICK START'
     },
@@ -127,33 +127,8 @@ window.BSR_I18N = {
       note2Title: 'STRICT NON-FABRICATION PRINCIPLE',
       note2Body: 'BSR-KINEFORCE prioritizes physical truthfulness over cosmetic smoothing: missing optical markers, uncertain contact intervals, and shared force-plate contacts are explicitly flagged using standard nullable masks rather than synthetically interpolated or split.'
     },
-    compare: {
-      kicker: 'GLOBAL BENCHMARK COMPARISON',
-      title: 'KINEMATICS ALONE IS NOT ENOUGH.',
-      desc: 'Bridging mainstream motion-capture benchmarks with synchronized 1000 Hz 6-axis foot forces, biomechanics Type-2 C3D export, and quantitative physical validation.',
-      hFeat: 'Capability / International Standard',
-      hBsr: 'BSR-KINEFORCE',
-      hBones: 'BONES-SEED',
-      hAmass: 'AMASS',
-      hMotionX: 'MOTION-X',
-      hAgibot: 'AGIBOT WORLD',
-      rows: [
-        ['Synchronized 6-Axis Foot GRF & Moment', '✓ Force Plates · 1000 Hz Native', '✗ Kinematics Only', '✗ Kinematics Only', '✗ Kinematics Only', '△ Arm Teleop Force'],
-        ['Physical Dynamics & Contact Verification', '✓ Dynamics Closure & Anti-Slip', '✗ Visual / Semantic', '✗ Optical Only', '✗ Pose Estimation', '△ Policy Filter'],
-        ['Standard Biomechanics C3D Support', '✓ Type-2 C3D (1000 Hz Analog)', '✗ BVH / FBX', '✗ .npz Only', '✗ Non-C3D Format', '✗ HDF5 / Parquet'],
-        ['Multi-Modal Delivery Stack', '✓ 50-Pt + SMPL/AMASS + C3D + RGB', '✓ SOMA + Robot', '△ SMPL Only', '△ SMPL-X Only', '△ Robot Joints + RGB'],
-        ['Columnar ML Storage (Apache Parquet)', '✓ LeRobot-Style Parquet', '✓ HF Gated (BVH)', '✗ Legacy .npz', '✗ Custom Format', '✓ HF / Custom'],
-        ['Open Licensing & Commercial Path', '✓ CC BY-NC 4.0 + Apache-2.0 Tools', '△ Academic / Startup', '✗ Non-Commercial', '✗ Academic Only', '△ Platform Terms'],
-        ['Cryptographic Integrity & Reports', '✓ SHA-256 Manifest + EN/ZH Reports', '△ Metadata Logs', '△ MoSh++ Fits', '✗ Unaudited Web', '△ Platform Logs']
-      ]
-    },
     access: {
-      kicker: 'DATASET ACCESS · HUGGING FACE',
-      titleA: 'ACCESS ON',
-      titleBox: 'HUGGING FACE',
-      titleB: '',
-      desc: 'The official BSR-KINEFORCE multimodal dataset is hosted on Hugging Face. Visit the repository directly to browse files, documentation, and downloads.',
-      cardKicker: 'OFFICIAL DATASET REPOSITORY',
+      cardKicker: 'OFFICIAL DATASET REPOSITORY · HUGGING FACE',
       cardTitle: 'BSR-NIMI / BSR-KINEFORCE',
       cardDesc: 'Direct access to the complete dataset archive, metadata, quality reports, and documentation on Hugging Face.',
       btnLabel: 'OPEN ON HUGGING FACE ↗',
@@ -174,7 +149,7 @@ window.BSR_I18N = {
         viewer: '01 / SHOWCASE',
         overview: '02 / STANDARDS',
         taxonomy: '03 / TAXONOMY',
-        qc: '04 / QUALITY & COMPARE',
+        qc: '04 / QUALITY',
         access: '05 / ACCESS',
         about: '06 / ABOUT BSR'
       }
@@ -213,7 +188,6 @@ window.BSR_I18N = {
       lOverview: 'Open Standards & Formats',
       lTaxonomy: 'C1–C6 Action Taxonomy',
       lQc: 'Quality Assurance',
-      lCompare: 'Benchmark Comparison',
       lAccess: 'Hugging Face Dataset ↗',
       lHf: 'Official Project Homepage',
       lInquiry: 'Commercial & Custom Inquiry',
@@ -230,7 +204,7 @@ window.BSR_I18N = {
       viewer: '01 实时演示',
       overview: '02 国际标准',
       taxonomy: '03 动作体系',
-      qc: '04 质量与对比',
+      qc: '04 物理质检',
       access: '05 快速接入',
       ctaHf: '快速接入'
     },
@@ -347,33 +321,8 @@ window.BSR_I18N = {
       note2Title: '坚持物理真实与零虚构原则',
       note2Body: 'BSR-KINEFORCE 坚持物理真实性优先于表面平滑：缺失光学标记、不确定接触区间及共踩测力台帧均采用国际通用的可空掩码显式标示，不进行人工插值或合成载荷拆分。'
     },
-    compare: {
-      kicker: '全球主流数据集横向对比',
-      title: '仅靠纯运动学远远不够。',
-      desc: '在兼容主流动作捕捉生态格式的基础上，进一步补齐硬件同步 1000 Hz 六维足底力、国际标准 Type-2 C3D 与定量物理一致性验证。',
-      hFeat: '核心能力与国际标准维度',
-      hBsr: 'BSR-KINEFORCE',
-      hBones: 'BONES-SEED',
-      hAmass: 'AMASS',
-      hMotionX: 'MOTION-X',
-      hAgibot: 'AGIBOT WORLD',
-      rows: [
-        ['同步六维足底地反力与力矩', '✓ 六维测力台 · 1000 Hz 原生', '✗ 仅运动学骨架', '✗ 仅运动学骨架', '✗ 仅运动学骨架', '△ 侧重手臂遥操力'],
-        ['物理动力学与防滑步验证', '✓ 动力学闭合与支撑防滑校验', '✗ 视觉 / 语义质检', '✗ 仅光学重建', '✗ 视频姿态估计', '△ 策略级筛选'],
-        ['国际标准生物力学 C3D 支持', '✓ Type-2 C3D（1000 Hz 模拟量）', '✗ BVH / FBX', '✗ 仅 .npz', '✗ 非 C3D 格式', '✗ HDF5 / Parquet'],
-        ['多模态同步交付体系', '✓ 50 点 + SMPL/AMASS + C3D + RGB', '✓ SOMA + 机器人', '△ 仅 SMPL', '△ 仅 SMPL-X', '△ 机器人关节态 + RGB'],
-        ['列式机器学习存储（Parquet）', '✓ LeRobot 风格 Parquet', '✓ HF 审批 (BVH)', '✗ 传统 .npz', '✗ 自定义格式', '✓ HF / 自定义'],
-        ['开源授权与商业合作路径', '✓ CC BY-NC 4.0 + Apache-2.0 工具', '△ 仅限学术 / 初创', '✗ 非商业协议', '✗ 仅限学术研究', '△ 平台定制条款'],
-        ['加密校验与双语质检报告', '✓ SHA-256 清单 + 中英报告', '△ 元数据日志', '△ MoSh++ 拟合', '✗ 未审计网络源', '△ 平台内部日志']
-      ]
-    },
     access: {
-      kicker: '快速接入 · HUGGING FACE',
-      titleA: '前往',
-      titleBox: 'HUGGING FACE',
-      titleB: '获取数据集',
-      desc: 'BSR-KINEFORCE 官方多模态数据集已托管至 Hugging Face，点击下方链接即可直接前往数据集仓库浏览文件、文档与下载资源。',
-      cardKicker: '官方数据集仓库',
+      cardKicker: '官方数据集仓库 · HUGGING FACE',
       cardTitle: 'BSR-NIMI / BSR-KINEFORCE',
       cardDesc: '直接访问托管于 Hugging Face 的完整数据集文件、元数据、质量报告与说明文档。',
       btnLabel: '前往 HUGGING FACE ↗',
@@ -394,7 +343,7 @@ window.BSR_I18N = {
         viewer: '01 / 实时演示',
         overview: '02 / 国际标准',
         taxonomy: '03 / 动作体系',
-        qc: '04 / 质量与对比',
+        qc: '04 / 物理质检',
         access: '05 / 快速接入',
         about: '06 / 关于 BSR'
       }
@@ -433,7 +382,6 @@ window.BSR_I18N = {
       lOverview: '国际标准与格式',
       lTaxonomy: 'C1–C6 动作体系',
       lQc: '物理质量保障',
-      lCompare: '全球基准对比',
       lAccess: 'Hugging Face 数据集 ↗',
       lHf: '官方项目主页',
       lInquiry: '商业授权与定制咨询',

@@ -1908,15 +1908,20 @@ thead .col-ours {
 }
 .license-cell:last-child { border-right: none; }
 
+.access-inline-block {
+  margin-bottom: clamp(32px, 3.8vw, 48px);
+  scroll-margin-top: calc(var(--nav-h) + 28px);
+}
+
 .access-hf-box {
-  border: 1px solid var(--line-mid);
-  background: var(--bg-surface-1);
-  padding: 36px;
+  border: 1px solid var(--line-charcoal);
+  background: rgba(0, 0, 0, 0.36);
+  padding: 26px 32px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 24px;
   position: relative;
 }
 
@@ -1956,13 +1961,13 @@ thead .col-ours {
 .footer-band {
   background: var(--bg-charcoal);
   border-top: 1px solid var(--line-charcoal);
-  padding: clamp(84px, 9vw, 132px) 0 48px;
+  padding: clamp(56px, 6vw, 84px) 0 44px;
   position: relative;
 }
 
 .footer-cta-row {
   align-items: end;
-  padding-bottom: 64px;
+  padding-bottom: 48px;
   border-bottom: 1px solid var(--fiducial);
 }
 

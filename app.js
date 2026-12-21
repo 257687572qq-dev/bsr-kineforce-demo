@@ -341,7 +341,6 @@
 
     renderTaxonomy();
     renderQcTable();
-    renderCompareTable();
     updateScrollSpy();
   }
 
@@ -358,7 +357,7 @@
 
     for (const id of SECTION_IDS) {
       const el = document.getElementById(id);
-      if (el && el.offsetTop <= probeY) activeId = id;
+      if (el && (el.getBoundingClientRect().top + window.scrollY) <= probeY) activeId = id;
     }
 
     // If user is scrolled to the very bottom, highlight footer/about

@@ -3134,6 +3134,27 @@ a.cta-sweep.nav-cta-mini:hover {
   color: var(--accent-deep) !important;
 }
 
+
+
+/* Final Apple Blue-White cleanup for dual-stream/timeline blocks in Band 03 right panel */
+.dv-bar, .dv-track, .dv-row, .dv-chart {
+  background: #ffffff !important;
+  border-color: rgba(15, 35, 66, 0.08) !important;
+}
+.dv-seg, .dv-bar > div, .dv-bar > span {
+  border-radius: 8px !important;
+}
+.dv-v1, .dv-a, .dv-mocap, .dv-smpl, .dv-bar .dv-muted, .dv-seg.v1, .dv-seg.v2 {
+  background: #e8f1fb !important;
+  color: #024f97 !important;
+  border: 1px solid rgba(0, 113, 227, 0.16) !important;
+}
+.dv-v2, .dv-b, .dv-force, .dv-bar .dv-lime, .dv-seg.lime, .dv-seg.accent {
+  background: var(--accent-grad) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
 </style>
 </head>
 <body>
@@ -3403,10 +3424,10 @@ a.cta-sweep.nav-cta-mini:hover {
             <p class="body-copy" data-i18n="trinity.c4Desc">All optical markers, skeletal orientations, force vectors, and centers of pressure are registered into a unified right-handed FLU coordinate frame (+X Forward, +Y Left, +Z Up). Missing optical observations and uncertain contact states are explicitly masked rather than synthetically interpolated, preserving raw physical fidelity.</p>
 
             <div class="dv-strip">
-              <div class="dv-seg" style="width:27%;background:#1f2124;color:#ffffff;">100 HZ MOCAP</div>
-              <div class="dv-seg" style="width:23%;background:#2d3035;color:#ffffff;">50 HZ SMPL (2:1)</div>
-              <div class="dv-seg" style="width:32%;background:#c2e922;color:#000000;font-weight:500;">1000 HZ 6D FORCE</div>
-              <div class="dv-seg" style="width:18%;background:#ffffff;color:#000000;font-weight:500;">RGB MP4</div>
+              <div class="dv-seg" style="width:27%;background:#e8f1fb;color:#ffffff;">100 HZ MOCAP</div>
+              <div class="dv-seg" style="width:23%;background:#e8f1fb;color:#ffffff;">50 HZ SMPL (2:1)</div>
+              <div class="dv-seg" style="width:32%;background:#c2e922;color:#ffffff;font-weight:500;">1000 HZ 6D FORCE</div>
+              <div class="dv-seg" style="width:18%;background:#ffffff;color:#ffffff;font-weight:500;">RGB MP4</div>
             </div>
             <div style="display:flex;justify-content:space-between;margin-top:12px;" class="mono-meta">
               <span data-i18n="trinity.dvLeft">FRAME: RIGHT-HANDED FLU (+X, +Y, +Z)</span>

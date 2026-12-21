@@ -3121,3 +3121,23 @@ a.cta-sweep.nav-cta-mini:hover {
 .access-hf-url:hover {
   color: var(--accent-deep) !important;
 }
+
+
+/* Final Apple Blue-White cleanup for dual-stream/timeline blocks in Band 03 right panel */
+.dv-bar, .dv-track, .dv-row, .dv-chart {
+  background: #ffffff !important;
+  border-color: rgba(15, 35, 66, 0.08) !important;
+}
+.dv-seg, .dv-bar > div, .dv-bar > span {
+  border-radius: 8px !important;
+}
+.dv-v1, .dv-a, .dv-mocap, .dv-smpl, .dv-bar .dv-muted, .dv-seg.v1, .dv-seg.v2 {
+  background: #e8f1fb !important;
+  color: #024f97 !important;
+  border: 1px solid rgba(0, 113, 227, 0.16) !important;
+}
+.dv-v2, .dv-b, .dv-force, .dv-bar .dv-lime, .dv-seg.lime, .dv-seg.accent {
+  background: var(--accent-grad) !important;
+  color: #ffffff !important;
+  border: none !important;
+}

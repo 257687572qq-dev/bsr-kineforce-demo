@@ -697,8 +697,8 @@ window.LRTS_SESSIONS["RUN-123_WRW_16s"] = {"session_id":"RUN-123_WRW_16s","frame
     const B = getCameraBasis(W, H);
 
     // 1. Subtle architectural ground grid
-    ctx3d.strokeStyle = 'rgba(15, 23, 42, 0.22)';
-    ctx3d.lineWidth = 1.15;
+    ctx3d.strokeStyle = 'rgba(15, 23, 42, 0.05)';
+    ctx3d.lineWidth = 1;
     for (let gx = -1.8; gx <= 1.801; gx += 0.4) {
       const a = B.project(gx, -1.8, 0), b = B.project(gx, 1.8, 0);
       if (a && b) { ctx3d.beginPath(); ctx3d.moveTo(a[0], a[1]); ctx3d.lineTo(b[0], b[1]); ctx3d.stroke(); }
@@ -732,9 +732,9 @@ window.LRTS_SESSIONS["RUN-123_WRW_16s"] = {"session_id":"RUN-123_WRW_16s","frame
       ];
       if (pts.some(p => !p)) continue;
 
-      let fill = '#eef3f8';
-      let stroke = 'rgba(30, 41, 59, 0.62)';
-      let lw = 1.35;
+      let fill = '#f4f7fb';
+      let stroke = '#cbd5e1';
+      let lw = 1;
       const mpInfo = (pl.active && pl.idx !== undefined && pl.idx >= 0) ? multiPlateMap.get(pl.idx) : null;
       if (mpInfo) {
         const owner = mpInfo.owner;
@@ -764,7 +764,7 @@ window.LRTS_SESSIONS["RUN-123_WRW_16s"] = {"session_id":"RUN-123_WRW_16s","frame
       ctx3d.stroke();
 
       // Plate ID label
-      ctx3d.fillStyle = 'rgba(30, 41, 59, 0.85)';
+      ctx3d.fillStyle = 'rgba(100, 116, 139, 0.65)';
       ctx3d.font = '9.5px "Roboto Mono", monospace';
       ctx3d.textAlign = 'center';
       ctx3d.textBaseline = 'middle';
@@ -1462,9 +1462,14 @@ addEventListener('message', e => {
     if (swayMoved && !frameAdvanced && curSess) {
       render3D();
     }
-    window.addEventListener('wheel', e => { if (parent && parent !== window) parent.postMessage({ type: 'bsr-viewer-wheel', dx: e.deltaX, dy: e.deltaY }, '*'); }, { passive: true });
-requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   }
+
+  window.addEventListener('wheel', e => {
+    if (parent && parent !== window) {
+      parent.postMessage({ type: 'bsr-viewer-wheel', dx: e.deltaX, dy: e.deltaY }, '*');
+    }
+  }, { passive: true });
 
   resizeCanvases();
   if (sessionIds.length) {

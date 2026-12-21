@@ -602,13 +602,17 @@
       }
     });
 
+    let wheelRaf = 0, pendingWheelDx = 0, pendingWheelDy = 0, wheelY0 = 0;
     window.addEventListener('message', e => {
       if (!e.data || e.data.type !== 'bsr-viewer-wheel' || state.fullscreen) return;
-      const y0 = window.scrollY;
-      const dy = Number(e.data.dy) || 0;
-      const dx = Number(e.data.dx) || 0;
-      requestAnimationFrame(() => {
-        if (Math.abs(window.scrollY - y0) < 1) {
+      if (!wheelRaf) wheelY0 = window.scrollY;
+      pendingWheelDx += Number(e.data.dx) || 0;
+      pendingWheelDy += Number(e.data.dy) || 0;
+      if (wheelRaf) return;
+      wheelRaf = requestAnimationFrame(() => {
+        const dx = pendingWheelDx, dy = pendingWheelDy;
+        pendingWheelDx = 0; pendingWheelDy = 0; wheelRaf = 0;
+        if (Math.abs(window.scrollY - wheelY0) < 1 && (dx || dy)) {
           window.scrollBy({ top: dy, left: dx, behavior: 'auto' });
         }
       });

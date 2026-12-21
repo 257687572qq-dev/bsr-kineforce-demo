@@ -1908,25 +1908,28 @@ thead .col-ours {
 }
 .license-cell:last-child { border-right: none; }
 
-.access-inline-block {
-  margin-bottom: clamp(32px, 3.8vw, 48px);
+.footer-top-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  border: 1px solid var(--line-charcoal);
+  background: rgba(0, 0, 0, 0.36);
+  margin-bottom: 12px;
+}
+
+.footer-top-panel {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
   scroll-margin-top: calc(var(--nav-h) + 28px);
 }
 
-.access-hf-box {
-  border: 1px solid var(--line-charcoal);
-  background: rgba(0, 0, 0, 0.36);
-  padding: 26px 32px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  position: relative;
+.footer-top-panel:first-child {
+  border-right: 1px solid var(--line-charcoal);
 }
 
 .access-hf-info {
-  max-width: 680px;
   text-align: left;
 }
 
@@ -1947,12 +1950,15 @@ thead .col-ours {
   border-bottom-color: var(--accent-hover);
 }
 
-.access-hf-actions {
-  flex-shrink: 0;
+.footer-top-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.access-hf-actions .cta-block {
-  min-width: 300px;
+.footer-top-actions .cta-block {
+  width: 100%;
+  min-width: 0;
 }
 
 /* ==========================================================================
@@ -1963,12 +1969,6 @@ thead .col-ours {
   border-top: 1px solid var(--line-charcoal);
   padding: clamp(56px, 6vw, 84px) 0 44px;
   position: relative;
-}
-
-.footer-cta-row {
-  align-items: end;
-  padding-bottom: 48px;
-  border-bottom: 1px solid var(--fiducial);
 }
 
 .fcta-left  { grid-column: 1 / 8; }
@@ -2222,8 +2222,9 @@ thead .col-ours {
   .trinity-col { padding: 28px 0; border-bottom: 1px solid var(--line-dark); }
   .trinity-col:not(:first-child) { padding-left: 0; }
   .trinity-col:not(:first-child)::before { display: none; }
-  .arch-matrix, .pipe-panel, .layers-layout, .dev-split { grid-template-columns: 1fr; }
+  .arch-matrix, .pipe-panel, .layers-layout, .dev-split, .footer-top-grid { grid-template-columns: 1fr; }
   .arch-panel:first-child, .layer-nav, .dev-pane:first-child { border-right: none; border-bottom: 1px solid var(--line-mid); }
+  .footer-top-panel:first-child { border-right: none; border-bottom: 1px solid var(--line-charcoal); }
   .pipe-rail { grid-template-columns: repeat(3, 1fr); }
   .footer-main { grid-template-columns: 1fr 1fr; }
 }
@@ -2239,8 +2240,7 @@ thead .col-ours {
   .pipe-rail { grid-template-columns: repeat(2, 1fr); }
   .workbench-viewport { height: 600px; }
   .floating-dock { display: none; }
-  .access-hf-box { padding: 24px; }
-  .access-hf-actions, .access-hf-actions .cta-block { width: 100%; min-width: 0; }
+  .footer-top-panel { padding: 24px; }
 }
 
 .contact-email-row {

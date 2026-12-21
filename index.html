@@ -1919,25 +1919,28 @@ thead .col-ours {
 }
 .license-cell:last-child { border-right: none; }
 
-.access-inline-block {
-  margin-bottom: clamp(32px, 3.8vw, 48px);
+.footer-top-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  border: 1px solid var(--line-charcoal);
+  background: rgba(0, 0, 0, 0.36);
+  margin-bottom: 12px;
+}
+
+.footer-top-panel {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
   scroll-margin-top: calc(var(--nav-h) + 28px);
 }
 
-.access-hf-box {
-  border: 1px solid var(--line-charcoal);
-  background: rgba(0, 0, 0, 0.36);
-  padding: 26px 32px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  position: relative;
+.footer-top-panel:first-child {
+  border-right: 1px solid var(--line-charcoal);
 }
 
 .access-hf-info {
-  max-width: 680px;
   text-align: left;
 }
 
@@ -1958,12 +1961,15 @@ thead .col-ours {
   border-bottom-color: var(--accent-hover);
 }
 
-.access-hf-actions {
-  flex-shrink: 0;
+.footer-top-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.access-hf-actions .cta-block {
-  min-width: 300px;
+.footer-top-actions .cta-block {
+  width: 100%;
+  min-width: 0;
 }
 
 /* ==========================================================================
@@ -1974,12 +1980,6 @@ thead .col-ours {
   border-top: 1px solid var(--line-charcoal);
   padding: clamp(56px, 6vw, 84px) 0 44px;
   position: relative;
-}
-
-.footer-cta-row {
-  align-items: end;
-  padding-bottom: 48px;
-  border-bottom: 1px solid var(--fiducial);
 }
 
 .fcta-left  { grid-column: 1 / 8; }
@@ -2233,8 +2233,9 @@ thead .col-ours {
   .trinity-col { padding: 28px 0; border-bottom: 1px solid var(--line-dark); }
   .trinity-col:not(:first-child) { padding-left: 0; }
   .trinity-col:not(:first-child)::before { display: none; }
-  .arch-matrix, .pipe-panel, .layers-layout, .dev-split { grid-template-columns: 1fr; }
+  .arch-matrix, .pipe-panel, .layers-layout, .dev-split, .footer-top-grid { grid-template-columns: 1fr; }
   .arch-panel:first-child, .layer-nav, .dev-pane:first-child { border-right: none; border-bottom: 1px solid var(--line-mid); }
+  .footer-top-panel:first-child { border-right: none; border-bottom: 1px solid var(--line-charcoal); }
   .pipe-rail { grid-template-columns: repeat(3, 1fr); }
   .footer-main { grid-template-columns: 1fr 1fr; }
 }
@@ -2250,8 +2251,7 @@ thead .col-ours {
   .pipe-rail { grid-template-columns: repeat(2, 1fr); }
   .workbench-viewport { height: 600px; }
   .floating-dock { display: none; }
-  .access-hf-box { padding: 24px; }
-  .access-hf-actions, .access-hf-actions .cta-block { width: 100%; min-width: 0; }
+  .footer-top-panel { padding: 24px; }
 }
 
 .contact-email-row {
@@ -2420,8 +2420,8 @@ thead .col-ours {
             <div class="kicker" data-i18n="viewer.kicker">SYNCHRONIZED MULTIMODAL DATA PLAYBACK</div>
             <h2 class="display-h2">
               <span data-i18n="viewer.titleA">SYNCHRONIZED</span>
-              <span class="cv-box" data-i18n="viewer.titleBox">MULTIMODAL DATA</span>
-              <span data-i18n="viewer.titleB">3D REPLAY.</span>
+              <span data-i18n="viewer.titleBox">MULTIMODAL DATA</span>
+              <span data-i18n="viewer.titleB">3D REPLAY</span>
             </h2>
           </div>
           <div class="viewer-intro-right">
@@ -2622,7 +2622,7 @@ thead .col-ours {
             <div class="kicker" data-i18n="qc.kicker">PHYSICAL QUALITY ASSURANCE FRAMEWORK</div>
             <h2 class="display-h2">
               <span data-i18n="qc.titleA">QUANTITATIVE</span>
-              <span class="cv-box" data-i18n="qc.titleBox">PHYSICS VERIFICATION</span>
+              <span data-i18n="qc.titleBox">PHYSICS VERIFICATION</span>
             </h2>
           </div>
           <div class="sh-right">
@@ -2648,15 +2648,15 @@ thead .col-ours {
     <span class="fiducial-tl" aria-hidden="true"></span>
     <span class="fiducial-tr" aria-hidden="true"></span>
     <div class="wrap">
-      <div id="access" class="access-inline-block reveal">
-        <div class="access-hf-box">
+      <div class="footer-top-grid reveal">
+        <div id="access" class="footer-top-panel">
           <div class="access-hf-info">
             <div class="kicker" style="margin-bottom:10px;" data-i18n="access.cardKicker">OFFICIAL DATASET REPOSITORY · HUGGING FACE</div>
-            <h3 class="trinity-title" style="margin-bottom:8px;" data-i18n="access.cardTitle">BSR-NIMI / BSR-KINEFORCE</h3>
+            <h3 class="trinity-title" style="margin-bottom:10px;" data-i18n="access.cardTitle">BSR-NIMI / BSR-KINEFORCE</h3>
             <p class="body-copy" data-i18n="access.cardDesc">Direct access to the complete dataset archive, metadata, quality reports, and documentation on Hugging Face.</p>
             <a href="https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE" target="_blank" rel="noopener noreferrer" class="access-hf-url">https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE</a>
           </div>
-          <div class="access-hf-actions">
+          <div class="footer-top-actions">
             <a href="https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE" target="_blank" rel="noopener noreferrer" class="cta-block">
               <span>
                 <span data-i18n="access.btnLabel">OPEN ON HUGGING FACE ↗</span>
@@ -2666,34 +2666,31 @@ thead .col-ours {
             </a>
           </div>
         </div>
-      </div>
 
-      <div class="grid-12 footer-cta-row reveal">
-        <div class="fcta-left">
-          <div class="kicker" data-i18n="cta.kicker">ABOUT BSR INTELLIGENCE · VISION</div>
-          <h2 class="display-h2">
-            <span class="cv-box" data-i18n="cta.titleBox">Physical Ground-Truth Data</span>
-            <span data-i18n="cta.titleA">&amp; Evaluation Infrastructure</span>
-            <span data-i18n="cta.titleB">for Physical AI.</span>
-          </h2>
-          <p class="lead-copy" style="margin-top:20px;max-width:660px;" data-i18n="cta.desc">
-            BSR Intelligence develops physics-grounded multimodal datasets and quantitative evaluation infrastructure to advance motion capabilities in Physical AI and biomechanics.
-          </p>
-        </div>
-
-        <div class="fcta-right">
-          <button type="button" class="cta-block" data-open-modal>
-            <span>
-              <span data-i18n="cta.btnPrimary">REQUEST AUTHORIZATION OR CUSTOM DATA</span>
-              <span class="cta-block-sub" data-i18n="cta.btnPrimarySub">contact@bsr-robotics.com · BSR-KINEFORCE</span>
+        <div class="footer-top-panel">
+          <div class="access-hf-info">
+            <div class="kicker" style="margin-bottom:10px;" data-i18n="cta.kicker">CONTACT US · LICENSING &amp; CUSTOM DATA</div>
+            <h3 class="trinity-title" style="margin-bottom:10px;" data-i18n="cta.title">Get in Touch</h3>
+            <p class="body-copy" data-i18n="cta.desc">Contact us for commercial licensing beyond CC BY-NC 4.0, custom capture inquiries, or dataset feedback.</p>
+            <span class="contact-email-row" style="margin-top:14px;">
+              <a href="mailto:contact@bsr-robotics.com" class="access-hf-url" style="margin-top:0;">contact@bsr-robotics.com</a>
+              <button type="button" class="copy-email-btn" data-copy-email title="Copy email" data-i18n="footer.copyEmail">COPY</button>
             </span>
-            <span class="corner-sq"></span>
-          </button>
+          </div>
+          <div class="footer-top-actions">
+            <button type="button" class="cta-block" data-open-modal>
+              <span>
+                <span data-i18n="cta.btnPrimary">REQUEST AUTHORIZATION OR CUSTOM DATA</span>
+                <span class="cta-block-sub" data-i18n="cta.btnPrimarySub">contact@bsr-robotics.com · BSR-KINEFORCE</span>
+              </span>
+              <span class="corner-sq"></span>
+            </button>
 
-          <button type="button" class="cta-sweep" id="btnExportSpec">
-            <span data-i18n="cta.btnSecondary">EXPORT TECHNICAL OVERVIEW (.MD)</span>
-            <span class="sq-dot"></span>
-          </button>
+            <button type="button" class="cta-sweep" id="btnExportSpec">
+              <span data-i18n="cta.btnSecondary">EXPORT TECHNICAL OVERVIEW (.MD)</span>
+              <span class="sq-dot"></span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2713,7 +2710,7 @@ thead .col-ours {
           </span>
           <div style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:4px;" data-i18n="footer.companyEn">BSR Intelligence Technology Company, Ltd.</div>
           <div style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:14px;" data-i18n="footer.companyZh">南京佰赛睿智能科技有限公司</div>
-          <p class="body-copy" style="max-width:340px;font-size:0.84rem;" data-i18n="footer.tagline">Advancing physics-grounded multimodal motion capture and contact dynamics infrastructure for humanoid robotics, whole-body control, and biomechanics.</p>
+          <p class="body-copy" style="max-width:340px;font-size:0.84rem;" data-i18n="footer.tagline">BSR Intelligence develops physics-grounded multimodal datasets and quantitative evaluation infrastructure to advance motion capabilities in Physical AI, and biomechanics.</p>
         </div>
 
         <div class="footer-col">
@@ -3723,7 +3720,7 @@ window.BSR_I18N = {
       kicker: 'SYNCHRONIZED MULTIMODAL DATA PLAYBACK',
       titleA: 'SYNCHRONIZED',
       titleBox: 'MULTIMODAL DATA',
-      titleB: '3D REPLAY.',
+      titleB: '3D REPLAY',
       desc: 'Pre-rendered synchronized replay of full-body optical kinematics, 40-plate cross-array force activation, 6-axis ground reaction force and moment traces, and head-blurred reference RGB video — all locked to a single timeline.',
       sampleLabel: 'SYNCHRONIZED REPLAY // BIPEDAL LOCOMOTION · 40-PLATE 6D FORCE, MOMENT & RGB SYNC',
       btnFullscreen: 'FULLSCREEN',
@@ -3814,11 +3811,9 @@ window.BSR_I18N = {
       btnSub: 'https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE'
     },
     cta: {
-      kicker: 'ABOUT BSR INTELLIGENCE · VISION',
-      titleBox: 'Physical Ground-Truth Data',
-      titleA: '& Evaluation Infrastructure',
-      titleB: 'for Physical AI.',
-      desc: 'BSR Intelligence develops physics-grounded multimodal datasets and quantitative evaluation infrastructure to advance motion capabilities in Physical AI and biomechanics.',
+      kicker: 'CONTACT US · LICENSING & CUSTOM DATA',
+      title: 'Get in Touch',
+      desc: 'Contact us for commercial licensing beyond CC BY-NC 4.0, custom capture inquiries, or dataset feedback.',
       btnPrimary: 'REQUEST AUTHORIZATION OR CUSTOM DATA',
       btnPrimarySub: 'contact@bsr-robotics.com · BSR-KINEFORCE',
       btnSecondary: 'EXPORT TECHNICAL OVERVIEW (.MD)'
@@ -3859,7 +3854,7 @@ window.BSR_I18N = {
       homepageLink: 'Official Homepage ↗',
       companyEn: 'BSR Intelligence Technology Company, Ltd.',
       companyZh: '南京佰赛睿智能科技有限公司',
-      tagline: 'Advancing physics-grounded multimodal motion capture and contact dynamics infrastructure for humanoid robotics, whole-body control, and biomechanics.',
+      tagline: 'BSR Intelligence develops physics-grounded multimodal datasets and quantitative evaluation infrastructure to advance motion capabilities in Physical AI, and biomechanics.',
       col1: '/ DATASET',
       col2: '/ QUALITY & ACCESS',
       col3: '/ CONTACT',
@@ -3917,7 +3912,7 @@ window.BSR_I18N = {
       kicker: '同步多模态数据回放',
       titleA: '同步三维回放',
       titleBox: '多模态数据',
-      titleB: '与六维力学。',
+      titleB: '与六维力学',
       desc: '同步回放全身光学骨架运动、40 块十字测力台激活热力、六维地面反作用力与力矩波形，以及经头部隐私模糊处理的参考 RGB 视频——全模态严格锁定于同一时间轴。',
       sampleLabel: '同步回放 // 双足移动全身运动学 · 40 块力台六维力、力矩与参考视频同步',
       btnFullscreen: '全屏展开',
@@ -4008,11 +4003,9 @@ window.BSR_I18N = {
       btnSub: 'https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE'
     },
     cta: {
-      kicker: '关于 BSR 佰赛睿 · 机构愿景',
-      titleBox: '物理真值数据',
-      titleA: '与评测基础设施',
-      titleB: '面向 Physical AI。',
-      desc: '南京佰赛睿智能科技有限公司致力于构建物理可信的多模态数据集与量化评测基础设施，推动 Physical AI 与生物力学领域的运动能力发展。',
+      kicker: '联系我们 · 商业授权与定制合作',
+      title: '联系我们',
+      desc: '如需 CC BY-NC 4.0 之外的商业书面授权、定制采集或数据集反馈，欢迎直接联系或提交咨询意向。',
       btnPrimary: '申请商业授权或定制采集',
       btnPrimarySub: 'contact@bsr-robotics.com · BSR-KINEFORCE',
       btnSecondary: '导出技术概览 (.MD)'
@@ -4053,7 +4046,7 @@ window.BSR_I18N = {
       homepageLink: '官方主页 ↗',
       companyEn: 'BSR Intelligence Technology Company, Ltd.',
       companyZh: '南京佰赛睿智能科技有限公司',
-      tagline: '致力于构建物理可信、遵循国际标准的人形机器人多模态动作捕捉与接触动力学数据基础设施。',
+      tagline: '南京佰赛睿智能科技有限公司致力于构建物理可信的多模态数据集与量化评测基础设施，推动 Physical AI 与生物力学领域的运动能力发展。',
       col1: '/ 数据集概览',
       col2: '/ 质量与接入',
       col3: '/ 联系我们',

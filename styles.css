@@ -262,7 +262,7 @@ html[lang="zh-CN"] .display-h1 {
   font-weight: 300;
   line-height: 1.06;
   letter-spacing: -0.035em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--text-primary);
 }
 

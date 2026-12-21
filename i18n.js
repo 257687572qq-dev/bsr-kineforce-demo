@@ -42,9 +42,9 @@ window.BSR_I18N = {
     },
     viewer: {
       kicker: 'SYNCHRONIZED MULTIMODAL DATA PLAYBACK',
-      titleA: 'SYNCHRONIZED',
-      titleBox: 'MULTIMODAL DATA ·',
-      titleB: '3D REPLAY',
+      titleA: 'Synchronized',
+      titleBox: 'Multimodal Data ·',
+      titleB: '3D Replay',
       desc: 'Pre-rendered synchronized replay of full-body optical kinematics, 40-plate cross-array force activation, 6-axis ground reaction force and moment traces, and head-blurred reference RGB video — all locked to a single timeline.',
       sampleLabel: 'SYNCHRONIZED REPLAY // BIPEDAL LOCOMOTION · 40-PLATE 6D FORCE, MOMENT & RGB SYNC',
       btnFullscreen: 'FULLSCREEN',
@@ -60,8 +60,8 @@ window.BSR_I18N = {
     },
     trinity: {
       kicker: 'OPEN DATA STANDARDS · MULTI-FORMAT DELIVERY',
-      titleA: 'BUILT ON GLOBAL',
-      titleBox: 'ROBOTICS & BIOMECHANICS',
+      titleA: 'Built on Global',
+      titleBox: 'Robotics & Biomechanics',
       desc: 'Every sequence is delivered in unified right-handed FLU coordinates and SI units across widely adopted robotics, graphics, and biomechanics formats—enabling seamless integration into reinforcement learning, whole-body control, and physical analysis pipelines.',
       c1Title: 'Optical Motion Capture, 6D Force & Reference Video',
       c1Desc: '100 Hz 50-marker trajectories and 60-bone parent-relative skeletal rotations synchronized with 1000 Hz 6-axis ground reaction forces and moments, paired with privacy-protected (head-blurred) reference RGB video.',
@@ -83,7 +83,7 @@ window.BSR_I18N = {
     },
     taxonomy: {
       kicker: 'ACTION CATEGORY TAXONOMY (C1–C6)',
-      title: 'SIX HUMANOID CONTROL DIMENSIONS.',
+      title: 'Six Humanoid Control Dimensions.',
       desc: 'Organized around six canonical whole-body control categories sharing one consistent directory layout, FLU coordinate frame, and multi-modal schema. Omnidirectional locomotion (C1) is currently available, with additional categories and subjects expanding continuously.',
       v1Btn: 'ALL CATEGORIES (C1–C6)',
       v2Btn: 'AVAILABLE NOW (C1)',
@@ -104,8 +104,8 @@ window.BSR_I18N = {
     },
     qc: {
       kicker: 'PHYSICAL QUALITY ASSURANCE FRAMEWORK',
-      titleA: 'QUANTITATIVE',
-      titleBox: 'PHYSICS VERIFICATION',
+      titleA: 'Quantitative',
+      titleBox: 'Physics Verification',
       desc: 'Every released action package ships with transparent bilingual quality reports and machine-readable metadata verifying temporal synchronization, kinematic consistency, contact mechanics, and cross-format integrity.',
       summary: [
         { k: 'COORDINATE & UNIT STANDARD', v: 'Right-Handed FLU · SI (m, N, N·m)', accent: true },

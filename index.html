@@ -2257,6 +2257,16 @@ thead .col-ours {
 
 
 
+.hero-sub-list {
+  margin: 8px 0 10px 1.25em;
+  padding: 0;
+  list-style: disc;
+}
+
+.hero-sub-list li {
+  margin: 2px 0;
+}
+
 </style>
 </head>
 <body>
@@ -2276,7 +2286,7 @@ thead .col-ours {
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#viewer" class="nav-link" data-i18n="nav.viewer">01 Showcase</a>
+        <a href="#viewer" class="nav-link" data-i18n="nav.viewer">01 Demonstration</a>
         <a href="#overview" class="nav-link" data-i18n="nav.overview">02 Standards</a>
         <a href="#taxonomy" class="nav-link" data-i18n="nav.taxonomy">03 Taxonomy</a>
         <a href="#qc" class="nav-link" data-i18n="nav.qc">04 Quality</a>
@@ -2307,16 +2317,24 @@ thead .col-ours {
 
       <div class="wrap hero-stage">
         <div class="hero-copy-block reveal visible">
-          <div class="kicker" data-i18n="hero.pill">BSR-KINEFORCE · CC BY-NC 4.0</div>
+          <div class="kicker" data-i18n="hero.pill">BSR-KINEFORCE</div>
 
           <h1 class="display-h1" style="margin-bottom:24px;">
-            <span data-i18n="hero.titleBox">Physics-Grounded</span><br />
-            <span data-i18n="hero.titleLine2">Multimodal Motion Dataset</span>
+            <span data-i18n="hero.titleBox" data-i18n-html>Multimodal Motion<br />Dataset with Physical</span><br />
+            <span data-i18n="hero.titleLine2">Ground Truth</span>
           </h1>
 
-          <p class="lead-copy" style="max-width:580px;" data-i18n="hero.subtitle">
-            BSR-KINEFORCE provides temporally synchronized 100 Hz optical motion capture, 1000 Hz six-axis ground reaction forces and moments, AMASS-compatible SMPL kinematics, Type-2 C3D biomechanics data, and privacy-protected reference RGB video, supporting embodied robot training and evaluation as well as biomechanical analysis.
-          </p>
+          <div class="lead-copy" style="max-width:580px;" data-i18n="hero.subtitle" data-i18n-html>
+            BSR-KINEFORCE provides temporally synchronized multimodal data, including:
+            <ul class="hero-sub-list">
+              <li>100 Hz optical motion capture data</li>
+              <li>1000 Hz six-axis ground reaction wrenches (3D force and 3D torque)</li>
+              <li>AMASS-compatible SMPL kinematics</li>
+              <li>Biomechanics data in Type-2 C3D format</li>
+              <li>Privacy-preserving RGB reference videos</li>
+            </ul>
+            The dataset supports training and evaluation of embodied AI systems, as well as biomechanical analysis.
+          </div>
 
           <div class="hero-cta-row">
             <a href="#access" class="cta-block">
@@ -2329,7 +2347,7 @@ thead .col-ours {
 
             <div style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
               <a href="#viewer" class="cta-sweep">
-                <span data-i18n="hero.btnViewer">INTERACTIVE 3D SHOWCASE</span>
+                <span data-i18n="hero.btnViewer">INTERACTIVE 3D DEMO</span>
                 <span class="sq-dot"></span>
               </a>
               <button type="button" class="cta-sweep cta-sweep-white" data-open-modal>
@@ -2337,12 +2355,6 @@ thead .col-ours {
                 <span class="sq-dot"></span>
               </button>
             </div>
-          </div>
-
-          <div class="hero-meta-notes">
-            <span class="hero-meta-item"><i></i><span data-i18n="hero.trust1">RIGHT-HANDED FLU · SI UNITS</span></span>
-            <span class="hero-meta-item"><i></i><span data-i18n="hero.trust2">SHA-256 VERIFIED ARCHIVE</span></span>
-            <span class="hero-meta-item"><i></i><span data-i18n="hero.trust3">CC BY-NC 4.0 · APACHE-2.0 TOOLS</span></span>
           </div>
         </div>
 
@@ -2358,24 +2370,24 @@ thead .col-ours {
         <div class="wrap">
           <div class="telemetry-grid">
             <div class="telemetry-cell">
-              <span class="tel-idx" data-i18n="hero.m1Idx">/ 01 · OPTICAL KINEMATICS</span>
+              <span class="tel-idx" data-i18n="hero.m1Idx">/ 01 · Motion Capture</span>
               <div class="tel-val accent" data-i18n="hero.m1Val">50 MARKERS · 100 HZ</div>
-              <div class="tel-lbl" data-i18n="hero.m1Lbl">Full-Body Optical Capture, 60-Bone Skeleton &amp; 50 Hz SMPL</div>
+              <div class="tel-lbl" data-i18n="hero.m1Lbl">Full-Body Optical Capture, 60-Bone Skeleton and 50 Hz SMPL</div>
             </div>
             <div class="telemetry-cell">
-              <span class="tel-idx" data-i18n="hero.m2Idx">/ 02 · CONTACT DYNAMICS</span>
+              <span class="tel-idx" data-i18n="hero.m2Idx">/ 02 · Ground Reaction Wrenches</span>
               <div class="tel-val" data-i18n="hero.m2Val">FORCE PLATES · 1000 HZ</div>
-              <div class="tel-lbl" data-i18n="hero.m2Lbl">Synchronized 6-Axis Ground Reaction Force &amp; Moment</div>
+              <div class="tel-lbl" data-i18n="hero.m2Lbl">Synchronized 6-Axis Ground Reaction Force and Moment</div>
             </div>
             <div class="telemetry-cell">
-              <span class="tel-idx" data-i18n="hero.m3Idx">/ 03 · OPEN STANDARDS</span>
+              <span class="tel-idx" data-i18n="hero.m3Idx">/ 03 · Data Formats</span>
               <div class="tel-val" data-i18n="hero.m3Val">PARQUET · AMASS · C3D</div>
-              <div class="tel-lbl" data-i18n="hero.m3Lbl">Apache Arrow Parquet, AMASS .npz, Type-2 C3D &amp; Reference MP4</div>
+              <div class="tel-lbl" data-i18n="hero.m3Lbl">Apache Parquet · AMASS NPZ · Type-2 C3D · Reference MP4</div>
             </div>
             <div class="telemetry-cell">
-              <span class="tel-idx" data-i18n="hero.m4Idx">/ 04 · OPEN LICENSING</span>
+              <span class="tel-idx" data-i18n="hero.m4Idx">/ 04 · LICENSING</span>
               <div class="tel-val accent" data-i18n="hero.m4Val">CC BY-NC 4.0</div>
-              <div class="tel-lbl" data-i18n="hero.m4Lbl">Academic Research Core · Commercial Authorization Available</div>
+              <div class="tel-lbl" data-i18n="hero.m4Lbl">Creative Commons Attribution-Noncommercial 4.0 International License · Open for Academic and Noncommercial Use, with Commercial Licensing Available</div>
             </div>
           </div>
         </div>
@@ -2391,16 +2403,16 @@ thead .col-ours {
       <div class="wrap">
         <div class="grid-12 viewer-intro reveal">
           <div class="viewer-intro-left">
-            <div class="kicker" data-i18n="viewer.kicker">SYNCHRONIZED MULTIMODAL DATA PLAYBACK</div>
+            <div class="kicker" data-i18n="viewer.kicker">SYNCHRONIZED MULTIMODAL DATA DEMONSTRATION</div>
             <h2 class="display-h2">
               <span data-i18n="viewer.titleA">Synchronized</span>
               <span data-i18n="viewer.titleBox">Multimodal Data ·</span>
-              <span data-i18n="viewer.titleB">3D Replay</span>
+              <span data-i18n="viewer.titleB">3D Demo</span>
             </h2>
           </div>
           <div class="viewer-intro-right">
             <p class="lead-copy" data-i18n="viewer.desc">
-              Pre-rendered synchronized replay of full-body optical kinematics, 40-plate cross-array force activation, 6-axis ground reaction force and moment traces, and head-blurred reference RGB video — all locked to a single timeline.
+              The pre-rendered visualization shows full-body skeletal motion and ground reaction force vectors originating from a 40-plate array. Six-axis ground reaction wrench time series and privacy-preserving RGB video are synchronized on the same timeline.
             </p>
           </div>
         </div>
@@ -2409,7 +2421,7 @@ thead .col-ours {
           <div class="workbench-toolbar">
             <div class="wb-drop-group">
               <span class="wb-status-sq"></span>
-              <span class="mono-meta" style="color:var(--text-primary);" data-i18n="viewer.sampleLabel">SYNCHRONIZED REPLAY // BIPEDAL LOCOMOTION · 40-PLATE 6D FORCE, MOMENT &amp; RGB SYNC</span>
+              <span class="mono-meta" style="color:var(--text-primary);" data-i18n="viewer.sampleLabel">SYNCHRONIZED DEMO · BIPEDAL LOCOMOTION · 40-PLATE ARRAY · 6D WRENCH · RGB VIDEOS</span>
             </div>
             <div class="wb-actions">
               <button type="button" class="wb-btn" id="btnToggleFullscreen">
@@ -2429,20 +2441,20 @@ thead .col-ours {
 
           <div class="wb-spec-bar">
             <div class="wb-spec-cell">
-              <span class="wb-spec-k" data-i18n="viewer.wb1k">FORCE-PLATE ARRAY</span>
-              <span class="wb-spec-v" data-i18n="viewer.wb1v">40-Plate 6-Axis Array · 1000 Hz Native Sampling</span>
+              <span class="wb-spec-k" data-i18n="viewer.wb1k">FORCE PLATE ARRAY</span>
+              <span class="wb-spec-v" data-i18n="viewer.wb1v">Multi-Plate 6-Axis Wrench Array · 1000 Hz Sampling Rate</span>
             </div>
             <div class="wb-spec-cell">
               <span class="wb-spec-k" data-i18n="viewer.wb2k">MULTIMODAL STREAMS</span>
-              <span class="wb-spec-v" data-i18n="viewer.wb2v">100 Hz Optical · 50 Hz SMPL · 1000 Hz 6D GRF · RGB Video</span>
+              <span class="wb-spec-v" data-i18n="viewer.wb2v">100 Hz Optical MoCap · 50 Hz SMPL · 1000 Hz 6D GRF · RGB Video</span>
             </div>
             <div class="wb-spec-cell">
               <span class="wb-spec-k" data-i18n="viewer.wb3k">COORDINATE CONVENTION</span>
-              <span class="wb-spec-v" style="color:var(--accent);" data-i18n="viewer.wb3v">Right-Handed FLU (+X Forward, +Y Left, +Z Up) · SI Units</span>
+              <span class="wb-spec-v" style="color:var(--accent);" data-i18n="viewer.wb3v">Right-Handed FLU (+X Forward, +Y Left, +Z Up) in SI Units</span>
             </div>
             <div class="wb-spec-cell">
-              <span class="wb-spec-k" data-i18n="viewer.wb4k">STANDARD FORMATS</span>
-              <span class="wb-spec-v" data-i18n="viewer.wb4v">Apache Parquet · AMASS .npz · Type-2 C3D · CC BY-NC 4.0</span>
+              <span class="wb-spec-k" data-i18n="viewer.wb4k">DATA FORMATS</span>
+              <span class="wb-spec-v" data-i18n="viewer.wb4v">Apache Parquet · AMASS NPZ · Type-2 C3D</span>
             </div>
           </div>
         </div>
@@ -2456,15 +2468,15 @@ thead .col-ours {
       <div class="wrap">
         <div class="grid-12 section-head-split reveal">
           <div class="sh-left">
-            <div class="kicker" data-i18n="trinity.kicker">OPEN DATA STANDARDS · MULTI-FORMAT DELIVERY</div>
+            <div class="kicker" data-i18n="trinity.kicker">UNIVERSAL DATA STANDARDS · MULTI-FORMAT DELIVERY</div>
             <h2 class="display-h2">
-              <span data-i18n="trinity.titleA">Built on Global</span>
-              <span data-i18n="trinity.titleBox">Robotics &amp; Biomechanics</span>
+              <span data-i18n="trinity.titleA">Aligned with Global</span>
+              <span data-i18n="trinity.titleBox">Robotics &amp; Biomechanics Standards</span>
             </h2>
           </div>
           <div class="sh-right">
             <p class="lead-copy" data-i18n="trinity.desc">
-              Every sequence is delivered in unified right-handed FLU coordinates and SI units across widely adopted robotics, graphics, and biomechanics formats—enabling seamless integration into reinforcement learning, whole-body control, and physical analysis pipelines.
+              All sequences use a consistent right-handed FLU (Forward–Left–Up) coordinate system and SI units across widely adopted robotics, graphics, and biomechanics formats, enabling seamless integration into reinforcement learning, whole-body control, and physical analysis pipelines.
             </p>
           </div>
         </div>
@@ -2477,8 +2489,8 @@ thead .col-ours {
                 <span class="kicker" style="margin-bottom:0;">01</span>
                 <span class="trinity-tag lime">APACHE PARQUET · CC BY-NC 4.0</span>
               </div>
-              <h3 class="trinity-title" data-i18n="trinity.c1Title">Optical Motion Capture, 6D Force &amp; Reference Video</h3>
-              <p class="body-copy" data-i18n="trinity.c1Desc">100 Hz 50-marker trajectories and 60-bone parent-relative skeletal rotations synchronized with 1000 Hz 6-axis ground reaction forces and moments, paired with privacy-protected (head-blurred) reference RGB video.</p>
+              <h3 class="trinity-title" data-i18n="trinity.c1Title">Optical Motion Capture, 6D Wrench and Reference Video</h3>
+              <p class="body-copy" data-i18n="trinity.c1Desc">100 Hz trajectories of 50 markers and parent-relative rotations of 60 skeletal bones, synchronized with 1,000 Hz six-axis ground reaction forces and moments and paired with privacy-preserving reference video.</p>
             </div>
             <div class="trinity-path">Apache Parquet (LeRobot-Style Layout) + MP4</div>
           </article>
@@ -2489,8 +2501,8 @@ thead .col-ours {
                 <span class="kicker" style="margin-bottom:0;">02</span>
                 <span class="trinity-tag lime">TYPE-2 C3D · CC BY-NC 4.0</span>
               </div>
-              <h3 class="trinity-title" data-i18n="trinity.c2Title">Standard Biomechanics C3D (1000 Hz Force Plates)</h3>
-              <p class="body-copy" data-i18n="trinity.c2Desc">Industry-standard C3D files combining 100 Hz 3D marker coordinates with native 1000 Hz calibrated 6-axis analog waveforms across all 40 Type-2 force platforms, directly compatible with ezc3d, OpenSim, and Visual3D.</p>
+              <h3 class="trinity-title" data-i18n="trinity.c2Title">Standard Biomechanics C3D</h3>
+              <p class="body-copy" data-i18n="trinity.c2Desc">Industry-standard C3D files combine 100 Hz 3D marker coordinates with calibrated six-axis analog signals recorded at the native 1,000 Hz sampling rate from Type-2 force platforms, ensuring direct compatibility with ezc3d, OpenSim, and Visual3D.</p>
             </div>
             <div class="trinity-path">ISO / Biomechanics Standard Type-2 C3D</div>
           </article>
@@ -2501,8 +2513,8 @@ thead .col-ours {
                 <span class="kicker" style="margin-bottom:0;">03</span>
                 <span class="trinity-tag">AMASS / SMPL BOUNDARY</span>
               </div>
-              <h3 class="trinity-title" data-i18n="trinity.c3Title">Synchronized 50 Hz SMPL &amp; AMASS-Compatible .npz</h3>
-              <p class="body-copy" data-i18n="trinity.c3Desc">Drop-in AMASS-compatible .npz and Parquet files containing global translation, 72-DoF axis-angle poses, consistent subject shape parameters, and synchronized per-foot contact and force channels.</p>
+              <h3 class="trinity-title" data-i18n="trinity.c3Title">Synchronized 50 Hz SMPL and AMASS-Compatible NPZ</h3>
+              <p class="body-copy" data-i18n="trinity.c3Desc">AMASS-compatible NPZ and Parquet files containing global translation, 72-DoF axis-angle poses, subject-specific shape parameters, and synchronized per-foot contact and force data.</p>
             </div>
             <div class="trinity-path">AMASS .npz + Apache Parquet</div>
           </article>
@@ -2512,22 +2524,22 @@ thead .col-ours {
         <div class="arch-matrix reveal">
           <div class="arch-panel">
             <div class="kicker" style="margin-bottom:14px;" data-i18n="trinity.syncKicker">HARDWARE SYNCHRONIZATION · 1:10 RATIO</div>
-            <h3 class="trinity-title" style="margin-bottom:8px;" data-i18n="trinity.syncTitle">100 Hz Optical Kinematics Locked to 1000 Hz 6D Force</h3>
-            <p class="body-copy" data-i18n="trinity.syncDesc">High-frequency 1000 Hz 6-axis force-plate sampling captures heel-strike impulses, shear friction, and weight-transfer dynamics at 10× the optical frame rate, while preserving exclusive per-foot attribution without synthetic load splitting on shared plates.</p>
+            <h3 class="trinity-title" style="margin-bottom:8px;" data-i18n="trinity.syncTitle">100 Hz Optical MoCap Locked to 1000 Hz 6D Force</h3>
+            <p class="body-copy" data-i18n="trinity.syncDesc">Force plates with 1000 Hz sampling rate capture heel-strike impulses, shear friction, and weight-transfer dynamics at 10× the optical frame rate, while preserving exclusive per-foot attribution without synthetic load splitting on shared plates.</p>
 
             <div class="cross-instrument">
               <div class="cross-grid" id="crossArrayMini" title="40-Plate Cross Force-Plate Array"></div>
               <div class="sync-rail" style="margin-top:0;">
                 <div class="rail-row">
                   <div class="rail-meta">
-                    <strong data-i18n="trinity.r1">OPTICAL MOCAP &amp; SKELETON</strong>
+                    <strong data-i18n="trinity.r1">OPTICAL MOCAP AND SKELETON</strong>
                     <span>100 HZ · 50 MARKERS / 60 BONES</span>
                   </div>
                   <div class="rail-ticks" id="mocapTicks"></div>
                 </div>
                 <div class="rail-row">
                   <div class="rail-meta">
-                    <strong data-i18n="trinity.r2">40-PLATE 6-AXIS FORCE</strong>
+                    <strong data-i18n="trinity.r2">6-AXIS FORCE PLATES</strong>
                     <span style="color:var(--accent);">1000 HZ · NATIVE ANALOG</span>
                   </div>
                   <div class="rail-ticks" id="forceTicks"></div>
@@ -2540,7 +2552,7 @@ thead .col-ours {
           <div class="arch-panel">
             <div class="kicker" style="margin-bottom:14px;" data-i18n="trinity.dvKicker">COORDINATE FRAME &amp; DATA INTEGRITY</div>
             <h3 class="trinity-title" style="margin-bottom:8px;" data-i18n="trinity.c4Title">Unified FLU Convention &amp; Transparent Missing-Data Masks</h3>
-            <p class="body-copy" data-i18n="trinity.c4Desc">All optical markers, skeletal orientations, force vectors, and centers of pressure are registered into a unified right-handed FLU coordinate frame (+X Forward, +Y Left, +Z Up). Missing optical observations and uncertain contact states are explicitly masked rather than synthetically interpolated, preserving raw physical fidelity.</p>
+            <p class="body-copy" data-i18n="trinity.c4Desc">All optical markers, skeletal orientations, force vectors, and centers of pressure are registered into the consistent right-handed FLU coordinate frame. Missing optical observations and uncertain contact states are explicitly masked rather than synthetically interpolated, preserving raw physical fidelity.</p>
 
             <div class="dv-strip">
               <div class="dv-seg" style="width:27%;background:#1f2124;color:#ffffff;">100 HZ MOCAP</div>
@@ -2566,7 +2578,7 @@ thead .col-ours {
       <div class="wrap">
         <div class="grid-12 section-head-split reveal">
           <div class="sh-left">
-            <div class="kicker" data-i18n="taxonomy.kicker">ACTION CATEGORY TAXONOMY (C1–C6)</div>
+            <div class="kicker" data-i18n="taxonomy.kicker">MOTION TAXONOMY (C1–C6)</div>
             <h2 class="display-h2" data-i18n="taxonomy.title">Six Humanoid Control Dimensions.</h2>
           </div>
           <div class="sh-right">
@@ -2600,7 +2612,7 @@ thead .col-ours {
             </h2>
           </div>
           <div class="sh-right">
-            <p class="lead-copy" data-i18n="qc.desc">Every released action package ships with transparent bilingual quality reports and machine-readable metadata verifying temporal synchronization, kinematic consistency, contact mechanics, and cross-format integrity.</p>
+            <p class="lead-copy" data-i18n="qc.desc">Every released action package delivers transparent bilingual quality reports and machine-readable metadata verifying temporal synchronization, kinematic consistency, contact mechanics, and cross-format integrity.</p>
           </div>
         </div>
 
@@ -2682,7 +2694,7 @@ thead .col-ours {
 
         <div class="footer-col">
           <h4 data-i18n="footer.col1">/ DATASET</h4>
-          <a href="#viewer" data-i18n="footer.lViewer">Interactive 3D Showcase</a>
+          <a href="#viewer" data-i18n="footer.lViewer">Interactive 3D Demonstration</a>
           <a href="#overview" data-i18n="footer.lOverview">Open Standards &amp; Formats</a>
           <a href="#taxonomy" data-i18n="footer.lTaxonomy">C1–C6 Action Taxonomy</a>
         </div>
@@ -2712,7 +2724,7 @@ thead .col-ours {
 
   <!-- Persistent Bottom-Right Position Dock -->
   <div class="floating-dock" id="floatingDock" aria-label="Current Section Indicator">
-    <span class="dock-loc" id="dockCurrentLabel">01 / SHOWCASE</span>
+    <span class="dock-loc" id="dockCurrentLabel">01 / DEMONSTRATION</span>
     <button type="button" class="dock-top" id="btnScrollTop" title="Back to top" aria-label="Back to top">↑</button>
   </div>
 
@@ -3645,7 +3657,7 @@ window.BSR_I18N = {
   en: {
     pageTitle: 'BSR-KINEFORCE',
     nav: {
-      viewer: '01 Showcase',
+      viewer: '01 Demonstration',
       overview: '02 Standards',
       taxonomy: '03 Taxonomy',
       qc: '04 Quality',
@@ -3653,81 +3665,78 @@ window.BSR_I18N = {
       ctaHf: 'QUICK START'
     },
     hero: {
-      pill: 'BSR-KINEFORCE · CC BY-NC 4.0',
-      titleBox: 'Physics-Grounded',
-      titleLine2: 'Multimodal Motion Dataset',
-      subtitle: 'BSR-KINEFORCE provides temporally synchronized 100 Hz optical motion capture, 1000 Hz six-axis ground reaction forces and moments, AMASS-compatible SMPL kinematics, Type-2 C3D biomechanics data, and privacy-protected reference RGB video, supporting embodied robot training and evaluation as well as biomechanical analysis.',
+      pill: 'BSR-KINEFORCE',
+      titleBox: 'Multimodal Motion<br />Dataset with Physical',
+      titleLine2: 'Ground Truth',
+      subtitle: 'BSR-KINEFORCE provides temporally synchronized multimodal data, including:<ul class="hero-sub-list"><li>100 Hz optical motion capture data</li><li>1000 Hz six-axis ground reaction wrenches (3D force and 3D torque)</li><li>AMASS-compatible SMPL kinematics</li><li>Biomechanics data in Type-2 C3D format</li><li>Privacy-preserving RGB reference videos</li></ul>The dataset supports training and evaluation of embodied AI systems, as well as biomechanical analysis.',
       btnDownload: 'EXPLORE DATA & QUICK START',
       btnDownloadSub: 'Apache Parquet · AMASS .npz · Type-2 C3D · MP4',
-      btnViewer: 'INTERACTIVE 3D SHOWCASE',
+      btnViewer: 'INTERACTIVE 3D DEMO',
       btnCustom: 'LICENSING & PARTNERSHIP',
-      trust1: 'RIGHT-HANDED FLU · SI UNITS',
-      trust2: 'SHA-256 VERIFIED ARCHIVE',
-      trust3: 'CC BY-NC 4.0 · APACHE-2.0 TOOLS',
       figCaption: 'MOCAP & 6D FORCE',
-      m1Idx: '/ 01 · OPTICAL KINEMATICS',
+      m1Idx: '/ 01 · Motion Capture',
       m1Val: '50 MARKERS · 100 HZ',
-      m1Lbl: 'Full-Body Optical Capture, 60-Bone Skeleton & 50 Hz SMPL',
-      m2Idx: '/ 02 · CONTACT DYNAMICS',
+      m1Lbl: 'Full-Body Optical Capture, 60-Bone Skeleton and 50 Hz SMPL',
+      m2Idx: '/ 02 · Ground Reaction Wrenches',
       m2Val: 'FORCE PLATES · 1000 HZ',
-      m2Lbl: 'Synchronized 6-Axis Ground Reaction Force & Moment',
-      m3Idx: '/ 03 · OPEN STANDARDS',
+      m2Lbl: 'Synchronized 6-Axis Ground Reaction Force and Moment',
+      m3Idx: '/ 03 · Data Formats',
       m3Val: 'PARQUET · AMASS · C3D',
-      m3Lbl: 'Apache Arrow Parquet, AMASS .npz, Type-2 C3D & Reference MP4',
-      m4Idx: '/ 04 · OPEN LICENSING',
+      m3Lbl: 'Apache Parquet · AMASS NPZ · Type-2 C3D · Reference MP4',
+      m4Idx: '/ 04 · LICENSING',
       m4Val: 'CC BY-NC 4.0',
-      m4Lbl: 'Academic Research Core · Commercial Authorization Available'
+      m4Lbl: 'Creative Commons Attribution-Noncommercial 4.0 International License · Open for Academic and Noncommercial Use, with Commercial Licensing Available'
     },
     viewer: {
-      kicker: 'SYNCHRONIZED MULTIMODAL DATA PLAYBACK',
+      kicker: 'SYNCHRONIZED MULTIMODAL DATA DEMONSTRATION',
       titleA: 'Synchronized',
       titleBox: 'Multimodal Data ·',
-      titleB: '3D Replay',
-      desc: 'Pre-rendered synchronized replay of full-body optical kinematics, 40-plate cross-array force activation, 6-axis ground reaction force and moment traces, and head-blurred reference RGB video — all locked to a single timeline.',
-      sampleLabel: 'SYNCHRONIZED REPLAY // BIPEDAL LOCOMOTION · 40-PLATE 6D FORCE, MOMENT & RGB SYNC',
+      titleB: '3D Demo',
+      desc: 'The pre-rendered visualization shows full-body skeletal motion and ground reaction force vectors originating from a 40-plate array. Six-axis ground reaction wrench time series and privacy-preserving RGB video are synchronized on the same timeline.',
+      sampleLabel: 'SYNCHRONIZED DEMO · BIPEDAL LOCOMOTION · 40-PLATE ARRAY · 6D WRENCH · RGB VIDEOS',
       btnFullscreen: 'FULLSCREEN',
       btnExitFullscreen: 'EXIT FULLSCREEN',
-      wb1k: 'FORCE-PLATE ARRAY',
-      wb1v: 'Multi-Plate 6-Axis Force Array · 1000 Hz Native',
+      wb1k: 'FORCE PLATE ARRAY',
+      wb1v: 'Multi-Plate 6-Axis Wrench Array · 1000 Hz Sampling Rate',
       wb2k: 'MULTIMODAL STREAMS',
-      wb2v: '100 Hz Optical · 50 Hz SMPL · 1000 Hz 6D GRF · RGB Video',
+      wb2v: '100 Hz Optical MoCap · 50 Hz SMPL · 1000 Hz 6D GRF · RGB Video',
       wb3k: 'COORDINATE CONVENTION',
-      wb3v: 'Right-Handed FLU (+X Forward, +Y Left, +Z Up) · SI Units',
-      wb4k: 'STANDARD FORMATS',
-      wb4v: 'Apache Parquet · AMASS .npz · Type-2 C3D · CC BY-NC 4.0'
+      wb3v: 'Right-Handed FLU (+X Forward, +Y Left, +Z Up) in SI Units',
+      wb4k: 'DATA FORMATS',
+      wb4v: 'Apache Parquet · AMASS NPZ · Type-2 C3D'
     },
     trinity: {
-      kicker: 'OPEN DATA STANDARDS · MULTI-FORMAT DELIVERY',
-      titleA: 'Built on Global',
-      titleBox: 'Robotics & Biomechanics',
-      desc: 'Every sequence is delivered in unified right-handed FLU coordinates and SI units across widely adopted robotics, graphics, and biomechanics formats—enabling seamless integration into reinforcement learning, whole-body control, and physical analysis pipelines.',
-      c1Title: 'Optical Motion Capture, 6D Force & Reference Video',
-      c1Desc: '100 Hz 50-marker trajectories and 60-bone parent-relative skeletal rotations synchronized with 1000 Hz 6-axis ground reaction forces and moments, paired with privacy-protected (head-blurred) reference RGB video.',
-      c2Title: 'Standard Biomechanics C3D (1000 Hz Force Plates)',
-      c2Desc: 'Industry-standard C3D files combining 100 Hz 3D marker coordinates with native 1000 Hz calibrated 6-axis analog waveforms across Type-2 force platforms, directly compatible with ezc3d, OpenSim, and Visual3D.',
-      c3Title: 'Synchronized 50 Hz SMPL & AMASS-Compatible .npz',
-      c3Desc: 'Drop-in AMASS-compatible .npz and Parquet files containing global translation, 72-DoF axis-angle poses, consistent subject shape parameters, and synchronized per-foot contact and force channels.',
+      kicker: 'UNIVERSAL DATA STANDARDS · MULTI-FORMAT DELIVERY',
+      titleA: 'Aligned with Global',
+      titleBox: 'Robotics & Biomechanics Standards',
+      desc: 'All sequences use a consistent right-handed FLU (Forward–Left–Up) coordinate system and SI units across widely adopted robotics, graphics, and biomechanics formats, enabling seamless integration into reinforcement learning, whole-body control, and physical analysis pipelines.',
+      c1Title: 'Optical Motion Capture, 6D Wrench and Reference Video',
+      c1Desc: '100 Hz trajectories of 50 markers and parent-relative rotations of 60 skeletal bones, synchronized with 1,000 Hz six-axis ground reaction forces and moments and paired with privacy-preserving reference video.',
+      c2Title: 'Standard Biomechanics C3D',
+      c2Desc: 'Industry-standard C3D files combine 100 Hz 3D marker coordinates with calibrated six-axis analog signals recorded at the native 1,000 Hz sampling rate from Type-2 force platforms, ensuring direct compatibility with ezc3d, OpenSim, and Visual3D.',
+      c3Title: 'Synchronized 50 Hz SMPL and AMASS-Compatible NPZ',
+      c3Desc: 'AMASS-compatible NPZ and Parquet files containing global translation, 72-DoF axis-angle poses, subject-specific shape parameters, and synchronized per-foot contact and force data.',
       syncKicker: 'HARDWARE SYNCHRONIZATION · 1:10 RATIO',
-      syncTitle: '100 Hz Optical Kinematics Locked to 1000 Hz 6D Force',
-      syncDesc: 'High-frequency 1000 Hz 6-axis force-plate sampling captures heel-strike impulses, shear friction, and weight-transfer dynamics at 10× the optical frame rate, while preserving exclusive per-foot attribution without synthetic load splitting on shared plates.',
-      r1: 'OPTICAL MOCAP & SKELETON',
+      syncTitle: '100 Hz Optical MoCap Locked to 1000 Hz 6D Force',
+      syncDesc: 'Force plates with 1000 Hz sampling rate capture heel-strike impulses, shear friction, and weight-transfer dynamics at 10× the optical frame rate, while preserving exclusive per-foot attribution without synthetic load splitting on shared plates.',
+      r1: 'OPTICAL MOCAP AND SKELETON',
       r2: '6-AXIS FORCE PLATES',
       syncFoot: 'EXACT 1:10 TEMPORAL ALIGNMENT · SI UNITS (M, N, N·M)',
       dvKicker: 'COORDINATE FRAME & DATA INTEGRITY',
       c4Title: 'Unified FLU Convention & Transparent Missing-Data Masks',
-      c4Desc: 'All optical markers, skeletal orientations, force vectors, and centers of pressure are registered into a unified right-handed FLU coordinate frame (+X Forward, +Y Left, +Z Up). Missing optical observations and uncertain contact states are explicitly masked rather than synthetically interpolated, preserving raw physical fidelity.',
+      c4Desc: 'All optical markers, skeletal orientations, force vectors, and centers of pressure are registered into the consistent right-handed FLU coordinate frame. Missing optical observations and uncertain contact states are explicitly masked rather than synthetically interpolated, preserving raw physical fidelity.',
       dvLeft: 'FRAME: RIGHT-HANDED FLU (+X, +Y, +Z)',
       dvRight: 'NULLABLE ARROW · NO SYNTHETIC FILL'
     },
     taxonomy: {
-      kicker: 'ACTION CATEGORY TAXONOMY (C1–C6)',
+      kicker: 'MOTION TAXONOMY (C1–C6)',
       title: 'Six Humanoid Control Dimensions.',
       desc: 'Organized around six canonical whole-body control categories sharing one consistent directory layout, FLU coordinate frame, and multi-modal schema. Omnidirectional locomotion (C1) is currently available, with additional categories and subjects expanding continuously.',
       v1Btn: 'ALL CATEGORIES (C1–C6)',
       v2Btn: 'AVAILABLE NOW (C1)',
       v1Subjects: 'UNIFIED SCHEMA ACROSS C1–C6 · C1 LOCOMOTION AVAILABLE · C2–C6 EXPANDING CONTINUOUSLY',
       v2Subjects: 'C1_LOCOMOTION · OMNIDIRECTIONAL WALKING & TURNING · 100 HZ MOCAP · 1000 HZ 6D FORCE · SMPL · C3D · RGB',
-      previewBtn: 'VIEW IN SHOWCASE →',
+      previewBtn: 'VIEW IN DEMONSTRATION →',
       availLabel: 'AVAILABLE',
       upcomingLabel: 'UPCOMING',
       epMetaLabel: 'PARQUET · AMASS · C3D · RGB',
@@ -3744,9 +3753,9 @@ window.BSR_I18N = {
       kicker: 'PHYSICAL QUALITY ASSURANCE FRAMEWORK',
       titleA: 'Quantitative',
       titleBox: 'Physics Verification',
-      desc: 'Every released action package ships with transparent bilingual quality reports and machine-readable metadata verifying temporal synchronization, kinematic consistency, contact mechanics, and cross-format integrity.',
+      desc: 'Every released action package delivers transparent bilingual quality reports and machine-readable metadata verifying temporal synchronization, kinematic consistency, contact mechanics, and cross-format integrity.',
       summary: [
-        { k: 'COORDINATE & UNIT STANDARD', v: 'Right-Handed FLU · SI (m, N, N·m)', accent: true },
+        { k: 'COORDINATE AND UNIT STANDARD', v: 'Right-Handed FLU · SI (m, N, N·m)', accent: true },
         { k: 'TEMPORAL SYNCHRONIZATION', v: '100 Hz Optical : 1000 Hz 6D Force', accent: false },
         { k: 'BIOMECHANICS & ML FORMATS', v: 'Parquet · AMASS .npz · Type-2 C3D', accent: true },
         { k: 'INTEGRITY & DOCUMENTATION', v: 'SHA-256 Manifest · EN/ZH Reports', accent: false }
@@ -3782,7 +3791,7 @@ window.BSR_I18N = {
     },
     dock: {
       sections: {
-        viewer: '01 / SHOWCASE',
+        viewer: '01 / DEMONSTRATION',
         overview: '02 / STANDARDS',
         taxonomy: '03 / TAXONOMY',
         qc: '04 / QUALITY',
@@ -3822,7 +3831,7 @@ window.BSR_I18N = {
       col1: '/ DATASET',
       col2: '/ QUALITY & ACCESS',
       col3: '/ CONTACT',
-      lViewer: 'Interactive 3D Showcase',
+      lViewer: 'Interactive 3D Demonstration',
       lOverview: 'Open Standards & Formats',
       lTaxonomy: 'C1–C6 Action Taxonomy',
       lQc: 'Quality Assurance',
@@ -3854,9 +3863,6 @@ window.BSR_I18N = {
       btnDownloadSub: 'Apache Parquet · AMASS .npz · Type-2 C3D · MP4',
       btnViewer: '检视实时 3D 演示',
       btnCustom: '商业授权与定制合作',
-      trust1: '右手 FLU 坐标系 · 国际单位制 (SI)',
-      trust2: 'SHA-256 完整性校验',
-      trust3: 'CC BY-NC 4.0 数据 · APACHE-2.0 工具',
       figCaption: '光学动捕与六维力场',
       m1Idx: '/ 01 · 光学运动学',
       m1Val: '50 标记点 · 100 HZ',
@@ -4359,7 +4365,9 @@ window.BSR_I18N = {
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const val = resolveKey(dict, el.dataset.i18n);
-      if (val !== null) el.textContent = val;
+      if (val === null) return;
+      if (el.hasAttribute('data-i18n-html')) el.innerHTML = val;
+      else el.textContent = val;
     });
 
     const m = dict.modal;

@@ -326,7 +326,9 @@
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const val = resolveKey(dict, el.dataset.i18n);
-      if (val !== null) el.textContent = val;
+      if (val === null) return;
+      if (el.hasAttribute('data-i18n-html')) el.innerHTML = val;
+      else el.textContent = val;
     });
 
     const m = dict.modal;

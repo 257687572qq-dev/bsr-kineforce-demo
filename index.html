@@ -292,6 +292,7 @@ html[lang="zh-CN"] .display-h2 {
   line-height: 1.72;
   letter-spacing: -0.005em;
   color: var(--text-secondary);
+  text-align: left;
 }
 
 html[lang="zh-CN"] .lead-copy,
@@ -305,6 +306,7 @@ html[lang="zh-CN"] .body-copy {
   font-weight: 400;
   line-height: 1.62;
   color: var(--text-secondary);
+  text-align: left;
 }
 
 .mono-meta {
@@ -844,7 +846,7 @@ html[lang="zh-CN"] .body-copy {
   grid-column: 8 / 13;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 14px;
 }
 
@@ -1917,6 +1919,48 @@ thead .col-ours {
 }
 .license-cell:last-child { border-right: none; }
 
+.access-hf-box {
+  border: 1px solid var(--line-mid);
+  background: var(--bg-surface-1);
+  padding: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  position: relative;
+}
+
+.access-hf-info {
+  max-width: 680px;
+  text-align: left;
+}
+
+.access-hf-url {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-line);
+  word-break: break-all;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.access-hf-url:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent-hover);
+}
+
+.access-hf-actions {
+  flex-shrink: 0;
+}
+
+.access-hf-actions .cta-block {
+  min-width: 300px;
+}
+
 /* ==========================================================================
    BAND 08 (CHARCOAL): ENTERPRISE CTA & MONUMENTAL EDITORIAL FOOTER
    ========================================================================== */
@@ -2201,6 +2245,8 @@ thead .col-ours {
   .pipe-rail { grid-template-columns: repeat(2, 1fr); }
   .workbench-viewport { height: 600px; }
   .floating-dock { display: none; }
+  .access-hf-box { padding: 24px; }
+  .access-hf-actions, .access-hf-actions .cta-block { width: 100%; min-width: 0; }
 }
 
 .contact-email-row {
@@ -2254,9 +2300,8 @@ thead .col-ours {
         <a href="#viewer" class="nav-link" data-i18n="nav.viewer">01 Showcase</a>
         <a href="#overview" class="nav-link" data-i18n="nav.overview">02 Standards</a>
         <a href="#taxonomy" class="nav-link" data-i18n="nav.taxonomy">03 Taxonomy</a>
-        <a href="#pipeline" class="nav-link" data-i18n="nav.pipeline">04 Methodology</a>
-        <a href="#qc" class="nav-link" data-i18n="nav.qc">05 Quality &amp; Compare</a>
-        <a href="#access" class="nav-link" data-i18n="nav.access">06 Access</a>
+        <a href="#qc" class="nav-link" data-i18n="nav.qc">04 Quality &amp; Compare</a>
+        <a href="#access" class="nav-link" data-i18n="nav.access">05 Access</a>
       </nav>
 
       <div class="nav-right">
@@ -2317,7 +2362,7 @@ thead .col-ours {
 
           <div class="hero-meta-notes">
             <span class="hero-meta-item"><i></i><span data-i18n="hero.trust1">RIGHT-HANDED FLU · SI UNITS</span></span>
-            <span class="hero-meta-item"><i></i><span data-i18n="hero.trust2">ZERO BUNDLED SMPL .PKL</span></span>
+            <span class="hero-meta-item"><i></i><span data-i18n="hero.trust2">SHA-256 VERIFIED ARCHIVE</span></span>
             <span class="hero-meta-item"><i></i><span data-i18n="hero.trust3">CC BY-NC 4.0 · APACHE-2.0 TOOLS</span></span>
           </div>
         </div>
@@ -2375,7 +2420,7 @@ thead .col-ours {
             </h2>
           </div>
           <div class="viewer-intro-right">
-            <p class="body-copy" style="text-align:right;max-width:460px;" data-i18n="viewer.desc">
+            <p class="lead-copy" data-i18n="viewer.desc">
               Pre-rendered synchronized replay of full-body optical kinematics, 40-plate cross-array force activation, 6-axis ground reaction force and moment traces, and head-blurred reference RGB video — all locked to a single timeline.
             </p>
           </div>
@@ -2478,9 +2523,9 @@ thead .col-ours {
                 <span class="trinity-tag">AMASS / SMPL BOUNDARY</span>
               </div>
               <h3 class="trinity-title" data-i18n="trinity.c3Title">Synchronized 50 Hz SMPL &amp; AMASS-Compatible .npz</h3>
-              <p class="body-copy" data-i18n="trinity.c3Desc">Drop-in AMASS-compatible .npz and Parquet files containing global translation, 72-DoF axis-angle poses, consistent subject shape parameters, and synchronized per-foot contact and force channels—with zero bundled .pkl weights.</p>
+              <p class="body-copy" data-i18n="trinity.c3Desc">Drop-in AMASS-compatible .npz and Parquet files containing global translation, 72-DoF axis-angle poses, consistent subject shape parameters, and synchronized per-foot contact and force channels.</p>
             </div>
-            <div class="trinity-path">AMASS .npz + Parquet · 0 Bundled .pkl</div>
+            <div class="trinity-path">AMASS .npz + Apache Parquet</div>
           </article>
         </div>
 
@@ -2563,51 +2608,9 @@ thead .col-ours {
     </section>
 
     <!-- =====================================================================
-         BAND 05 (#000000): STANDARDIZED WORKFLOW & MULTIMODAL SCHEMA
+         BAND 05 (#000000): QUALITY ASSURANCE & BENCHMARK COMPARISON
          ===================================================================== -->
-    <section id="pipeline" class="band band-void">
-      <div class="wrap">
-        <div class="grid-12 section-head-split reveal">
-          <div class="sh-left">
-            <div class="kicker" data-i18n="pipeline.kicker">STANDARDIZED DATA METHODOLOGY</div>
-            <h2 class="display-h2" data-i18n="pipeline.title">END-TO-END VERIFIED PIPELINE.</h2>
-          </div>
-          <div class="sh-right">
-            <p class="lead-copy" data-i18n="pipeline.desc">From synchronized optical and force-plate acquisition to coordinate unification, outlier masking, multi-format packaging, quantitative physical auditing, and cryptographic release verification.</p>
-          </div>
-        </div>
-
-        <div class="reveal">
-          <div class="pipe-rail" id="pipelineRail"></div>
-          <div class="pipe-panel" id="pipelineDetail"></div>
-        </div>
-
-        <!-- Multimodal Data Layers -->
-        <div id="annotations" class="layers-block reveal">
-          <div class="grid-12 section-head-split" style="margin-bottom:44px;">
-            <div class="sh-left">
-              <div class="kicker" data-i18n="annotations.kicker">MULTIMODAL DATA REPRESENTATION</div>
-              <h2 class="display-h2" data-i18n="annotations.title">KINEMATICS, CONTACT &amp; METADATA.</h2>
-            </div>
-            <div class="sh-right">
-              <p class="lead-copy" data-i18n="annotations.desc">Structured around internationally recognized robotics and biomechanics abstractions—from raw 3D markers and 6-axis ground reaction wrenches to contact states, task semantics, and cryptographic manifests.</p>
-            </div>
-          </div>
-
-          <div class="layers-layout">
-            <div class="layer-nav" id="layerStack"></div>
-            <div class="layer-panel" id="layerDetail"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         BAND 06 (MATTE CHARCOAL): QUALITY ASSURANCE & BENCHMARK COMPARISON
-         ===================================================================== -->
-    <section id="qc" class="band band-charcoal band-dots">
-      <span class="fiducial-tl" aria-hidden="true"></span>
-      <span class="fiducial-tr" aria-hidden="true"></span>
+    <section id="qc" class="band band-void">
       <div class="wrap">
         <div class="grid-12 section-head-split reveal">
           <div class="sh-left">
@@ -2650,77 +2653,39 @@ thead .col-ours {
     </section>
 
     <!-- =====================================================================
-         BAND 07 (#000000): QUICK START, ARCHIVE LAYOUT & LAYERED LICENSING
+         BAND 06 (#000000): HUGGING FACE DATASET ACCESS
          ===================================================================== -->
     <section id="access" class="band band-void">
       <div class="wrap">
         <div class="grid-12 section-head-split reveal">
           <div class="sh-left">
-            <div class="kicker" data-i18n="access.kicker">QUICK START · STANDARD PYTHON ECOSYSTEM</div>
-            <h2 class="display-h2" data-i18n="access.title">LOAD WITH PYARROW, NUMPY, EZC3D &amp; IMAGEIO.</h2>
+            <div class="kicker" data-i18n="access.kicker">DATASET ACCESS · HUGGING FACE</div>
+            <h2 class="display-h2">
+              <span data-i18n="access.titleA">ACCESS ON</span>
+              <span class="cv-box" data-i18n="access.titleBox">HUGGING FACE</span>
+              <span data-i18n="access.titleB"></span>
+            </h2>
           </div>
           <div class="sh-right">
-            <p class="lead-copy" data-i18n="access.desc">Standard open-source formats designed for immediate ingestion across Python machine learning, reinforcement learning, and biomechanics workflows under clear layered licensing.</p>
+            <p class="lead-copy" data-i18n="access.desc">The official BSR-KINEFORCE multimodal dataset is hosted on Hugging Face. Visit the repository directly to browse files, documentation, and downloads.</p>
           </div>
         </div>
 
-        <div class="dev-split reveal">
-          <div class="dev-pane">
-            <div class="pane-bar">
-              <span class="mono-meta" data-i18n="access.repoHeader">STANDARD ARCHIVE LAYOUT · BSR-KINEFORCE/</span>
-              <span class="mono-meta" style="color:var(--accent);">SHA-256 VERIFIED</span>
-            </div>
-            <div class="repo-tree">
-              <div><span class="rt-dir">BSR-KINEFORCE/</span></div>
-              <div>├── <span class="rt-file">README.md · README-zh.md · RELEASE_NOTES.md</span></div>
-              <div>├── <span class="rt-file">LICENSE</span> <span class="rt-badge">CC BY-NC 4.0</span> <span class="rt-note"># + RELEASE_MANIFEST.json (SHA-256)</span></div>
-              <div>├── <span class="rt-dir">meta/</span> <span class="rt-note"># Dataset-wide provenance &amp; audit metadata</span></div>
-              <div>└── <span class="rt-dir">&lt;category&gt;/&lt;subject_action&gt;/</span> <span class="rt-note"># e.g., C1_locomotion/&lt;action&gt;/</span></div>
-              <div>    ├── <span class="rt-file">QC_REPORT.md · QC_REPORT-zh.md</span> <span class="rt-note"># Per-action quality reports</span></div>
-              <div>    ├── <span class="rt-dir">meta/</span> <span class="rt-note"># info.json, stats.json, episodes/tasks/subtasks</span></div>
-              <div>    ├── <span class="rt-dir">data_raw_50pt/</span><span class="rt-badge">CC BY-NC 4.0</span> <span class="rt-note"># 100 Hz mocap + 1000 Hz 6D Parquet</span></div>
-              <div>    ├── <span class="rt-dir">data_c3d/</span><span class="rt-badge">CC BY-NC 4.0</span> <span class="rt-note"># 100 Hz markers + 1000 Hz Type-2 C3D</span></div>
-              <div>    ├── <span class="rt-dir">data_smpl/</span><span class="rt-badge" style="border-color:#6a6b6d;color:#cfcfcf;">SMPL BOUNDARY</span> <span class="rt-note"># 50 Hz Parquet + AMASS .npz</span></div>
-              <div>    ├── <span class="rt-dir">videos/</span> <span class="rt-note"># Synchronized head-blurred reference MP4</span></div>
-              <div>    └── <span class="rt-dir">assets/</span> <span class="rt-note"># Verification keyframes &amp; 3D preview GIF</span></div>
-            </div>
+        <div class="access-hf-box reveal">
+          <div class="access-hf-info">
+            <div class="kicker" style="margin-bottom:12px;" data-i18n="access.cardKicker">OFFICIAL DATASET REPOSITORY</div>
+            <h3 class="trinity-title" style="margin-bottom:10px;" data-i18n="access.cardTitle">BSR-NIMI / BSR-KINEFORCE</h3>
+            <p class="body-copy" data-i18n="access.cardDesc">Direct access to the complete dataset archive, metadata, quality reports, and documentation on Hugging Face.</p>
+            <a href="https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE" target="_blank" rel="noopener noreferrer" class="access-hf-url">https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE</a>
           </div>
-
-          <div class="dev-pane">
-            <div class="pane-bar">
-              <div class="tab-strip" id="codeTabs">
-                <button type="button" class="code-tab active" data-code="parquet" data-i18n="access.tabs.parquet">PARQUET</button>
-                <button type="button" class="code-tab" data-code="smpl" data-i18n="access.tabs.smpl">SMPL 50HZ</button>
-                <button type="button" class="code-tab" data-code="amass" data-i18n="access.tabs.amass">AMASS .NPZ</button>
-                <button type="button" class="code-tab" data-code="c3d" data-i18n="access.tabs.c3d">TYPE-2 C3D</button>
-                <button type="button" class="code-tab" data-code="video" data-i18n="access.tabs.video">RGB VIDEO</button>
-                <button type="button" class="code-tab" data-code="bib" data-i18n="access.tabs.bib">BIBTEX</button>
-              </div>
-              <button type="button" class="copy-mini" id="copyCodeBtn">
-                <span id="copyCodeLabel" data-i18n="access.copyBtn">COPY</span>
-              </button>
-            </div>
-            <pre class="code-pre" id="codeDisplay"></pre>
-          </div>
-        </div>
-
-        <div class="compat-callout reveal" id="compatCallout"></div>
-
-        <div class="license-strip reveal">
-          <div class="license-cell">
-            <div class="kicker" style="margin-bottom:12px;">CC BY-NC 4.0</div>
-            <h3 class="trinity-title" style="font-size:1.12rem;" data-i18n="access.lic1Title">Core Multimodal Data, C3D &amp; Video</h3>
-            <p class="body-copy" data-i18n="access.lic1Desc">Optical motion capture Parquet, Type-2 C3D force files, reference videos, metadata, and reports are released under CC BY-NC 4.0 for academic and non-commercial research. Commercial deployment requires separate written authorization.</p>
-          </div>
-          <div class="license-cell">
-            <div class="kicker" style="margin-bottom:12px;">CC BY-NC 4.0 + SMPL / MESHCAPADE</div>
-            <h3 class="trinity-title" style="font-size:1.12rem;" data-i18n="access.lic2Title">SMPL &amp; AMASS-Compatible Assets</h3>
-            <p class="body-copy" data-i18n="access.lic2Desc">Isolated under data_smpl/ strictly for non-commercial research in compliance with SMPL / Meshcapade licensing terms. Zero official .pkl model weights are bundled. Re-identification of any recorded subject is strictly prohibited.</p>
-          </div>
-          <div class="license-cell">
-            <div class="kicker" style="margin-bottom:12px;">APACHE-2.0</div>
-            <h3 class="trinity-title" style="font-size:1.12rem;" data-i18n="access.lic3Title">Processing &amp; Verification Tooling</h3>
-            <p class="body-copy" data-i18n="access.lic3Desc">Open-source data processing, export, and verification scripts are maintained separately under the Apache-2.0 license, with SHA-256 checksums published in RELEASE_MANIFEST.json for end-to-end integrity checks.</p>
+          <div class="access-hf-actions">
+            <a href="https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE" target="_blank" rel="noopener noreferrer" class="cta-block">
+              <span>
+                <span data-i18n="access.btnLabel">OPEN ON HUGGING FACE ↗</span>
+                <span class="cta-block-sub" data-i18n="access.btnSub">https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE</span>
+              </span>
+              <span class="corner-sq"></span>
+            </a>
           </div>
         </div>
       </div>
@@ -2787,15 +2752,13 @@ thead .col-ours {
           <a href="#viewer" data-i18n="footer.lViewer">Interactive 3D Showcase</a>
           <a href="#overview" data-i18n="footer.lOverview">Open Standards &amp; Formats</a>
           <a href="#taxonomy" data-i18n="footer.lTaxonomy">C1–C6 Action Taxonomy</a>
-          <a href="#pipeline" data-i18n="footer.lPipeline">Standardized Methodology</a>
         </div>
 
         <div class="footer-col">
           <h4 data-i18n="footer.col2">/ QUALITY &amp; ACCESS</h4>
-          <a href="#annotations" data-i18n="footer.lSchema">Multimodal Representation</a>
           <a href="#qc" data-i18n="footer.lQc">Quality Assurance</a>
           <a href="#compare" data-i18n="footer.lCompare">Benchmark Comparison</a>
-          <a href="#access" data-i18n="footer.lLicense">CC BY-NC 4.0 / Apache-2.0</a>
+          <a href="https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE" target="_blank" rel="noopener noreferrer" data-i18n="footer.lAccess">Hugging Face Dataset ↗</a>
         </div>
 
         <div class="footer-col">
@@ -3758,9 +3721,8 @@ window.BSR_I18N = {
       viewer: '01 Showcase',
       overview: '02 Standards',
       taxonomy: '03 Taxonomy',
-      pipeline: '04 Methodology',
-      qc: '05 Quality & Compare',
-      access: '06 Access',
+      qc: '04 Quality & Compare',
+      access: '05 Access',
       ctaHf: 'QUICK START'
     },
     hero: {
@@ -3773,7 +3735,7 @@ window.BSR_I18N = {
       btnViewer: 'INTERACTIVE 3D SHOWCASE',
       btnCustom: 'LICENSING & PARTNERSHIP',
       trust1: 'RIGHT-HANDED FLU · SI UNITS',
-      trust2: 'ZERO BUNDLED SMPL .PKL',
+      trust2: 'SHA-256 VERIFIED ARCHIVE',
       trust3: 'CC BY-NC 4.0 · APACHE-2.0 TOOLS',
       figCaption: 'MOCAP & 6D FORCE',
       m1Idx: '/ 01 · OPTICAL KINEMATICS',
@@ -3817,7 +3779,7 @@ window.BSR_I18N = {
       c2Title: 'Standard Biomechanics C3D (1000 Hz Force Plates)',
       c2Desc: 'Industry-standard C3D files combining 100 Hz 3D marker coordinates with native 1000 Hz calibrated 6-axis analog waveforms across Type-2 force platforms, directly compatible with ezc3d, OpenSim, and Visual3D.',
       c3Title: 'Synchronized 50 Hz SMPL & AMASS-Compatible .npz',
-      c3Desc: 'Drop-in AMASS-compatible .npz and Parquet files containing global translation, 72-DoF axis-angle poses, consistent subject shape parameters, and synchronized per-foot contact and force channels—with zero bundled .pkl weights.',
+      c3Desc: 'Drop-in AMASS-compatible .npz and Parquet files containing global translation, 72-DoF axis-angle poses, consistent subject shape parameters, and synchronized per-foot contact and force channels.',
       syncKicker: 'HARDWARE SYNCHRONIZATION · 1:10 RATIO',
       syncTitle: '100 Hz Optical Kinematics Locked to 1000 Hz 6D Force',
       syncDesc: 'High-frequency 1000 Hz 6-axis force-plate sampling captures heel-strike impulses, shear friction, and weight-transfer dynamics at 10× the optical frame rate, while preserving exclusive per-foot attribution without synthetic load splitting on shared plates.',
@@ -3849,142 +3811,6 @@ window.BSR_I18N = {
         { code: 'C4', slug: 'C4_terrain/', status: 'upcoming', title: 'Complex Terrain Traversal', tags: ['Up & Down Slopes', 'Up & Down Stairs', 'Discrete Uneven Terrain', 'Rigid-to-Compliant Surfaces'] },
         { code: 'C5', slug: 'C5_perturbation/', status: 'upcoming', title: 'External Perturbation Recovery', tags: ['Multi-Directional Push', 'Standing Balance Recovery', 'Walking Stepping Recovery'] },
         { code: 'C6', slug: 'C6_loco_manipulation/', status: 'upcoming', title: 'Loco-Manipulation & Load Carrying', tags: ['Bimanual Box Carrying', 'Single-Hand Carrying', 'Pushing & Pulling', 'Upper-Limb Manipulation'] }
-      ]
-    },
-    pipeline: {
-      kicker: 'STANDARDIZED DATA METHODOLOGY',
-      title: 'END-TO-END VERIFIED PIPELINE.',
-      desc: 'From synchronized optical and force-plate acquisition to coordinate unification, outlier masking, multi-format packaging, quantitative physical auditing, and cryptographic release verification.',
-      inLabel: 'STAGE INPUT',
-      outLabel: 'STANDARD DELIVERABLE',
-      stages: [
-        {
-          num: '01', short: 'Acquisition',
-          title: 'Stage 01 · Synchronized Multi-Modal Acquisition',
-          desc: 'Captures 100 Hz 50-marker optical kinematics, 60-bone skeletal motion, 1000 Hz 6-axis force-plate signals, and reference RGB video under unified spatial calibration.',
-          input: 'Calibrated optical capture volume, 6-axis force plates & RGB camera',
-          output: 'Time-synchronized multi-modal optical, force, and reference video streams',
-          steps: [
-            { tag: 'OPTICAL', title: 'Full-Body 50-Marker & 60-Bone Capture (100 Hz)', desc: 'Records sub-millimeter 3D optical marker trajectories and complete hierarchical body kinematics.' },
-            { tag: 'FORCE', title: '6-Axis Force Plates (1000 Hz)', desc: 'Captures full-resolution vertical, anterior-posterior, and mediolateral forces alongside 3-axis moments.' },
-            { tag: 'PRIVACY', title: 'Privacy-Protected Reference Video', desc: 'Provides synchronized head-blurred RGB video for visual verification while protecting subject identity.' }
-          ]
-        },
-        {
-          num: '02', short: 'FLU & SI Units',
-          title: 'Stage 02 · Coordinate Registration & Unit Standardization',
-          desc: 'Registers all optical trajectories, skeletal rotations, force vectors, and centers of pressure into a single right-handed FLU coordinate frame using standard SI units.',
-          input: 'Raw multi-sensor coordinate streams & calibration parameters',
-          output: 'FLU-aligned kinematics and plate-surface-calibrated 6D wrenches (m, N, N·m)',
-          steps: [
-            { tag: 'FLU', title: 'Right-Handed FLU Coordinate Frame', desc: 'Standardizes all modalities to +X Forward, +Y Left, and +Z Up with parent-relative local skeleton quaternions.' },
-            { tag: 'SURFACE', title: 'Force-Plate Surface Alignment', desc: 'Transforms calibrated 6-axis force and moment measurements to the force-plate surface (z = 0) using standard parallel-axis mechanics.' },
-            { tag: 'FIDELITY', title: 'No Artificial Smoothing or Load Splitting', desc: 'Preserves native physical dynamics without artificial low-pass distortion or synthetic splitting on shared force plates.' }
-          ]
-        },
-        {
-          num: '03', short: 'Cleaning',
-          title: 'Stage 03 · Optical Artifact Removal & Mask Preservation',
-          desc: 'Identifies transient optical ghost spikes and reciprocal marker-label swaps prior to retargeting and packaging, explicitly masking missing observations without synthetic interpolation.',
-          input: 'FLU-registered 100 Hz 50-marker optical trajectories',
-          output: 'Label-consistent markers with explicit validity masks',
-          steps: [
-            { tag: 'SWAPS', title: 'Reciprocal Marker-Swap Restoration', desc: 'Detects simultaneous reciprocal marker jumps and restores anatomically consistent marker assignments.' },
-            { tag: 'MASKING', title: 'Strict Non-Interpolated Missing Masks', desc: 'Flags occluded or rejected marker samples via explicit boolean validity masks rather than fabricating positions.' },
-            { tag: 'AUDIT', title: 'Transparent Cleanup Logging', desc: 'Documents pre- and post-cleanup statistics inside each action package quality report.' }
-          ]
-        },
-        {
-          num: '04', short: 'Multi-Format',
-          title: 'Stage 04 · Open-Standard Multi-Format Packaging',
-          desc: 'Exports synchronized datasets simultaneously in Apache Parquet (LeRobot-style layout), AMASS-compatible SMPL (.npz & Parquet), Type-2 C3D, and MP4 video.',
-          input: 'Cleaned FLU kinematics, 1000 Hz 6D forces & reference video',
-          output: 'Parquet, SMPL/AMASS .npz, Type-2 C3D & MP4 packages',
-          steps: [
-            { tag: 'PARQUET', title: 'Apache Arrow / Parquet Columnar Storage', desc: 'Stores 100 Hz kinematics and 1000 Hz 6D wrenches with nullable Arrow semantics for high-throughput ML loading.' },
-            { tag: 'AMASS', title: 'Exact 2:1 Aligned 50 Hz SMPL & AMASS .npz', desc: 'Fits consistent subject shape parameters with 72-DoF axis-angle poses synchronized frame-by-frame with contact states.' },
-            { tag: 'C3D', title: 'Standard Type-2 Biomechanics C3D', desc: 'Packages 100 Hz 3D markers alongside calibrated 1000 Hz force-plate analog channels for standard biomechanics tools.' }
-          ]
-        },
-        {
-          num: '05', short: 'Verification',
-          title: 'Stage 05 · Multi-Dimensional Physical Quality Auditing',
-          desc: 'Audits every sequence across structural, kinematic, contact-force, and retargeting dimensions, accompanying every action package with bilingual human- and machine-readable reports.',
-          input: 'Packaged multimodal sequences & synchronized metadata',
-          output: 'Bilingual QC reports (EN / ZH) & JSON audit summaries',
-          steps: [
-            { tag: 'PHYSICS', title: 'Dynamics Closure & Foot-Slip Verification', desc: 'Evaluates vertical ground-reaction-force dynamics closure, center-of-pressure registration, and stance-phase foot slip.' },
-            { tag: 'KINEMATICS', title: 'Quaternion Continuity & SMPL Fit Accuracy', desc: 'Checks unit quaternion norms, anatomical joint limits, ground penetration, and SMPL marker-reprojection error.' },
-            { tag: 'REPORTS', title: 'Per-Action Transparent Documentation', desc: 'Bundles bilingual markdown and JSON quality summaries alongside every action package for reproducible filtering.' }
-          ]
-        },
-        {
-          num: '06', short: 'Release',
-          title: 'Stage 06 · Cryptographic Integrity & Layered Compliance',
-          desc: 'Publishes per-file SHA-256 checksums, clean provenance metadata, and clear intellectual-property boundaries separating open research data, SMPL derivatives, and Apache-2.0 software.',
-          input: 'Verified multimodal archives & bilingual documentation',
-          output: 'SHA-256 release manifest & layered-license distribution',
-          steps: [
-            { tag: 'SHA-256', title: 'End-to-End File Integrity Manifest', desc: 'Provides SHA-256 hashes for every packaged file in RELEASE_MANIFEST.json for automated download verification.' },
-            { tag: 'LICENSING', title: 'Clear Layered IP Isolation', desc: 'Separates CC BY-NC 4.0 core data/C3D/video, SMPL/Meshcapade non-commercial derivatives (0 .pkl), and Apache-2.0 tooling.' },
-            { tag: 'PRIVACY', title: 'Responsible-Use Governance', desc: 'Enforces anonymization, head-blurred reference video, and strict prohibition against subject re-identification.' }
-          ]
-        }
-      ]
-    },
-    annotations: {
-      kicker: 'MULTIMODAL DATA REPRESENTATION',
-      title: 'KINEMATICS, CONTACT & METADATA.',
-      desc: 'Structured around internationally recognized robotics and biomechanics abstractions—from raw 3D markers and 6-axis ground reaction wrenches to contact states, task semantics, and cryptographic manifests.',
-      granularityLbl: 'SAMPLING / SCOPE',
-      methodLbl: 'STANDARD CONVENTION',
-      pathLbl: 'STANDARD FORMAT',
-      layers: [
-        {
-          id: '01', name: 'Optical Kinematics & Skeleton', short: '100 HZ · 50 MARKERS / 60 BONES',
-          title: '01 · 3D Optical Markers & Hierarchical Skeleton',
-          desc: 'Full-body 50-marker 3D positions paired with a 60-bone kinematic hierarchy represented in parent-relative local unit quaternions, registered in right-handed FLU coordinates with explicit validity masks.',
-          fields: ['50-Marker 3D Positions (m)', '60-Bone Local Quaternions', 'Global Root Pose (FLU)', 'Explicit Marker & Bone Validity Masks', 'Zero Synthetic Interpolation'],
-          granularity: '100 Hz Frame-Level',
-          method: 'Right-Handed FLU (+X Forward, +Y Left, +Z Up) · SI Units',
-          path: 'data_raw_50pt/*.parquet · data_c3d/*.c3d'
-        },
-        {
-          id: '02', name: '6-Axis Ground Reaction Force & CoP', short: '1000 HZ · 6-AXIS FORCE PLATES',
-          title: '02 · Synchronized 6-Axis GRF, Moments & Contact States',
-          desc: 'Native 1000 Hz net and per-foot 3D forces and moments calibrated to the plate surface, paired with stance indicators, support center of pressure (CoP), gait phase, friction ratio, and nullable uncertainty flags.',
-          fields: ['1000 Hz Net GRF (N)', '1000 Hz Per-Foot 6D Wrench (N, N·m)', 'Type-2 Force Platforms', 'Support & Foot CoP (m)', 'Stance, Gait & Contact Mode Masks'],
-          granularity: '1000 Hz Analog / Force + 100 Hz Contact States',
-          method: 'Exclusive Plate Attribution · Nullable Arrow Semantics',
-          path: 'data_raw_50pt/*.parquet · data_c3d/*.c3d'
-        },
-        {
-          id: '03', name: 'SMPL & AMASS-Compatible Kinematics', short: '50 HZ · EXACT 2:1 ALIGNED',
-          title: '03 · Parametric Body Model (AMASS / SMPL)',
-          desc: 'Standard parametric human body representation aligned 2:1 with the 100 Hz optical stream, providing global translation, 72-DoF axis-angle joint poses, consistent subject shape parameters, and synced foot forces.',
-          fields: ['Global Translation trans (T, 3)', 'Axis-Angle Poses (T, 72)', 'Subject Shape betas (10,)', 'Synced Per-Foot GRF/GRM', 'Zero Bundled .pkl Weights'],
-          granularity: '50 Hz Exact 2:1 Subsampled Alignment',
-          method: 'AMASS .npz & Apache Parquet · SMPL / Meshcapade Boundary',
-          path: 'data_smpl/*.parquet · data_smpl/amass_npz/*.npz'
-        },
-        {
-          id: '04', name: 'Reference Video & Action Metadata', short: 'SYNCHRONIZED MP4 · PARQUET',
-          title: '04 · Privacy-Protected Reference RGB & Task Labels',
-          desc: 'Time-aligned head-blurred RGB reference video paired with structured episode, task, and subtask tables to support visual inspection, semantic indexing, and multi-task policy training.',
-          fields: ['Head-Blurred Reference RGB (MP4)', 'Category & Action Labels (C1–C6)', 'Episode & Subtask Tables', 'Channel Statistics (Mean / Std / Min / Max)', 'Force-Plate Geometry Metadata'],
-          granularity: 'Episode, Subtask & Frame-Synchronized Video',
-          method: 'LeRobot-Style Metadata Layout (JSON + Parquet)',
-          path: 'videos/*.mp4 · meta/info.json · meta/*.parquet'
-        },
-        {
-          id: '05', name: 'Quality Reports & Release Integrity', short: 'BILINGUAL REPORTS · SHA-256',
-          title: '05 · Reproducible Quality Audits & Cryptographic Manifests',
-          desc: 'Every action package contains bilingual (English & Chinese) quality reports and JSON audit summaries, complemented by dataset-wide SHA-256 checksums for reliable archival verification.',
-          fields: ['Per-Action QC Report (EN / ZH)', 'Machine-Readable Audit JSON', 'Per-File SHA-256 Manifest', 'Layered License Declarations', 'Responsible-Use Compliance'],
-          granularity: 'Per-Action & Dataset-Wide',
-          method: 'SHA-256 Checksums · Automated Multi-Gate Verification',
-          path: 'QC_REPORT.md · QC_REPORT-zh.md · RELEASE_MANIFEST.json'
-        }
       ]
     },
     qc: {
@@ -4025,38 +3851,24 @@ window.BSR_I18N = {
       rows: [
         ['Synchronized 6-Axis Foot GRF & Moment', '✓ Force Plates · 1000 Hz Native', '✗ Kinematics Only', '✗ Kinematics Only', '✗ Kinematics Only', '△ Arm Teleop Force'],
         ['Physical Dynamics & Contact Verification', '✓ Dynamics Closure & Anti-Slip', '✗ Visual / Semantic', '✗ Optical Only', '✗ Pose Estimation', '△ Policy Filter'],
-        ['Standard Biomechanics C3D Support', '✓ Type-2 C3D (1000 Hz Analog)', '✗ BVH / FBX', '✗ .npz Only', '✗ .pkl Only', '✗ HDF5 / Parquet'],
+        ['Standard Biomechanics C3D Support', '✓ Type-2 C3D (1000 Hz Analog)', '✗ BVH / FBX', '✗ .npz Only', '✗ Non-C3D Format', '✗ HDF5 / Parquet'],
         ['Multi-Modal Delivery Stack', '✓ 50-Pt + SMPL/AMASS + C3D + RGB', '✓ SOMA + Robot', '△ SMPL Only', '△ SMPL-X Only', '△ Robot Joints + RGB'],
-        ['Columnar ML Storage (Apache Parquet)', '✓ LeRobot-Style Parquet', '✓ HF Gated (BVH)', '✗ Legacy .npz', '✗ Custom .pkl', '✓ HF / Custom'],
+        ['Columnar ML Storage (Apache Parquet)', '✓ LeRobot-Style Parquet', '✓ HF Gated (BVH)', '✗ Legacy .npz', '✗ Custom Format', '✓ HF / Custom'],
         ['Open Licensing & Commercial Path', '✓ CC BY-NC 4.0 + Apache-2.0 Tools', '△ Academic / Startup', '✗ Non-Commercial', '✗ Academic Only', '△ Platform Terms'],
         ['Cryptographic Integrity & Reports', '✓ SHA-256 Manifest + EN/ZH Reports', '△ Metadata Logs', '△ MoSh++ Fits', '✗ Unaudited Web', '△ Platform Logs']
       ]
     },
     access: {
-      kicker: 'QUICK START · STANDARD PYTHON ECOSYSTEM',
-      title: 'LOAD WITH PYARROW, NUMPY, EZC3D & IMAGEIO.',
-      desc: 'Standard open-source formats designed for immediate ingestion across Python machine learning, reinforcement learning, and biomechanics workflows under clear layered licensing.',
-      repoHeader: 'STANDARD ARCHIVE LAYOUT · BSR-KINEFORCE/',
-      copyBtn: 'COPY',
-      copied: 'COPIED',
-      tabs: {
-        parquet: 'PARQUET',
-        smpl: 'SMPL 50HZ',
-        amass: 'AMASS .NPZ',
-        c3d: 'TYPE-2 C3D',
-        video: 'RGB VIDEO',
-        bib: 'BIBTEX'
-      },
-      compatTitle: 'STANDARD PYTHON DEPENDENCIES & ECOSYSTEM',
-      compatBody: 'Install standard open-source libraries via: pip install numpy pyarrow pandas ezc3d "imageio[ffmpeg]". The archive follows a LeRobot-style chunked Parquet layout extended for multimodal biomechanics with nullable Arrow columns; use pyarrow directly or a thin adapter when integrating with downstream robotics frameworks.',
-      namingTitle: 'CONVENTIONS & RESPONSIBLE USE',
-      namingBody: 'All spatial signals use right-handed FLU coordinates (+X Forward, +Y Left, +Z Up) and SI units (m, N, N·m). Reference videos are head-blurred for privacy protection, and users must not attempt to re-identify any recorded subject. Verify archive integrity via RELEASE_MANIFEST.json (SHA-256).',
-      lic1Title: 'Core Multimodal Data, C3D & Video',
-      lic1Desc: 'Optical motion capture Parquet, Type-2 C3D force files, reference videos, metadata, and reports are released under CC BY-NC 4.0 for academic and non-commercial research. Commercial deployment requires separate written authorization via contact@bsr-robotics.com.',
-      lic2Title: 'SMPL & AMASS-Compatible Assets',
-      lic2Desc: 'Isolated under data_smpl/ strictly for non-commercial research in compliance with SMPL / Meshcapade licensing terms. Zero official .pkl model weights are bundled. Re-identification of any recorded subject is strictly prohibited.',
-      lic3Title: 'Processing & Verification Tooling',
-      lic3Desc: 'Open-source data processing, export, and verification scripts are maintained separately under the Apache-2.0 license, with SHA-256 checksums published in RELEASE_MANIFEST.json for end-to-end integrity checks.'
+      kicker: 'DATASET ACCESS · HUGGING FACE',
+      titleA: 'ACCESS ON',
+      titleBox: 'HUGGING FACE',
+      titleB: '',
+      desc: 'The official BSR-KINEFORCE multimodal dataset is hosted on Hugging Face. Visit the repository directly to browse files, documentation, and downloads.',
+      cardKicker: 'OFFICIAL DATASET REPOSITORY',
+      cardTitle: 'BSR-NIMI / BSR-KINEFORCE',
+      cardDesc: 'Direct access to the complete dataset archive, metadata, quality reports, and documentation on Hugging Face.',
+      btnLabel: 'OPEN ON HUGGING FACE ↗',
+      btnSub: 'https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE'
     },
     cta: {
       kicker: 'ABOUT BSR INTELLIGENCE · VISION',
@@ -4073,10 +3885,9 @@ window.BSR_I18N = {
         viewer: '01 / SHOWCASE',
         overview: '02 / STANDARDS',
         taxonomy: '03 / TAXONOMY',
-        pipeline: '04 / METHODOLOGY',
-        qc: '05 / QUALITY & COMPARE',
-        access: '06 / ACCESS',
-        about: '07 / ABOUT BSR'
+        qc: '04 / QUALITY & COMPARE',
+        access: '05 / ACCESS',
+        about: '06 / ABOUT BSR'
       }
     },
     modal: {
@@ -4112,11 +3923,9 @@ window.BSR_I18N = {
       lViewer: 'Interactive 3D Showcase',
       lOverview: 'Open Standards & Formats',
       lTaxonomy: 'C1–C6 Action Taxonomy',
-      lPipeline: 'Standardized Methodology',
-      lSchema: 'Multimodal Representation',
       lQc: 'Quality Assurance',
       lCompare: 'Benchmark Comparison',
-      lLicense: 'CC BY-NC 4.0 / Apache-2.0',
+      lAccess: 'Hugging Face Dataset ↗',
       lHf: 'Official Project Homepage',
       lInquiry: 'Commercial & Custom Inquiry',
       lFeedback: 'Dataset Feedback & Suggestions',
@@ -4132,9 +3941,8 @@ window.BSR_I18N = {
       viewer: '01 实时演示',
       overview: '02 国际标准',
       taxonomy: '03 动作体系',
-      pipeline: '04 方法规范',
-      qc: '05 质量与对比',
-      access: '06 快速接入',
+      qc: '04 质量与对比',
+      access: '05 快速接入',
       ctaHf: '快速接入'
     },
     hero: {
@@ -4147,7 +3955,7 @@ window.BSR_I18N = {
       btnViewer: '检视实时 3D 演示',
       btnCustom: '商业授权与定制合作',
       trust1: '右手 FLU 坐标系 · 国际单位制 (SI)',
-      trust2: '零打包 SMPL .PKL 权重',
+      trust2: 'SHA-256 完整性校验',
       trust3: 'CC BY-NC 4.0 数据 · APACHE-2.0 工具',
       figCaption: '光学动捕与六维力场',
       m1Idx: '/ 01 · 光学运动学',
@@ -4191,7 +3999,7 @@ window.BSR_I18N = {
       c2Title: '国际标准生物力学 C3D（1000 Hz 力台）',
       c2Desc: '遵循行业通用 Type-2 测力台规范的 C3D 文件，整合 100 Hz 三维标记点与原生 1000 Hz 校准模拟波形，可直接接入 ezc3d、OpenSim 与 Visual3D 等工具链。',
       c3Title: '严格对齐 50 Hz SMPL 与 AMASS 兼容 .npz',
-      c3Desc: '提供与 AMASS 兼容的 .npz 及 Parquet 格式，包含全局平移、72 自由度轴角姿态、恒定体型参数及同步足底接触与力学通道，仓库严格零打包任何 .pkl 模型权重。',
+      c3Desc: '提供与 AMASS 兼容的 .npz 及 Parquet 格式，包含全局平移、72 自由度轴角姿态、恒定体型参数及同步足底接触与力学通道。',
       syncKicker: '硬件级同步采集 · 1:10 采样比例',
       syncTitle: '100 Hz 光学运动学与 1000 Hz 六维力精确对齐',
       syncDesc: '1000 Hz 高频六维力采样以 10 倍于光学帧率的分辨率完整记录足跟着地冲击、切向摩擦与重心转移过程，同时坚持足-板独占归因原则，不在共踩测力台上进行人工合成拆解。',
@@ -4223,142 +4031,6 @@ window.BSR_I18N = {
         { code: 'C4', slug: 'C4_terrain/', status: 'upcoming', title: '复杂地形通行', tags: ['上下斜坡', '上下楼梯', '离散不平地形', '硬地-软垫切换'] },
         { code: 'C5', slug: 'C5_perturbation/', status: 'upcoming', title: '外力抗扰恢复', tags: ['多方向推力扰动', '站立抗扰恢复', '行走跨步平衡恢复'] },
         { code: 'C6', slug: 'C6_loco_manipulation/', status: 'upcoming', title: '移动操作与负重', tags: ['双手搬箱行走', '单手提物', '推拉重物', '伴随上肢操作行走'] }
-      ]
-    },
-    pipeline: {
-      kicker: '标准化数据生产方法论',
-      title: '全链路可验证数据处理闭环。',
-      desc: '贯穿同步多模态采集、空间坐标与单位统一、光学异常清理与掩码保真、多格式开放封装、定量物理质检与加密哈希校验全流程。',
-      inLabel: '阶段输入',
-      outLabel: '标准产出',
-      stages: [
-        {
-          num: '01', short: '同步采集',
-          title: '阶段 01 · 硬件同步多模态数据采集',
-          desc: '在统一空间标定体系下，同步采集 100 Hz 50 标记点光学动捕、60 骨骼运动、1000 Hz 六维测力台信号与参考 RGB 视频。',
-          input: '标定光学动捕空间、六维测力台阵列与参考相机',
-          output: '时间严格同步的多模态光学、力学与视频原始流',
-          steps: [
-            { tag: '光学动捕', title: '全身 50 标记点与 60 骨骼捕捉（100 Hz）', desc: '高精度记录全身三维标记点轨迹与完整层级骨骼运动学信息。' },
-            { tag: '六维力学', title: '六维测力台阵列（1000 Hz）', desc: '以 1000 Hz 高采样率完整捕捉三轴地面反作用力与三轴力矩动态。' },
-            { tag: '隐私保护', title: '同步脱敏参考 RGB 视频', desc: '提供经头部模糊处理的参考视频，在兼顾可视化核验的同时保护被试隐私。' }
-          ]
-        },
-        {
-          num: '02', short: '坐标统一',
-          title: '阶段 02 · 统一 FLU 坐标系与国际单位制转换',
-          desc: '将光学轨迹、骨骼姿态、力矢量及压力中心统一配准至右手 FLU 坐标系，并采用国际单位制（SI）进行标准化表达。',
-          input: '多传感器原始坐标流与空间标定参数',
-          output: 'FLU 对齐运动学与板面校准六维力（m, N, N·m）',
-          steps: [
-            { tag: 'FLU 规范', title: '右手 FLU 坐标系标准', desc: '全局统一为 +X 向前、+Y 向左、+Z 向上，骨骼采用父节点相对局部单位四元数。' },
-            { tag: '板面校准', title: '测力台板面力矩归算', desc: '依据标准刚体平行轴定理将六维力矩准确归算至测力台表面（z = 0）。' },
-            { tag: '物理保真', title: '拒绝人为过度平滑与共踩拆解', desc: '保留真实高频接触冲击特性，不对共踩测力台载荷进行合成切分。' }
-          ]
-        },
-        {
-          num: '03', short: '异常清理',
-          title: '阶段 03 · 光学异常清理与非插值掩码保留',
-          desc: '在模型拟合与封装前自动识别瞬态光学飞点与并发标记互换，对缺失样本采用显式掩码标记而不进行合成插值。',
-          input: 'FLU 配准后的 100 Hz 50 标记点光学轨迹',
-          output: '标签一致的标记点轨迹与显式有效性掩码',
-          steps: [
-            { tag: '标签恢复', title: '并发标记互换区间还原', desc: '识别成对标记点的并发跳变并在互换区间内准确恢复解剖学对应关系。' },
-            { tag: '显式掩码', title: '严格非插值缺失标注', desc: '对遮挡或剔除的光学样本以布尔有效性掩码显式标出，杜绝虚构轨迹点。' },
-            { tag: '透明记录', title: '处理统计随包留档', desc: '在各动作配套质量报告中完整记录清理前后的统计信息以供审计。' }
-          ]
-        },
-        {
-          num: '04', short: '多格式封装',
-          title: '阶段 04 · 国际通用多格式开放封装',
-          desc: '同一序列同步封装为 Apache Parquet（LeRobot 风格分片）、AMASS 兼容 SMPL（.npz 与 Parquet）、Type-2 C3D 及 MP4 视频。',
-          input: '清理后的 FLU 运动学、1000 Hz 六维力与参考视频',
-          output: 'Parquet、SMPL/AMASS .npz、Type-2 C3D 与 MP4 数据包',
-          steps: [
-            { tag: 'PARQUET', title: 'Apache Arrow / Parquet 列式存储', desc: '基于可空 Arrow 列高效存储 100 Hz 运动学与 1000 Hz 六维力，适配主流 ML 训练管线。' },
-            { tag: 'AMASS', title: '严格 2:1 对齐 50 Hz SMPL 与 AMASS .npz', desc: '保持同被试恒定体型参数，输出 72 自由度轴角姿态并与足底接触状态逐帧同步。' },
-            { tag: 'C3D', title: '国际标准 Type-2 生物力学 C3D', desc: '封装 100 Hz 三维标记点与 1000 Hz 校准模拟波形，无缝衔接专业生物力学分析软件。' }
-          ]
-        },
-        {
-          num: '05', short: '物理质检',
-          title: '阶段 05 · 多维度定量物理质量验证',
-          desc: '围绕时间同步、运动学连续性、足底接触力学与模型拟合精度开展系统化定量检验，并为每个动作包提供中英双语质检报告。',
-          input: '多模态封装数据包与同步元数据',
-          output: '中英双语质量报告与机读 JSON 审计摘要',
-          steps: [
-            { tag: '接触力学', title: '动力学闭合性与防滑步核验', desc: '量化检验实测垂向地反力与人体惯性的动力学闭合残差、CoP 配准及支撑期足底滑步。' },
-            { tag: '运动学', title: '四元数规范与 SMPL 拟合精度', desc: '校验单位四元数模长、解剖学关节限位、足地穿插及 SMPL 标记重投影误差。' },
-            { tag: '双语报告', title: '透明可复现的质量文档', desc: '各动作包均内置中英文 Markdown 与 JSON 质量摘要，方便研究者按需筛选训练子集。' }
-          ]
-        },
-        {
-          num: '06', short: '校验发布',
-          title: '阶段 06 · 完整性哈希校验与分层合规发布',
-          desc: '随发布包提供全文件 SHA-256 校验清单与清晰的三层开源授权隔离，保障学术研究与企业合规审查透明无忧。',
-          input: '通过验证的多模态数据包与中英文档',
-          output: 'SHA-256 发布清单与分层合规发行版',
-          steps: [
-            { tag: 'SHA-256', title: '全文件加密完整性校验', desc: '通过 RELEASE_MANIFEST.json 提供全部打包文件的 SHA-256 校验值，确保下载与归档一致。' },
-            { tag: '合规隔离', title: '清晰分层知识产权边界', desc: '明确区分 CC BY-NC 4.0 核心数据与 C3D/视频、SMPL 非商业边界（0 .pkl）及 Apache-2.0 工具仓。' },
-            { tag: '隐私治理', title: '负责任数据使用规范', desc: '全流程执行去标识化与视频头部模糊处理，严禁任何针对被试的身份重识别尝试。' }
-          ]
-        }
-      ]
-    },
-    annotations: {
-      kicker: '多模态数据表示体系',
-      title: '运动学、接触力学与标准元数据。',
-      desc: '依据国际机器人与生物力学通用抽象分层组织，涵盖原始三维标记点、六维地反力与力矩、参数化人体模型、任务语义及加密完整性清单。',
-      granularityLbl: '采样率 / 粒度',
-      methodLbl: '遵循国际规范',
-      pathLbl: '标准格式',
-      layers: [
-        {
-          id: '01', name: '光学运动学与层级骨架', short: '100 HZ · 50 标记点 / 60 骨骼',
-          title: '01 · 三维光学标记点与层级人体骨架',
-          desc: '提供 100 Hz 全身 50 个三维标记点坐标及 60 骨骼父节点相对局部单位四元数姿态，统一配准至右手 FLU 坐标系并附带显式有效性掩码。',
-          fields: ['50 标记点三维坐标 (m)', '60 骨骼局部四元数', '全局根位姿 (FLU)', '显式标记与骨骼有效性掩码', '零合成插值'],
-          granularity: '100 Hz 帧级',
-          method: '右手 FLU 坐标系（+X 前，+Y 左，+Z 上）· SI 国际单位',
-          path: 'data_raw_50pt/*.parquet · data_c3d/*.c3d'
-        },
-        {
-          id: '02', name: '六维地面反作用力与压力中心', short: '1000 HZ · 六维测力台阵列',
-          title: '02 · 同步六维地反力、力矩与接触状态',
-          desc: '提供归算至测力台表面的原生 1000 Hz 总力与单脚六维力/力矩，配套支撑状态、压力中心（CoP）、步态相位、摩擦利用比及可空不确定接触标志。',
-          fields: ['1000 Hz 总地反力 (N)', '1000 Hz 单脚六维力/力矩 (N, N·m)', 'Type-2 测力台通道', '支撑与足底 CoP (m)', '支撑/步态与接触模式掩码'],
-          granularity: '1000 Hz 力学波形 + 100 Hz 接触状态',
-          method: '足-板独占归因 · Apache Arrow 可空语义',
-          path: 'data_raw_50pt/*.parquet · data_c3d/*.c3d'
-        },
-        {
-          id: '03', name: 'SMPL 与 AMASS 兼容运动学', short: '50 HZ · 严格 2:1 对齐',
-          title: '03 · 参数化人体模型（AMASS / SMPL）',
-          desc: '与 100 Hz 光学数据严格 2:1 对齐的国际通用人体运动表示，包含全局平移、72 自由度轴角姿态、恒定被试体型参数与同步足底力学通道。',
-          fields: ['全局平移 trans (T, 3)', '轴角姿态 poses (T, 72)', '体型参数 betas (10,)', '同步单脚六维力/力矩', '零打包 .pkl 模型权重'],
-          granularity: '50 Hz 严格 2:1 对齐',
-          method: 'AMASS .npz & Apache Parquet · SMPL / Meshcapade 协议边界',
-          path: 'data_smpl/*.parquet · data_smpl/amass_npz/*.npz'
-        },
-        {
-          id: '04', name: '参考视频与任务语义元数据', short: '同步 MP4 · PARQUET 元数据',
-          title: '04 · 隐私保护参考 RGB 视频与动作语义表',
-          desc: '提供时间对齐的头部打码参考 RGB 视频，以及标准化的 Episode、Task、Subtask 元数据表与通道统计量，便于可视化核验与多任务策略训练。',
-          fields: ['头部模糊参考 RGB (MP4)', '动作大类与标签 (C1–C6)', 'Episode 与子动作索引表', '全通道均值/方差/极值统计', '测力台空间几何定义'],
-          granularity: 'Episode / 子动作级与同步视频流',
-          method: 'LeRobot 风格标准元数据布局（JSON + Parquet）',
-          path: 'videos/*.mp4 · meta/info.json · meta/*.parquet'
-        },
-        {
-          id: '05', name: '质量报告与加密完整性清单', short: '中英双语报告 · SHA-256',
-          title: '05 · 可复现质量审计文档与 SHA-256 清单',
-          desc: '每个动作包均附带中英双语质量报告与机读 JSON 摘要，并配合全仓库 SHA-256 校验清单，确保科研复现与归档分发安全可靠。',
-          fields: ['单动作双语质检报告 (EN / ZH)', '机读 JSON 审计摘要', '全文件 SHA-256 校验清单', '分层授权声明', '负责任使用合规条款'],
-          granularity: '单动作包级与全局仓库级',
-          method: 'SHA-256 完整性校验 · 自动化多维物理审计',
-          path: 'QC_REPORT.md · QC_REPORT-zh.md · RELEASE_MANIFEST.json'
-        }
       ]
     },
     qc: {
@@ -4399,38 +4071,24 @@ window.BSR_I18N = {
       rows: [
         ['同步六维足底地反力与力矩', '✓ 六维测力台 · 1000 Hz 原生', '✗ 仅运动学骨架', '✗ 仅运动学骨架', '✗ 仅运动学骨架', '△ 侧重手臂遥操力'],
         ['物理动力学与防滑步验证', '✓ 动力学闭合与支撑防滑校验', '✗ 视觉 / 语义质检', '✗ 仅光学重建', '✗ 视频姿态估计', '△ 策略级筛选'],
-        ['国际标准生物力学 C3D 支持', '✓ Type-2 C3D（1000 Hz 模拟量）', '✗ BVH / FBX', '✗ 仅 .npz', '✗ 仅 .pkl', '✗ HDF5 / Parquet'],
+        ['国际标准生物力学 C3D 支持', '✓ Type-2 C3D（1000 Hz 模拟量）', '✗ BVH / FBX', '✗ 仅 .npz', '✗ 非 C3D 格式', '✗ HDF5 / Parquet'],
         ['多模态同步交付体系', '✓ 50 点 + SMPL/AMASS + C3D + RGB', '✓ SOMA + 机器人', '△ 仅 SMPL', '△ 仅 SMPL-X', '△ 机器人关节态 + RGB'],
-        ['列式机器学习存储（Parquet）', '✓ LeRobot 风格 Parquet', '✓ HF 审批 (BVH)', '✗ 传统 .npz', '✗ 自定义 .pkl', '✓ HF / 自定义'],
+        ['列式机器学习存储（Parquet）', '✓ LeRobot 风格 Parquet', '✓ HF 审批 (BVH)', '✗ 传统 .npz', '✗ 自定义格式', '✓ HF / 自定义'],
         ['开源授权与商业合作路径', '✓ CC BY-NC 4.0 + Apache-2.0 工具', '△ 仅限学术 / 初创', '✗ 非商业协议', '✗ 仅限学术研究', '△ 平台定制条款'],
         ['加密校验与双语质检报告', '✓ SHA-256 清单 + 中英报告', '△ 元数据日志', '△ MoSh++ 拟合', '✗ 未审计网络源', '△ 平台内部日志']
       ]
     },
     access: {
-      kicker: '快速接入 · 国际通用 PYTHON 生态',
-      title: '使用 PYARROW、NUMPY、EZC3D 与 IMAGEIO 即刻读取。',
-      desc: '全面采用开放标准数据格式，可直接接入 Python 机器学习、强化学习与生物力学分析工具链，并配套清晰的分层知识产权授权边界。',
-      repoHeader: '标准仓库目录结构 · BSR-KINEFORCE/',
-      copyBtn: '复制',
-      copied: '已复制',
-      tabs: {
-        parquet: 'PARQUET',
-        smpl: 'SMPL 50HZ',
-        amass: 'AMASS .NPZ',
-        c3d: 'TYPE-2 C3D',
-        video: '参考视频',
-        bib: 'BIBTEX 引用'
-      },
-      compatTitle: '标准 PYTHON 依赖与生态兼容性',
-      compatBody: '安装国际通用开源依赖：pip install numpy pyarrow pandas ezc3d "imageio[ffmpeg]"。仓库采用面向多模态生物力学扩展的 LeRobot 风格分片 Parquet 布局与可空 Arrow 列，推荐直接使用 pyarrow 或通过薄适配层接入下游机器人框架。',
-      namingTitle: '空间规范与负责任使用声明',
-      namingBody: '全部空间与力学数据均遵循右手 FLU 坐标系（+X 前，+Y 左，+Z 上）及 SI 国际单位制（m, N, N·m）。参考视频已进行头部模糊隐私保护，严禁对任何被试进行身份重识别；请通过 RELEASE_MANIFEST.json 核验文件 SHA-256 完整性。',
-      lic1Title: '核心多模态数据、C3D 与视频',
-      lic1Desc: '光学动捕 Parquet、Type-2 C3D 力学文件、参考视频、元数据与质检报告遵循 CC BY-NC 4.0 协议，面向学术与非商业研究开放；商业使用请联系 contact@bsr-robotics.com 获取书面授权。',
-      lic2Title: 'SMPL 与 AMASS 兼容衍生资产',
-      lic2Desc: '独立存放于 data_smpl/ 目录，仅限非商业研究用途并严格遵守 SMPL / Meshcapade 协议边界，仓库零打包任何官方 .pkl 权重；严禁对被试进行任何身份重识别尝试。',
-      lic3Title: '数据处理与校验工具链',
-      lic3Desc: '数据处理、格式导出与自动化校验脚本在独立代码仓库中遵循 Apache-2.0 开源协议维护，所有发行文件均在 RELEASE_MANIFEST.json 中提供 SHA-256 校验值。'
+      kicker: '快速接入 · HUGGING FACE',
+      titleA: '前往',
+      titleBox: 'HUGGING FACE',
+      titleB: '获取数据集',
+      desc: 'BSR-KINEFORCE 官方多模态数据集已托管至 Hugging Face，点击下方链接即可直接前往数据集仓库浏览文件、文档与下载资源。',
+      cardKicker: '官方数据集仓库',
+      cardTitle: 'BSR-NIMI / BSR-KINEFORCE',
+      cardDesc: '直接访问托管于 Hugging Face 的完整数据集文件、元数据、质量报告与说明文档。',
+      btnLabel: '前往 HUGGING FACE ↗',
+      btnSub: 'https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE'
     },
     cta: {
       kicker: '关于 BSR 佰赛睿 · 机构愿景',
@@ -4447,10 +4105,9 @@ window.BSR_I18N = {
         viewer: '01 / 实时演示',
         overview: '02 / 国际标准',
         taxonomy: '03 / 动作体系',
-        pipeline: '04 / 方法规范',
-        qc: '05 / 质量与对比',
-        access: '06 / 快速接入',
-        about: '07 / 关于 BSR'
+        qc: '04 / 质量与对比',
+        access: '05 / 快速接入',
+        about: '06 / 关于 BSR'
       }
     },
     modal: {
@@ -4486,11 +4143,9 @@ window.BSR_I18N = {
       lViewer: '实时 3D 交互演示',
       lOverview: '国际标准与格式',
       lTaxonomy: 'C1–C6 动作体系',
-      lPipeline: '标准化生产方法',
-      lSchema: '多模态数据表示',
       lQc: '物理质量保障',
       lCompare: '全球基准对比',
-      lLicense: 'CC BY-NC 4.0 / Apache-2.0',
+      lAccess: 'Hugging Face 数据集 ↗',
       lHf: '官方项目主页',
       lInquiry: '商业授权与定制咨询',
       lFeedback: '数据集建议与问题反馈',
@@ -4515,68 +4170,7 @@ window.BSR_I18N = {
   const state = {
     lang: 'en',
     taxonomyVer: 'all',
-    activeStage: 0,
-    activeLayer: 0,
-    activeCode: 'parquet',
     fullscreen: false
-  };
-
-  const CODE_SNIPPETS = {
-    parquet: `# Load 100 Hz Optical Mocap + 1000 Hz 6-Axis Force (Apache Parquet)
-import numpy as np
-import pyarrow.parquet as pq
-
-tbl = pq.read_table("C1_locomotion/<action>/data_raw_50pt/chunk-000/file-000.parquet")
-df = tbl.to_pandas()
-print(df[["episode_index", "frame_index", "timestamp", "l1.contact_mode", "l1.shared_plate_flag"]].head())
-
-# 1000 Hz net ground reaction force (N) in right-handed FLU coordinates; NaN = missing sample
-grf_1000hz = tbl["observation.ft_total_grf_1000hz"].combine_chunks().values.to_numpy(zero_copy_only=False).reshape(-1, 3)
-grf_valid  = np.asarray(tbl["observation.ft_total_grf_1000hz_valid"].to_pylist(), dtype=bool).reshape(-1)`,
-
-    smpl: `# Load Synchronized 50 Hz SMPL Parquet (Exact 2:1 Aligned)
-import pyarrow.parquet as pq
-
-tbl_smpl = pq.read_table("C1_locomotion/<action>/data_smpl/chunk-000/file-000.parquet")
-print(tbl_smpl.schema)
-
-# Select frames with valid complete-step left-foot force while respecting nullable unknown flags
-smpl = tbl_smpl.to_pandas()
-eligible_left = (~smpl["l1.unknown_left"]) & smpl["l1.step_force_valid_left"]`,
-
-    amass: `# Load AMASS-Compatible .npz (Global FLU Coordinates, SI Units)
-import numpy as np
-
-amass = np.load("C1_locomotion/<action>/data_smpl/amass_npz/<trial>.npz")
-trans   = amass["trans"]     # (T, 3) global root translation (m, FLU)
-poses   = amass["poses"]     # (T, 72) axis-angle joint poses
-betas   = amass["betas"]     # (10,) consistent subject shape parameters
-ft_left = amass["ft_left"]   # (T, 6) synchronized exclusive-plate foot GRF/GRM`,
-
-    c3d: `# Load Standard Biomechanics Type-2 C3D (100 Hz Markers + 1000 Hz x 40 Platforms)
-import ezc3d
-
-c3d = ezc3d.c3d("C1_locomotion/<action>/data_c3d/<trial>.c3d", extract_forceplat_data=True)
-points_mm = c3d["data"]["points"]      # (4, 50, T) 3D marker coordinates (mm @ 100 Hz)
-platforms = c3d["data"]["platform"]    # 40 Type-2 force platforms @ 1000 Hz (z = 0 surface)
-print(platforms[0]["force"].shape, platforms[0]["center_of_pressure"].shape)`,
-
-    video: `# Load Synchronized Head-Blurred Reference RGB Video
-import imageio.v3 as iio
-
-path = "C1_locomotion/<action>/videos/observation.images.ref_cam/chunk-000/file-000.mp4"
-meta = iio.immeta(path)
-frame0 = iio.imread(path, index=0)
-print(frame0.shape, meta)`,
-
-    bib: `@dataset{bsr_kineforce_2026,
-  author    = {{BSR Intelligence Technology Company, Ltd.}},
-  title     = {{BSR-KINEFORCE}: Humanoid Mocap, 6D Foot Force \\& Synchronized Video Dataset},
-  year      = {2026},
-  publisher = {BSR Intelligence Technology Company, Ltd.},
-  url       = {https://257687572qq-dev.github.io/bsr-kineforce-demo/},
-  note      = {License: CC BY-NC 4.0}
-}`
   };
 
   function getDict() {
@@ -4906,16 +4500,12 @@ print(frame0.shape, meta)`,
     if (fsLbl) fsLbl.textContent = state.fullscreen ? dict.viewer.btnExitFullscreen : dict.viewer.btnFullscreen;
 
     renderTaxonomy();
-    renderPipeline();
-    renderAnnotations();
     renderQcTable();
     renderCompareTable();
-    renderAccessNotes();
-    renderCode();
     updateScrollSpy();
   }
 
-  const SECTION_IDS = ['viewer', 'overview', 'taxonomy', 'pipeline', 'qc', 'access', 'about'];
+  const SECTION_IDS = ['viewer', 'overview', 'taxonomy', 'qc', 'access', 'about'];
 
   function updateScrollSpy() {
     const navLinks = document.querySelectorAll('.nav-links .nav-link');
@@ -5032,8 +4622,9 @@ print(frame0.shape, meta)`,
         '- Coordinate & Unit Standard: Right-handed FLU (+X Forward, +Y Left, +Z Up), SI units (m, N, N·m)',
         '- Action Taxonomy: C1 Locomotion (Available), C2 Transition, C3 Agility, C4 Terrain, C5 Perturbation, C6 Loco-Manipulation',
         '- Open Standards: Apache Parquet (LeRobot-style layout), AMASS .npz, Type-2 C3D, SHA-256 release manifest',
-        '- Layered License: CC BY-NC 4.0 (core data, C3D, video, metadata), CC BY-NC 4.0 + SMPL / Meshcapade (data_smpl/, 0 .pkl),',
+        '- Layered License: CC BY-NC 4.0 (core data, C3D, video, metadata), CC BY-NC 4.0 + SMPL / Meshcapade (data_smpl/),',
         '  Apache-2.0 (processing & verification scripts in separate code repository)',
+        '- Hugging Face: https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE',
         '- Acknowledgments: FZMotion (https://ymate3d.com/) & NBIT FP (http://www.nbit6d.com/)'
       ].join('\n');
       const blob = new Blob([txt], { type: 'text/markdown;charset=utf-8' });

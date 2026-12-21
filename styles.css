@@ -281,6 +281,7 @@ html[lang="zh-CN"] .display-h2 {
   line-height: 1.72;
   letter-spacing: -0.005em;
   color: var(--text-secondary);
+  text-align: left;
 }
 
 html[lang="zh-CN"] .lead-copy,
@@ -294,6 +295,7 @@ html[lang="zh-CN"] .body-copy {
   font-weight: 400;
   line-height: 1.62;
   color: var(--text-secondary);
+  text-align: left;
 }
 
 .mono-meta {
@@ -833,7 +835,7 @@ html[lang="zh-CN"] .body-copy {
   grid-column: 8 / 13;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 14px;
 }
 
@@ -1906,6 +1908,48 @@ thead .col-ours {
 }
 .license-cell:last-child { border-right: none; }
 
+.access-hf-box {
+  border: 1px solid var(--line-mid);
+  background: var(--bg-surface-1);
+  padding: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  position: relative;
+}
+
+.access-hf-info {
+  max-width: 680px;
+  text-align: left;
+}
+
+.access-hf-url {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-line);
+  word-break: break-all;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.access-hf-url:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent-hover);
+}
+
+.access-hf-actions {
+  flex-shrink: 0;
+}
+
+.access-hf-actions .cta-block {
+  min-width: 300px;
+}
+
 /* ==========================================================================
    BAND 08 (CHARCOAL): ENTERPRISE CTA & MONUMENTAL EDITORIAL FOOTER
    ========================================================================== */
@@ -2190,6 +2234,8 @@ thead .col-ours {
   .pipe-rail { grid-template-columns: repeat(2, 1fr); }
   .workbench-viewport { height: 600px; }
   .floating-dock { display: none; }
+  .access-hf-box { padding: 24px; }
+  .access-hf-actions, .access-hf-actions .cta-block { width: 100%; min-width: 0; }
 }
 
 .contact-email-row {

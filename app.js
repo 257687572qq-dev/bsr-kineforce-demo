@@ -10,68 +10,7 @@
   const state = {
     lang: 'en',
     taxonomyVer: 'all',
-    activeStage: 0,
-    activeLayer: 0,
-    activeCode: 'parquet',
     fullscreen: false
-  };
-
-  const CODE_SNIPPETS = {
-    parquet: `# Load 100 Hz Optical Mocap + 1000 Hz 6-Axis Force (Apache Parquet)
-import numpy as np
-import pyarrow.parquet as pq
-
-tbl = pq.read_table("C1_locomotion/<action>/data_raw_50pt/chunk-000/file-000.parquet")
-df = tbl.to_pandas()
-print(df[["episode_index", "frame_index", "timestamp", "l1.contact_mode", "l1.shared_plate_flag"]].head())
-
-# 1000 Hz net ground reaction force (N) in right-handed FLU coordinates; NaN = missing sample
-grf_1000hz = tbl["observation.ft_total_grf_1000hz"].combine_chunks().values.to_numpy(zero_copy_only=False).reshape(-1, 3)
-grf_valid  = np.asarray(tbl["observation.ft_total_grf_1000hz_valid"].to_pylist(), dtype=bool).reshape(-1)`,
-
-    smpl: `# Load Synchronized 50 Hz SMPL Parquet (Exact 2:1 Aligned)
-import pyarrow.parquet as pq
-
-tbl_smpl = pq.read_table("C1_locomotion/<action>/data_smpl/chunk-000/file-000.parquet")
-print(tbl_smpl.schema)
-
-# Select frames with valid complete-step left-foot force while respecting nullable unknown flags
-smpl = tbl_smpl.to_pandas()
-eligible_left = (~smpl["l1.unknown_left"]) & smpl["l1.step_force_valid_left"]`,
-
-    amass: `# Load AMASS-Compatible .npz (Global FLU Coordinates, SI Units)
-import numpy as np
-
-amass = np.load("C1_locomotion/<action>/data_smpl/amass_npz/<trial>.npz")
-trans   = amass["trans"]     # (T, 3) global root translation (m, FLU)
-poses   = amass["poses"]     # (T, 72) axis-angle joint poses
-betas   = amass["betas"]     # (10,) consistent subject shape parameters
-ft_left = amass["ft_left"]   # (T, 6) synchronized exclusive-plate foot GRF/GRM`,
-
-    c3d: `# Load Standard Biomechanics Type-2 C3D (100 Hz Markers + 1000 Hz x 40 Platforms)
-import ezc3d
-
-c3d = ezc3d.c3d("C1_locomotion/<action>/data_c3d/<trial>.c3d", extract_forceplat_data=True)
-points_mm = c3d["data"]["points"]      # (4, 50, T) 3D marker coordinates (mm @ 100 Hz)
-platforms = c3d["data"]["platform"]    # 40 Type-2 force platforms @ 1000 Hz (z = 0 surface)
-print(platforms[0]["force"].shape, platforms[0]["center_of_pressure"].shape)`,
-
-    video: `# Load Synchronized Head-Blurred Reference RGB Video
-import imageio.v3 as iio
-
-path = "C1_locomotion/<action>/videos/observation.images.ref_cam/chunk-000/file-000.mp4"
-meta = iio.immeta(path)
-frame0 = iio.imread(path, index=0)
-print(frame0.shape, meta)`,
-
-    bib: `@dataset{bsr_kineforce_2026,
-  author    = {{BSR Intelligence Technology Company, Ltd.}},
-  title     = {{BSR-KINEFORCE}: Humanoid Mocap, 6D Foot Force \\& Synchronized Video Dataset},
-  year      = {2026},
-  publisher = {BSR Intelligence Technology Company, Ltd.},
-  url       = {https://257687572qq-dev.github.io/bsr-kineforce-demo/},
-  note      = {License: CC BY-NC 4.0}
-}`
   };
 
   function getDict() {
@@ -401,16 +340,12 @@ print(frame0.shape, meta)`,
     if (fsLbl) fsLbl.textContent = state.fullscreen ? dict.viewer.btnExitFullscreen : dict.viewer.btnFullscreen;
 
     renderTaxonomy();
-    renderPipeline();
-    renderAnnotations();
     renderQcTable();
     renderCompareTable();
-    renderAccessNotes();
-    renderCode();
     updateScrollSpy();
   }
 
-  const SECTION_IDS = ['viewer', 'overview', 'taxonomy', 'pipeline', 'qc', 'access', 'about'];
+  const SECTION_IDS = ['viewer', 'overview', 'taxonomy', 'qc', 'access', 'about'];
 
   function updateScrollSpy() {
     const navLinks = document.querySelectorAll('.nav-links .nav-link');
@@ -527,8 +462,9 @@ print(frame0.shape, meta)`,
         '- Coordinate & Unit Standard: Right-handed FLU (+X Forward, +Y Left, +Z Up), SI units (m, N, N·m)',
         '- Action Taxonomy: C1 Locomotion (Available), C2 Transition, C3 Agility, C4 Terrain, C5 Perturbation, C6 Loco-Manipulation',
         '- Open Standards: Apache Parquet (LeRobot-style layout), AMASS .npz, Type-2 C3D, SHA-256 release manifest',
-        '- Layered License: CC BY-NC 4.0 (core data, C3D, video, metadata), CC BY-NC 4.0 + SMPL / Meshcapade (data_smpl/, 0 .pkl),',
+        '- Layered License: CC BY-NC 4.0 (core data, C3D, video, metadata), CC BY-NC 4.0 + SMPL / Meshcapade (data_smpl/),',
         '  Apache-2.0 (processing & verification scripts in separate code repository)',
+        '- Hugging Face: https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE',
         '- Acknowledgments: FZMotion (https://ymate3d.com/) & NBIT FP (http://www.nbit6d.com/)'
       ].join('\n');
       const blob = new Blob([txt], { type: 'text/markdown;charset=utf-8' });

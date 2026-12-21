@@ -6,7 +6,7 @@
    Core Grammar:
    - Strict 0px rectilinear architecture (zero generic rounded SaaS cards)
    - Pure #000000 void alternating with matte industrial charcoal (#2b2c2d) bands
-   - Single high-voltage instrumentation accent (#c2e922 / #c3ed00) — zero rainbow noise
+   - Single high-voltage instrumentation accent (#0071e3 / #c3ed00) — zero rainbow noise
    - Regular (400) oversized geometric display typography + crisp 11px uppercase mono
    - 12-column asymmetric Swiss editorial grid with fading 1px hairlines & fiducial marks
    - Physical spring overshoot easing (0.472s, ~3.5% overshoot) & underline-flood CTAs
@@ -81,7 +81,7 @@
   --fiducial: #525252;
 
   /* Single Disciplined Instrumentation Accent (Chartreuse / Optical Lime) */
-  --accent: #c2e922;
+  --accent: #0071e3;
   --accent-solid: #c3ed00;
   --accent-hover: #d9ff3c;
   --accent-dim: rgba(194, 233, 34, 0.16);

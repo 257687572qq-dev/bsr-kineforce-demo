@@ -5,7 +5,7 @@
 
 window.BSR_I18N = {
   en: {
-    pageTitle: 'BSR-KINEFORCE — Multimodal Humanoid Motion Capture & 6D Force Dataset | BSR Intelligence',
+    pageTitle: 'BSR-KINEFORCE',
     nav: {
       viewer: '01 Showcase',
       overview: '02 Standards',
@@ -19,7 +19,7 @@ window.BSR_I18N = {
       pill: 'BSR-KINEFORCE · CC BY-NC 4.0',
       titleBox: 'Physics-Grounded',
       titleLine2: 'Multimodal Motion Dataset',
-      subtitle: 'BSR-KINEFORCE provides temporally synchronized 100 Hz optical motion capture, 1000 Hz six-axis ground reaction forces and moments, AMASS-compatible SMPL kinematics, Type-2 C3D biomechanics data, and privacy-protected reference RGB video, supporting whole-body control training, reinforcement learning, and biomechanical analysis.',
+      subtitle: 'BSR-KINEFORCE provides temporally synchronized 100 Hz optical motion capture, 1000 Hz six-axis ground reaction forces and moments, AMASS-compatible SMPL kinematics, Type-2 C3D biomechanics data, and privacy-protected reference RGB video, supporting embodied robot training and evaluation as well as biomechanical analysis.',
       btnDownload: 'EXPLORE DATA & QUICK START',
       btnDownloadSub: 'Apache Parquet · AMASS .npz · Type-2 C3D · MP4',
       btnViewer: 'INTERACTIVE 3D SHOWCASE',
@@ -27,7 +27,7 @@ window.BSR_I18N = {
       trust1: 'RIGHT-HANDED FLU · SI UNITS',
       trust2: 'ZERO BUNDLED SMPL .PKL',
       trust3: 'CC BY-NC 4.0 · APACHE-2.0 TOOLS',
-      figCaption: '38K LASER POINTS · MOCAP & 6D FORCE',
+      figCaption: 'MOCAP & 6D FORCE',
       m1Idx: '/ 01 · OPTICAL KINEMATICS',
       m1Val: '50 MARKERS · 100 HZ',
       m1Lbl: 'Full-Body Optical Capture, 60-Bone Skeleton & 50 Hz SMPL',
@@ -42,12 +42,12 @@ window.BSR_I18N = {
       m4Lbl: 'Academic Research Core · Commercial Authorization Available'
     },
     viewer: {
-      kicker: 'INTERACTIVE MULTIMODAL SHOWCASE · SYNCHRONIZED 3D REPLAY',
-      titleA: 'INSPECT',
-      titleBox: '6D CONTACT DYNAMICS',
-      titleB: 'IN REAL TIME.',
-      desc: 'Real-time synchronized playback pairing full-body optical kinematics with 40-plate cross-array force activation and 6-axis ground reaction force and moment traces. Move cursor over the 3D viewport for subtle perspective sway.',
-      sampleLabel: 'INTERACTIVE PREVIEW // BIPEDAL LOCOMOTION · 40-PLATE 6D FORCE & MOMENT SYNC',
+      kicker: 'SYNCHRONIZED MULTIMODAL DATA PLAYBACK',
+      titleA: 'SYNCHRONIZED',
+      titleBox: 'MULTIMODAL DATA',
+      titleB: '3D REPLAY.',
+      desc: 'Pre-rendered synchronized replay of full-body optical kinematics, 40-plate cross-array force activation, 6-axis ground reaction force and moment traces, and head-blurred reference RGB video — all locked to a single timeline.',
+      sampleLabel: 'SYNCHRONIZED REPLAY // BIPEDAL LOCOMOTION · 40-PLATE 6D FORCE, MOMENT & RGB SYNC',
       btnFullscreen: 'FULLSCREEN',
       btnExitFullscreen: 'EXIT FULLSCREEN',
       wb1k: 'FORCE-PLATE ARRAY',
@@ -202,7 +202,7 @@ window.BSR_I18N = {
           path: 'data_raw_50pt/*.parquet · data_c3d/*.c3d'
         },
         {
-          id: '02', name: '6-Axis Ground Reaction Force & CoP', short: '1000 HZ · 40-PLATE ARRAY',
+          id: '02', name: '6-Axis Ground Reaction Force & CoP', short: '1000 HZ · 6-AXIS FORCE PLATES',
           title: '02 · Synchronized 6-Axis GRF, Moments & Contact States',
           desc: 'Native 1000 Hz net and per-foot 3D forces and moments calibrated to the plate surface, paired with stance indicators, support center of pressure (CoP), gait phase, friction ratio, and nullable uncertainty flags.',
           fields: ['1000 Hz Net GRF (N)', '1000 Hz Per-Foot 6D Wrench (N, N·m)', 'Type-2 Force Platforms', 'Support & Foot CoP (m)', 'Stance, Gait & Contact Mode Masks'],
@@ -315,7 +315,7 @@ window.BSR_I18N = {
       titleBox: 'Physical Ground-Truth Data',
       titleA: '& Evaluation Infrastructure',
       titleB: 'for Physical AI.',
-      desc: 'BSR Intelligence develops high-fidelity physical measurement datasets and quantitative evaluation systems advancing motion capabilities in humanoid robotics, whole-body control, and biomechanics.',
+      desc: 'BSR Intelligence develops physics-grounded multimodal datasets and quantitative evaluation infrastructure to advance motion capabilities in Physical AI and biomechanics.',
       btnPrimary: 'REQUEST AUTHORIZATION OR CUSTOM DATA',
       btnPrimarySub: 'contact@bsr-robotics.com · BSR-KINEFORCE',
       btnSecondary: 'EXPORT TECHNICAL OVERVIEW (.MD)'
@@ -336,7 +336,7 @@ window.BSR_I18N = {
       nameLbl: 'Name / Role',
       namePh: 'e.g., Dr. Alex Chen — Robotics Research Lead',
       orgLbl: 'Organization / Company',
-      orgPh: 'e.g., Embodied AI Robotics Lab',
+      orgPh: 'e.g., Robotics Lab / Co., Ltd.',
       emailLbl: 'Work Email',
       emailPh: 'name@company.com',
       scopeLbl: 'Primary Interest',
@@ -375,7 +375,7 @@ window.BSR_I18N = {
   },
 
   zh: {
-    pageTitle: 'BSR-KINEFORCE — 人形机器人多模态光学动捕与六维力数据集 | 南京佰赛睿智能科技',
+    pageTitle: 'BSR-KINEFORCE',
     nav: {
       viewer: '01 实时演示',
       overview: '02 国际标准',
@@ -389,7 +389,7 @@ window.BSR_I18N = {
       pill: 'BSR-KINEFORCE · CC BY-NC 4.0',
       titleBox: '面向物理真值的',
       titleLine2: '多模态运动数据集',
-      subtitle: 'BSR-KINEFORCE 同步提供 100 Hz 光学动作捕捉、1000 Hz 六维地面反作用力与力矩、AMASS 兼容 SMPL 运动学、Type-2 C3D 生物力学数据，以及隐私保护参考 RGB 视频，支持全身运控训练、强化学习与生物力学分析。',
+      subtitle: 'BSR-KINEFORCE 同步提供 100 Hz 光学动作捕捉、1000 Hz 六维地面反作用力与力矩、AMASS 兼容 SMPL 运动学、Type-2 C3D 生物力学数据，以及隐私保护参考 RGB 视频，支持具身机器人训练与评测以及生物力学分析。',
       btnDownload: '浏览数据规范与快速接入',
       btnDownloadSub: 'Apache Parquet · AMASS .npz · Type-2 C3D · MP4',
       btnViewer: '检视实时 3D 演示',
@@ -397,7 +397,7 @@ window.BSR_I18N = {
       trust1: '右手 FLU 坐标系 · 国际单位制 (SI)',
       trust2: '零打包 SMPL .PKL 权重',
       trust3: 'CC BY-NC 4.0 数据 · APACHE-2.0 工具',
-      figCaption: '38,000 3D 激光点云 · 光学动捕与六维力场',
+      figCaption: '光学动捕与六维力场',
       m1Idx: '/ 01 · 光学运动学',
       m1Val: '50 标记点 · 100 HZ',
       m1Lbl: '全身光学动捕、60 骨骼层级骨架与 50 Hz 拟合 SMPL',
@@ -412,12 +412,12 @@ window.BSR_I18N = {
       m4Lbl: '学术与非商业研究开放 · 支持商业书面授权合作'
     },
     viewer: {
-      kicker: '多模态实时交互演示 · 同步三维回放',
-      titleA: '实时检视',
-      titleBox: '六维接触动力学',
-      titleB: '与全身运动。',
-      desc: '同步演示全身光学骨架运动、40 块十字测力台踩踏激活热力与六维地面反作用力/力矩动态波形。鼠标轻移至左侧 3D 视口即可柔和晃动视角。',
-      sampleLabel: '实时演示 // 双足移动全身运动学 · 40 块力台六维力与力矩同步',
+      kicker: '同步多模态数据回放',
+      titleA: '同步三维回放',
+      titleBox: '多模态数据',
+      titleB: '与六维力学。',
+      desc: '同步回放全身光学骨架运动、40 块十字测力台激活热力、六维地面反作用力与力矩波形，以及经头部隐私模糊处理的参考 RGB 视频——全模态严格锁定于同一时间轴。',
+      sampleLabel: '同步回放 // 双足移动全身运动学 · 40 块力台六维力、力矩与参考视频同步',
       btnFullscreen: '全屏展开',
       btnExitFullscreen: '退出全屏',
       wb1k: '测力台阵列规格',
@@ -685,7 +685,7 @@ window.BSR_I18N = {
       titleBox: '物理真值数据',
       titleA: '与评测基础设施',
       titleB: '面向 Physical AI。',
-      desc: '南京佰赛睿智能科技有限公司致力于构建高精度物理真值数据与量化评测体系，推动人形机器人运动能力、全身运控与生物力学发展。',
+      desc: '南京佰赛睿智能科技有限公司致力于构建物理可信的多模态数据集与量化评测基础设施，推动 Physical AI 与生物力学领域的运动能力发展。',
       btnPrimary: '申请商业授权或定制采集',
       btnPrimarySub: 'contact@bsr-robotics.com · BSR-KINEFORCE',
       btnSecondary: '导出技术概览 (.MD)'
@@ -706,7 +706,7 @@ window.BSR_I18N = {
       nameLbl: '您的姓名 / 职位',
       namePh: '例如：张工 — 机器人算法研发负责人',
       orgLbl: '机构 / 企业名称',
-      orgPh: '例如：某某具身智能科技有限公司',
+      orgPh: '例如：某某智能科技有限公司',
       emailLbl: '工作邮箱',
       emailPh: 'name@company.com',
       scopeLbl: '主要合作方向',

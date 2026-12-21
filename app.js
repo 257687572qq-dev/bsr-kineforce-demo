@@ -518,7 +518,7 @@ print(frame0.shape, meta)`,
 
     document.getElementById('btnExportSpec')?.addEventListener('click', () => {
       const txt = [
-        '# BSR-KINEFORCE — Multimodal Humanoid Motion Capture & 6D Force Dataset',
+        '# BSR-KINEFORCE — Physics-Grounded Multimodal Motion Dataset',
         'BSR Intelligence Technology Company, Ltd. | 南京佰赛睿智能科技有限公司',
         'Homepage: https://257687572qq-dev.github.io/bsr-kineforce-demo/ | Contact: contact@bsr-robotics.com',
         '',

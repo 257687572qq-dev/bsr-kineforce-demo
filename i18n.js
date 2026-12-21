@@ -344,11 +344,13 @@ window.BSR_I18N = {
       opt2: 'Upcoming Categories (C2–C6) & Dataset Expansion',
       opt3: 'Custom Optical Motion Capture & 6-Axis Force Acquisition',
       opt4: 'Privacy, Takedown & Compliance Inquiry',
+      opt5: 'Dataset Feedback, Errata & Suggestions',
       notesLbl: 'Technical Requirements (Optional)',
       notesPh: 'Intended deployment, action categories (C1–C6), format requirements (Parquet / AMASS / C3D), or custom capture setup...',
       submit: 'SUBMIT INQUIRY',
       cancel: 'CANCEL',
-      successToast: 'INQUIRY STAGED LOCALLY — CONTACT@BSR-ROBOTICS.COM'
+      successToast: 'INQUIRY STAGED LOCALLY — CONTACT@BSR-ROBOTICS.COM',
+      emailCopiedToast: 'COPIED EMAIL: CONTACT@BSR-ROBOTICS.COM'
     },
     footer: {
       ackText: 'Acknowledgments: We gratefully acknowledge the hardware and technical support provided by FZMotion (optical motion capture system) and NBIT FP (6-axis force plate array) in enabling synchronized multi-modal data acquisition.',
@@ -369,6 +371,8 @@ window.BSR_I18N = {
       lLicense: 'CC BY-NC 4.0 / Apache-2.0',
       lHf: 'Official Project Homepage',
       lInquiry: 'Commercial & Custom Inquiry',
+      lFeedback: 'Dataset Feedback & Suggestions',
+      copyEmail: 'COPY',
       lLocation: 'Nanjing, Jiangsu, China',
       copyright: '© 2026 BSR Intelligence Technology Company, Ltd. (南京佰赛睿智能科技有限公司). License: CC BY-NC 4.0.'
     }
@@ -714,11 +718,13 @@ window.BSR_I18N = {
       opt2: '了解 C2–C6 后续动作大类与数据集扩展计划',
       opt3: '定制同步光学动捕与六维测力台专项采集',
       opt4: '隐私保护、下架处理与合规审查对接',
+      opt5: '数据集建议、问题纠错与使用反馈',
       notesLbl: '具体技术需求（选填）',
       notesPh: '预期应用场景、所需动作大类（C1–C6）、数据格式需求（Parquet / AMASS / C3D）或定制采集工况...',
       submit: '提交咨询意向',
       cancel: '取消',
-      successToast: '咨询意向已在本地暂存 — 欢迎同步致信 contact@bsr-robotics.com'
+      successToast: '咨询意向已在本地暂存 — 欢迎同步致信 contact@bsr-robotics.com',
+      emailCopiedToast: '已复制联系邮箱：contact@bsr-robotics.com'
     },
     footer: {
       ackText: '致谢：衷心感谢 FZMotion（光学动作捕捉系统）与 NBIT FP（六维测力台阵列）在同步多模态数据采集中提供的硬件与技术支持。',
@@ -739,6 +745,8 @@ window.BSR_I18N = {
       lLicense: 'CC BY-NC 4.0 / Apache-2.0',
       lHf: '官方项目主页',
       lInquiry: '商业授权与定制咨询',
+      lFeedback: '数据集建议与问题反馈',
+      copyEmail: '复制',
       lLocation: '中国 · 江苏省南京市',
       copyright: '© 2026 南京佰赛睿智能科技有限公司 (BSR Intelligence Technology Company, Ltd.). 协议：CC BY-NC 4.0。'
     }

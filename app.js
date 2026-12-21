@@ -314,6 +314,13 @@
     if (el) el.textContent = CODE_SNIPPETS[state.activeCode] || CODE_SNIPPETS.parquet;
   }
 
+  function postToViewer(msg) {
+    const f = document.getElementById('lrtsFrame');
+    if (f && f.contentWindow) {
+      try { f.contentWindow.postMessage(msg, '*'); } catch (_) {}
+    }
+  }
+
   function applyLanguage(lang) {
     state.lang = lang;
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
@@ -344,6 +351,7 @@
     renderTaxonomy();
     renderQcTable();
     updateScrollSpy();
+    postToViewer({ type: 'bsr-set-lang', lang });
   }
 
   const SECTION_IDS = ['viewer', 'overview', 'taxonomy', 'qc', 'access', 'about'];
@@ -408,6 +416,26 @@
     }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const vFrame = document.getElementById('lrtsFrame');
+    if (vFrame) {
+      let viewerInView = true;
+      const syncViewerActive = () => postToViewer(viewerInView && !document.hidden);
+      vFrame.addEventListener('load', () => {
+        postToViewer({ type: 'bsr-set-lang', lang: state.lang });
+        syncViewerActive();
+      });
+      if ('IntersectionObserver' in window) {
+        const vObs = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            viewerInView = !!en.isIntersecting;
+            syncViewerActive();
+          });
+        }, { threshold: 0.05 });
+        vObs.observe(vFrame);
+      }
+      document.addEventListener('visibilitychange', syncViewerActive);
+    }
   }
 
   function initEvents() {
@@ -456,7 +484,7 @@
       const txt = [
         '# BSR-KINEFORCE — Physics-Grounded Multimodal Motion Dataset',
         'BSR Intelligence Technology Company, Ltd. | 南京佰赛睿智能科技有限公司',
-        'Homepage: https://257687572qq-dev.github.io/bsr-kineforce-demo/ | Contact: contact@bsr-robotics.com',
+        'Homepage: https://homepage.bsr-robotics.com | Contact: contact@bsr-robotics.com',
         '',
         '- Modalities: 100 Hz 50-marker optical motion capture & 60-bone skeleton, 1000 Hz 6-axis force plates (GRF/GRM),',
         '  50 Hz synchronized SMPL / AMASS .npz, Type-2 C3D biomechanics files, and head-blurred reference RGB video (MP4)',

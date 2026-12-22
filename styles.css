@@ -3393,3 +3393,66 @@ html {
   padding-top: 4px !important;
   padding-bottom: 44px !important;
 }
+
+/* === 14-ITEM DETAIL & LAYOUT POLISH PASS === */
+@media (min-width: 1120px) {
+  .hero .lead-copy {
+    max-width: 660px !important;
+  }
+  .hero .hero-sub-list li {
+    white-space: nowrap;
+  }
+}
+.hero-cta-row .cta-block {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  min-height: 54px !important;
+  padding: 15px 34px !important;
+}
+.tel-val {
+  text-transform: none !important;
+  line-height: 1.15 !important;
+}
+.dv-strip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  height: auto !important;
+  min-height: 32px !important;
+  margin-top: 18px !important;
+}
+.dv-seg {
+  flex: 1 0 auto !important;
+  min-width: max-content !important;
+  text-transform: none !important;
+  border-radius: 7px !important;
+  padding: 7px 6px !important;
+  font-size: 9.8px !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+}
+.dv-foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(15, 35, 66, 0.08);
+  text-transform: none !important;
+}
+.qc-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .dv-strip {
+    flex-wrap: wrap !important;
+  }
+  .dv-seg {
+    flex: 1 1 calc(50% - 4px) !important;
+  }
+}

@@ -18,17 +18,17 @@ window.BSR_I18N = {
       pill: 'BSR-KINEFORCE',
       titleBox: 'Multimodal Motion<br />Dataset with',
       titleLine2: 'Physical Ground Truth',
-      subtitle: 'BSR-KINEFORCE provides temporally synchronized multimodal data, including:<ul class="hero-sub-list"><li>100 Hz optical motion capture data</li><li>1000 Hz six-axis ground reaction wrenches (3D force and 3D torque)</li><li>AMASS-compatible SMPL kinematics</li><li>Biomechanics data in Type-2 C3D format</li><li>Privacy-preserving RGB reference videos</li></ul>The dataset supports training and evaluation of embodied AI systems, as well as biomechanical analysis.',
+      subtitle: 'BSR-KINEFORCE provides temporally synchronized multimodal data, including:<ul class="hero-sub-list"><li>100 Hz optical motion capture data</li><li>1000 Hz six-axis ground reaction wrenches (force and torque)</li><li>AMASS-compatible SMPL kinematics</li><li>Biomechanics data in Type-2 C3D format</li><li>Privacy-preserving RGB reference videos</li></ul>The dataset supports training and evaluation of embodied AI systems, as well as biomechanical analysis.',
       btnDownload: 'EXPLORE DATA & QUICK START',
-      btnDownloadSub: 'Apache Parquet · AMASS .npz · Type-2 C3D · MP4',
+      btnDownloadSub: 'Apache Parquet · AMASS NPZ · Type-2 C3D · MP4',
       btnViewer: 'INTERACTIVE 3D DEMO',
       btnCustom: 'LICENSING & PARTNERSHIP',
       figCaption: 'MOCAP & 6D FORCE',
       m1Idx: '/ 01 · Motion Capture',
-      m1Val: '50 MARKERS · 100 HZ',
+      m1Val: '50 MARKERS<br />100 Hz',
       m1Lbl: 'Full-Body Optical Capture, 60-Bone Skeleton and 50 Hz SMPL',
       m2Idx: '/ 02 · Ground Reaction Wrenches',
-      m2Val: 'FORCE PLATES · 1000 HZ',
+      m2Val: 'FORCE PLATES<br />1000 Hz',
       m2Lbl: 'Synchronized 6-Axis Ground Reaction Force and Moment',
       m3Idx: '/ 03 · Data Formats',
       m3Val: 'PARQUET · AMASS · C3D',
@@ -57,8 +57,8 @@ window.BSR_I18N = {
     },
     trinity: {
       kicker: 'UNIVERSAL DATA STANDARDS · MULTI-FORMAT DELIVERY',
-      titleA: 'Aligned with Global',
-      titleBox: 'Robotics & Biomechanics Standards',
+      titleA: 'Aligned with',
+      titleBox: 'Global Robotics &<br />Biomechanics Standards',
       desc: 'All sequences use a consistent right-handed FLU (Forward–Left–Up) coordinate system and SI units across widely adopted robotics, graphics, and biomechanics formats, enabling seamless integration into reinforcement learning, whole-body control, and physical analysis pipelines.',
       c1Title: 'Optical Motion Capture, 6D Wrench and Reference Video',
       c1Desc: '100 Hz trajectories of 50 markers and parent-relative rotations of 60 skeletal bones, synchronized with 1,000 Hz six-axis ground reaction forces and moments and paired with privacy-preserving reference video.',
@@ -71,12 +71,12 @@ window.BSR_I18N = {
       syncDesc: 'Force plates with 1000 Hz sampling rate capture heel-strike impulses, shear friction, and weight-transfer dynamics at 10× the optical frame rate, while preserving exclusive per-foot attribution without synthetic load splitting on shared plates.',
       r1: 'OPTICAL MOCAP AND SKELETON',
       r2: '6-AXIS FORCE PLATES',
-      syncFoot: 'EXACT 1:10 TEMPORAL ALIGNMENT · SI UNITS (M, N, N·M)',
+      syncFoot: 'EXACT 1:10 TEMPORAL ALIGNMENT<br />SI UNITS (m, N, N·m)',
       dvKicker: 'COORDINATE FRAME & DATA INTEGRITY',
       c4Title: 'Unified FLU Convention & Transparent Missing-Data Masks',
       c4Desc: 'All optical markers, skeletal orientations, force vectors, and centers of pressure are registered into the consistent right-handed FLU coordinate frame. Missing optical observations and uncertain contact states are explicitly masked rather than synthetically interpolated, preserving raw physical fidelity.',
       dvLeft: 'FRAME: RIGHT-HANDED FLU (+X, +Y, +Z)',
-      dvRight: 'NULLABLE ARROW · NO SYNTHETIC FILL'
+      dvRight: 'EXPLICIT NULL MASKS · NO SYNTHETIC FILL'
     },
     taxonomy: {
       kicker: 'MOTION TAXONOMY (C1–C6)',
@@ -105,10 +105,10 @@ window.BSR_I18N = {
       titleBox: 'Physics Verification',
       desc: 'Every released action package delivers transparent bilingual quality reports and machine-readable metadata verifying temporal synchronization, kinematic consistency, contact mechanics, and cross-format integrity.',
       summary: [
-        { k: 'COORDINATE AND UNIT STANDARD', v: 'Right-Handed FLU · SI (m, N, N·m)', accent: true },
-        { k: 'TEMPORAL SYNCHRONIZATION', v: '100 Hz Optical : 1000 Hz 6D Force', accent: false },
-        { k: 'BIOMECHANICS & ML FORMATS', v: 'Parquet · AMASS .npz · Type-2 C3D', accent: true },
-        { k: 'INTEGRITY & DOCUMENTATION', v: 'SHA-256 Manifest · EN/ZH Reports', accent: false }
+        { k: 'COORDINATE AND UNIT STANDARD', v: '<span class="qc-phrase">Right-Handed FLU</span> · <span class="qc-phrase">SI (m, N, N·m)</span>', accent: true },
+        { k: 'TEMPORAL SYNCHRONIZATION', v: '<span class="qc-phrase">100 Hz Optical</span> · <span class="qc-phrase">1000 Hz 6D Force</span>', accent: false },
+        { k: 'BIOMECHANICS & ML FORMATS', v: '<span class="qc-phrase">Parquet · AMASS NPZ</span> · <span class="qc-phrase">Type-2 C3D</span>', accent: true },
+        { k: 'INTEGRITY & DOCUMENTATION', v: '<span class="qc-phrase">SHA-256 Manifest</span> · <span class="qc-phrase">EN/ZH Reports</span>', accent: false }
       ],
       headers: ['Verification Dimension', 'Standard Scope', 'Physical & Engineering Check', 'Deliverable Reference'],
       rows: [
@@ -116,7 +116,7 @@ window.BSR_I18N = {
         ['Optical Kinematic Fidelity', '50-Marker & 60-Bone Skeleton', 'Marker occlusion tracking, ghost-spike masking without synthetic interpolation, and unit quaternion norm continuity', 'data_raw_50pt/ · QC_REPORT.md'],
         ['6D Force & Contact Validity', 'Type-2 Force Plate Array', 'Calibrated plate-surface wrenches (z = 0), exclusive per-foot attribution, and nullable unknown-contact guards', 'data_c3d/ · data_raw_50pt/'],
         ['Dynamics & Contact Physics', 'Ground Reaction Mechanics', 'Vertical dynamics closure between measured GRF and body inertia, CoP plate registration, and stance-phase anti-slip', 'QC_REPORT.md · meta/qc_report.json'],
-        ['Parametric Body Fitting', '50 Hz SMPL / AMASS .npz', 'Consistent subject shape parameters, marker-reprojection error verification, anatomical joint limits, and ground contact', 'data_smpl/ · QC_REPORT.md'],
+        ['Parametric Body Fitting', '50 Hz SMPL / AMASS NPZ', 'Consistent subject shape parameters, marker-reprojection error verification, anatomical joint limits, and ground contact', 'data_smpl/ · QC_REPORT.md'],
         ['Schema & Archive Integrity', 'Full Release Package', 'Strict Apache Arrow / Parquet schema consistency, C3D round-trip validation, and per-file SHA-256 checksums', 'RELEASE_MANIFEST.json']
       ],
       note1Title: 'TRANSPARENT QUALITY DOCUMENTATION',
@@ -215,14 +215,14 @@ window.BSR_I18N = {
       btnCustom: '商业授权与定制合作',
       figCaption: '光学动捕与六维力场',
       m1Idx: '/ 01 · 光学运动学',
-      m1Val: '50 标记点 · 100 HZ',
+      m1Val: '50 标记点<br />100 Hz',
       m1Lbl: '全身光学动捕、60 骨骼层级骨架与 50 Hz 拟合 SMPL',
       m2Idx: '/ 02 · 接触动力学',
-      m2Val: '六维测力台 · 1000 HZ',
+      m2Val: '六维测力台<br />1000 Hz',
       m2Lbl: '硬件同步六维地面反作用力与力矩采集',
       m3Idx: '/ 03 · 国际通用格式',
       m3Val: 'PARQUET · AMASS · C3D',
-      m3Lbl: 'Apache Arrow Parquet、AMASS .npz、Type-2 C3D 与参考 MP4',
+      m3Lbl: 'Apache Arrow Parquet、AMASS NPZ、Type-2 C3D 与参考 MP4',
       m4Idx: '/ 04 · 清晰开源协议',
       m4Val: 'CC BY-NC 4.0',
       m4Lbl: '学术与非商业研究开放 · 支持商业书面授权合作'
@@ -243,7 +243,7 @@ window.BSR_I18N = {
       wb3k: '空间坐标规范',
       wb3v: '右手 FLU 坐标系（+X 前，+Y 左，+Z 上）· SI 国际单位',
       wb4k: '国际通用格式',
-      wb4v: 'Apache Parquet · AMASS .npz · Type-2 C3D · CC BY-NC 4.0'
+      wb4v: 'Apache Parquet · AMASS NPZ · Type-2 C3D'
     },
     trinity: {
       kicker: '国际通用标准 · 多格式同步交付',
@@ -254,19 +254,19 @@ window.BSR_I18N = {
       c1Desc: '提供 100 Hz 全身 50 标记点轨迹与 60 骨骼父节点局部四元数姿态，与 1000 Hz 六维地反力及力矩严格同步，并配套经头部模糊隐私处理的参考 RGB 视频。',
       c2Title: '国际标准生物力学 C3D（1000 Hz 力台）',
       c2Desc: '遵循行业通用 Type-2 测力台规范的 C3D 文件，整合 100 Hz 三维标记点与原生 1000 Hz 校准模拟波形，可直接接入 ezc3d、OpenSim 与 Visual3D 等工具链。',
-      c3Title: '严格对齐 50 Hz SMPL 与 AMASS 兼容 .npz',
-      c3Desc: '提供与 AMASS 兼容的 .npz 及 Parquet 格式，包含全局平移、72 自由度轴角姿态、恒定体型参数及同步足底接触与力学通道。',
+      c3Title: '严格对齐 50 Hz SMPL 与 AMASS 兼容 NPZ',
+      c3Desc: '提供与 AMASS 兼容的 NPZ 及 Parquet 格式，包含全局平移、72 自由度轴角姿态、恒定体型参数及同步足底接触与力学通道。',
       syncKicker: '硬件级同步采集 · 1:10 采样比例',
       syncTitle: '100 Hz 光学运动学与 1000 Hz 六维力精确对齐',
       syncDesc: '1000 Hz 高频六维力采样以 10 倍于光学帧率的分辨率完整记录足跟着地冲击、切向摩擦与重心转移过程，同时坚持足-板独占归因原则，不在共踩测力台上进行人工合成拆解。',
       r1: '光学动捕与骨架',
       r2: '六维测力台',
-      syncFoot: '严格 1:10 时间对齐 · SI 国际单位（M, N, N·M）',
+      syncFoot: '严格 1:10 时间对齐<br />SI 国际单位（m, N, N·m）',
       dvKicker: '坐标规范与数据保真原则',
       c4Title: '统一 FLU 坐标系与透明缺失掩码机制',
       c4Desc: '所有光学标记点、骨骼朝向、力学矢量及压力中心（CoP）均统一注册至右手 FLU 坐标系（+X 向前，+Y 向左，+Z 向上）。缺失观测点与不确定接触区间均以显式掩码标注，绝不进行人工插值伪造，最大限度保留原始物理真实性。',
       dvLeft: '坐标系：右手 FLU（+X 前，+Y 左，+Z 上）',
-      dvRight: 'ARROW 可空掩码 · 零合成插值'
+      dvRight: '显式可空掩码 · 零合成插值'
     },
     taxonomy: {
       kicker: '动作大类体系（C1–C6）',
@@ -295,10 +295,10 @@ window.BSR_I18N = {
       titleBox: '物理一致性验证',
       desc: '所有发布的动作数据包均随附中英双语质量报告与机读元数据，从时间同步、运动学保真度、接触力学闭合性及跨格式一致性等维度提供透明可查的质量基准。',
       summary: [
-        { k: '空间坐标与单位制', v: '右手 FLU 坐标系 · SI (m, N, N·m)', accent: true },
-        { k: '跨模态硬件同步', v: '100 Hz 光学动捕 : 1000 Hz 六维力', accent: false },
-        { k: '国际通用开放格式', v: 'Parquet · AMASS .npz · Type-2 C3D', accent: true },
-        { k: '完整性与文档规范', v: 'SHA-256 清单 · 中英双语报告', accent: false }
+        { k: '空间坐标与单位制', v: '<span class="qc-phrase">右手 FLU 坐标系</span> · <span class="qc-phrase">SI (m, N, N·m)</span>', accent: true },
+        { k: '跨模态硬件同步', v: '<span class="qc-phrase">100 Hz 光学动捕</span> · <span class="qc-phrase">1000 Hz 六维力</span>', accent: false },
+        { k: '国际通用开放格式', v: '<span class="qc-phrase">Parquet · AMASS NPZ</span> · <span class="qc-phrase">Type-2 C3D</span>', accent: true },
+        { k: '完整性与文档规范', v: '<span class="qc-phrase">SHA-256 清单</span> · <span class="qc-phrase">中英双语报告</span>', accent: false }
       ],
       headers: ['验证维度', '适用范围', '核心物理与工程校验要点', '交付参考文档'],
       rows: [
@@ -306,7 +306,7 @@ window.BSR_I18N = {
         ['光学运动学保真度', '50 标记点与 60 骨骼骨架', '核验标记遮挡统计、非插值飞点掩码处理与骨骼单位四元数模长连续性', 'data_raw_50pt/ · QC_REPORT.md'],
         ['六维力学与接触有效性', 'Type-2 测力台阵列', '核验板面（z = 0）力矩校准、足-板独占归因及未知接触可空保护机制', 'data_c3d/ · data_raw_50pt/'],
         ['接触动力学物理验证', '地面反作用力学特性', '检验实测垂向地反力与人体惯性的动力学闭合度、CoP 入板配准与支撑期防滑步', 'QC_REPORT.md · meta/qc_report.json'],
-        ['参数化人体拟合精度', '50 Hz SMPL / AMASS .npz', '验证恒定被试体型参数、标记重投影误差、解剖学关节限位与足地穿插控制', 'data_smpl/ · QC_REPORT.md'],
+        ['参数化人体拟合精度', '50 Hz SMPL / AMASS NPZ', '验证恒定被试体型参数、标记重投影误差、解剖学关节限位与足地穿插控制', 'data_smpl/ · QC_REPORT.md'],
         ['数据结构与归档校验', '全量发布数据包', '保证 Apache Arrow / Parquet 列结构一致、C3D 往返读写无损及全文件 SHA-256 校验', 'RELEASE_MANIFEST.json']
       ],
       note1Title: '透明可复现的质量文档',

@@ -16,7 +16,7 @@ window.BSR_I18N = {
     },
     hero: {
       pill: 'BSR-KINEFORCE',
-      titleBox: '<span class="hero-h1-lead">Multimodal Motion Dataset</span><span class="hero-h1-with">with</span>',
+      titleBox: 'Multimodal Motion<br />Dataset with',
       titleLine2: 'Physical Ground Truth',
       subtitle: 'BSR-KINEFORCE provides temporally synchronized multimodal data, including:<ul class="hero-sub-list"><li>100 Hz optical motion capture data</li><li>1000 Hz six-axis ground reaction wrenches (3D force and 3D torque)</li><li>AMASS-compatible SMPL kinematics</li><li>Biomechanics data in Type-2 C3D format</li><li>Privacy-preserving RGB reference videos</li></ul>The dataset supports training and evaluation of embodied AI systems, as well as biomechanical analysis.',
       btnDownload: 'EXPLORE DATA & QUICK START',

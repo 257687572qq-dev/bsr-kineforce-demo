@@ -3393,3 +3393,85 @@ html {
   padding-top: 4px !important;
   padding-bottom: 44px !important;
 }
+
+/* === THREE-TIER ARCHITECTURAL ENGLISH HERO TITLE ("with" centered bridge) === */
+html:not([lang="zh-CN"]) .hero-copy-block .display-h1 {
+  display: inline-flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 22px !important;
+}
+html:not([lang="zh-CN"]) .hero-copy-block .display-h1 > br.hero-title-br {
+  display: none;
+}
+html:not([lang="zh-CN"]) .display-h1 [data-i18n="hero.titleBox"] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: inherit !important;
+}
+.hero-h1-lead {
+  display: block;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-size: clamp(1.86rem, 2.84vw, 2.66rem);
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  font-weight: 600;
+}
+.hero-h1-with {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  margin: 12px 0 6px;
+}
+.hero-h1-with > i {
+  display: block;
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(0, 113, 227, 0.04), rgba(0, 113, 227, 0.34));
+}
+.hero-h1-with > i:last-child {
+  background: linear-gradient(90deg, rgba(0, 113, 227, 0.34), rgba(0, 113, 227, 0.04));
+}
+.hero-h1-with > span {
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 1.06vw, 1.06rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: #5b6b7d;
+  text-transform: lowercase;
+  padding: 0 2px;
+}
+html:not([lang="zh-CN"]) .display-h1 [data-i18n="hero.titleLine2"] {
+  display: block;
+  font-size: clamp(2.24rem, 3.46vw, 3.24rem);
+  line-height: 1.06;
+  letter-spacing: -0.033em;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+@media (max-width: 979px) {
+  .hero-h1-lead {
+    font-size: clamp(1.65rem, 6vw, 2.2rem);
+    white-space: normal;
+  }
+  html:not([lang="zh-CN"]) .display-h1 [data-i18n="hero.titleLine2"] {
+    font-size: clamp(1.9rem, 7vw, 2.55rem);
+    white-space: normal;
+  }
+  .hero-h1-with {
+    gap: 10px;
+    margin: 8px 0 6px;
+  }
+}

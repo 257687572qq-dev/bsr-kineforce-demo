@@ -1911,7 +1911,7 @@ thead .col-ours {
 
 .footer-top-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 1px solid var(--line-charcoal);
   background: rgba(0, 0, 0, 0.36);
   margin-bottom: 12px;
@@ -1926,7 +1926,7 @@ thead .col-ours {
   scroll-margin-top: calc(var(--nav-h) + 28px);
 }
 
-.footer-top-panel:first-child {
+.footer-top-panel:not(:last-child) {
   border-right: 1px solid var(--line-charcoal);
 }
 
@@ -3330,11 +3330,15 @@ html[lang="zh-CN"] .display-h1 {
   padding: clamp(88px, 8vw, 128px) 0 56px !important;
 }
 .footer-top-grid {
-  gap: 28px !important;
+  gap: 22px !important;
   margin-bottom: 28px !important;
 }
 .footer-top-panel {
-  padding: 42px 38px !important;
+  padding: 36px 28px !important;
+}
+.footer-top-panel .cta-block-sub {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .ack-strip {
   padding: 24px 30px !important;

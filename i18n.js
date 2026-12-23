@@ -131,6 +131,13 @@ window.BSR_I18N = {
       btnLabel: 'OPEN ON HUGGING FACE ↗',
       btnSub: 'https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE'
     },
+    mirror: {
+      cardKicker: 'MIRROR REPOSITORY · HF-MIRROR',
+      cardTitle: 'HF-Mirror / BSR-KINEFORCE',
+      cardDesc: 'Accelerated mirror access via HF-Mirror for fast dataset downloads in mainland China and mirrored networks.',
+      btnLabel: 'OPEN ON HF-MIRROR ↗',
+      btnSub: 'https://hf-mirror.com/datasets/BSR-NIMI/BSR-KINEFORCE'
+    },
     cta: {
       kicker: 'CONTACT US · LICENSING & CUSTOM DATA',
       title: 'Get in Touch',
@@ -186,6 +193,7 @@ window.BSR_I18N = {
       lTaxonomy: 'C1–C6 Action Taxonomy',
       lQc: 'Quality Assurance',
       lAccess: 'Hugging Face Dataset ↗',
+      lMirror: 'HF-Mirror Dataset ↗',
       lHf: 'BSR Company Homepage',
       lInquiry: 'Commercial & Custom Inquiry',
       lFeedback: 'Dataset Feedback & Suggestions',
@@ -321,6 +329,13 @@ window.BSR_I18N = {
       btnLabel: '前往 HUGGING FACE ↗',
       btnSub: 'https://huggingface.co/datasets/BSR-NIMI/BSR-KINEFORCE'
     },
+    mirror: {
+      cardKicker: '高速镜像仓库 · HF-MIRROR',
+      cardTitle: 'HF-Mirror / BSR-KINEFORCE',
+      cardDesc: '通过 HF-Mirror 镜像站点高速访问与下载完整数据集、元数据、质量报告与说明文档，适合国内网络环境。',
+      btnLabel: '前往 HF-MIRROR 镜像 ↗',
+      btnSub: 'https://hf-mirror.com/datasets/BSR-NIMI/BSR-KINEFORCE'
+    },
     cta: {
       kicker: '联系我们 · 商业授权与定制合作',
       title: '联系我们',
@@ -376,6 +391,7 @@ window.BSR_I18N = {
       lTaxonomy: 'C1–C6 动作体系',
       lQc: '物理质量保障',
       lAccess: 'Hugging Face 数据集 ↗',
+      lMirror: 'HF-Mirror 镜像 ↗',
       lHf: '佰赛睿公司官网',
       lInquiry: '商业授权与定制咨询',
       lFeedback: '数据集建议与问题反馈',
